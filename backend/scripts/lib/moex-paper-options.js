@@ -21,6 +21,23 @@ for (let i = 0; i <= 9; i++) PUA_CIRCLE[String.fromCodePoint(0xe0c6 + i)] = Stri
  */
 const FURNITURE = /代號[：:]\s*\d{3,6}|頁次[：:]\s*\d+\s*[－\-—–]\s*\d+|座號[：:]\s*_+/g;
 
+/*
+ * 選項在欄界被切成兩行，接回去的時候要不要補一個空格。
+ * 只看「兩邊都是西文」太窄：獸醫 104090 #63 的 A 斷在「（odds ratio;」｜「OR）」，
+ * 前面是分號、後面是字母，照舊規則不補就黏成「odds ratio;OR」。
+ * 反過來中文之間、或是下一行開頭是收尾標點的時候不能補，不然會多出空格。
+ */
+const WIDE = /[　-〿一-鿿＀-￯]/;
+function glue(a, b) {
+  const prev = String(a).slice(-1), next = String(b).slice(0, 1);
+  if (!prev || !next) return '';
+  if (WIDE.test(prev) || WIDE.test(next)) return '';
+  if (/\s/.test(prev) || /\s/.test(next)) return '';
+  if (/[,.;:)\]}%>]/.test(next)) return '';
+  if (/[([{/]/.test(prev)) return '';
+  return ' ';
+}
+
 const decode = s => {
   let t = String(s || '');
   for (const k in PUA_CIRCLE) if (t.includes(k)) t = t.split(k).join(PUA_CIRCLE[k]);
@@ -127,7 +144,7 @@ function readPaperOptions(mupdf, buf) {
          *   選項換行頂多兩三行，超過就當它不是續行。
          */
         if (o && o.open && o.lines < 3 && o.fullRaw.length < 180) {
-          o.fullRaw += (/[A-Za-z0-9]$/.test(o.fullRaw) && /^[A-Za-z0-9]/.test(l.t.trim()) ? ' ' : '') + l.t.trim();
+          o.fullRaw += glue(o.fullRaw, l.t.trim()) + l.t.trim();
           o.lines++;
         } else if (o) o.open = false;
       }
@@ -225,7 +242,10 @@ function labelOptions(lines) {
         // 標籤前面還有一段（上一個選項的續行擠在同一列）
         if (segs.length > 1 && cur && lastLetter && opts[cur][lastLetter]) {
           const o = opts[cur][lastLetter];
-          if (o.open && o.lines < 3 && o.fullRaw.length < 180) { o.fullRaw += joinRow(seg.runs).trim(); o.lines++; }
+          if (o.open && o.lines < 3 && o.fullRaw.length < 180) {
+            const t2 = joinRow(seg.runs).trim();
+            o.fullRaw += glue(o.fullRaw, t2) + t2; o.lines++;
+          }
         }
         continue;
       }
@@ -260,7 +280,7 @@ function labelOptions(lines) {
       const o = opts[cur][lastLetter];
       // 續行上限同 PUA 版：不然最後一個選項會把下一段情境整段黏進來
       if (o && o.open && o.lines < 3 && o.fullRaw.length < 180) {
-        o.fullRaw += (/[A-Za-z0-9]$/.test(o.fullRaw) && /^[A-Za-z0-9]/.test(t) ? ' ' : '') + t;
+        o.fullRaw += glue(o.fullRaw, t) + t;
         o.lines++;
       } else if (o) o.open = false;
     } else stems[cur] += t;

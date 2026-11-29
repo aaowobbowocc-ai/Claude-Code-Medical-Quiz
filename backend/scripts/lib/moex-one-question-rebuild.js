@@ -84,21 +84,27 @@ async function railwayMap(buf, maxOpts) {
 /**
  * 第四條退路：版面幾何那一支（readPaperOptions）。
  * pdfQuestions 有時整個題號都不吐（牙醫二階 114090 卷三 #56、聲語 101110 #70/#72），
- * 而這一支読得到 —— 但它回的 raw 只有「原卷那一行」，
- * 所以只收 next !== 'text'（後面緊接著下一個標記或下一題）的整格，
- * 不然會把跜行的選項寫成半句。
+ * 而這一支讀得到。raw 只有「原卷那一行」，所以要用 fullRaw（續行已經接起來的那份），
+ * 並且只收兩種確定是整格的狀態：
+ *   · next 是 'mark'／'head' —— 後面緊接著下一個標記或下一題，raw 本身就是整格。
+ *   · next 是 'text' 但格子已經關閉（open=false）而且接過續行（lines>0）
+ *     —— 續行都收進 fullRaw 了。獸醫 104090 獸醫公共衛生學 #63 的 A、B 就是這種
+ *     （選項第一行在欄界被切掉「0.05），且其 OR < 1」那一段）。
+ * 兩種都不是就跳過，不然會把跨行的選項寫成半句。
  */
 async function paperOptsMap(buf) {
   const mupdf = await import('mupdf');
   const { readPaperOptions } = require('./moex-paper-options');
   const r = readPaperOptions(mupdf, buf);
   const m = new Map();
+  const whole = (x) => x && String(x.fullRaw || x.raw || '').trim()
+    && (x.next === 'mark' || x.next === 'head' || (x.next === 'text' && !x.open && x.lines > 0));
   for (const [num, o] of Object.entries((r && r.opts) || {})) {
     const cells = KEYS.map((k) => o && o[k]);
-    if (!cells.every((x) => x && String(x.raw || '').trim() && x.next && x.next !== 'text')) continue;
+    if (!cells.every(whole)) continue;
     const stem = String(((r && r.stems) || {})[num] || '').trim();
     if (!stem) continue;
-    m.set(+num, { stem, options: cells.map((x) => String(x.raw).trim()) });
+    m.set(+num, { stem, options: cells.map((x) => String(x.fullRaw || x.raw).trim()) });
   }
   return m;
 }
@@ -211,6 +217,29 @@ async function identifyPaper({ exam, code, subject, siblings, broken, maxProbe =
   return { ...picked, off2, answers };
 }
 
+/*
+ * 卷頭／卷尾的版面家具。跨頁的時候「（請接背面）105年公務人員特種考試…
+ * 代號：30170 全一張（背面）考試別：…科目：行政學」會整串黏在最後一個選項
+ * 後面（police 105070 行政學 #9 的 D）。從第一個家具標記開始整段切掉。
+ */
+const FURNITURE = /(?:（?請接背面）?|背面尚有試題|【請翻頁繼續作答】|代號[：:]|頁次[：:]|座號[：:]|全一張|考試別[：:]|等\s*別[：:]|類科別[：:]|科\s*目[：:]|本試題共|\d{2,3}\s*年(?:公務人員|專門職業|特種考試))[\s\S]*$/;
+const deFurniture = (t) => String(t == null ? '' : t).replace(FURNITURE, '').trim();
+
+/*
+ * 兩欄版面的題幹在欄界被切開，右欄那一小段回來的時候會跟左欄的尾巴重疊一個字
+ * （pharma1 111020 卷一 #59：左欄「…何者錯誤」＋右欄「誤？」＝「何者錯誤誤？」）。
+ * 疊字本身不能當判準 —— 題幹結尾是人名的題一堆（「最適合王太太？」「協助薇薇？」），
+ * 所以只有「去掉重複之後剛好收在常見的題幹收尾詞」才收。
+ */
+const TAIL_DUP = /([一-鿿])\1(\s*[？?])\s*$/;
+const TAIL_WORD = /(錯誤|正確|有誤|適當|適宜|恰當|相關|有關|一致|相同|不同|可能|正確者|正確的)\s*[？?]$/;
+function dedupTail(s) {
+  const m = String(s).match(TAIL_DUP);
+  if (!m) return s;
+  const t = String(s).slice(0, m.index + 1) + m[2].trim();
+  return TAIL_WORD.test(t) ? t : s;
+}
+
 /**
  * 從已認出的原卷重解一題。
  * @param reject 額外的拒收判準 (stem, options) => string|null
@@ -220,10 +249,16 @@ function rebuildOne(paper, q, reject) {
   const src = paper.off.get(+q.number) || paper.off.get(String(q.number))
     || (paper.off2 && (paper.off2.get(+q.number) || paper.off2.get(String(q.number))));
   if (!src) return { ok: false, reason: '原卷解不到這個題號' };
-  const stem = String(src.stem || '').replace(/^[\s.．、]+/, '').trim();
+  let stem = deFurniture(String(src.stem || '').replace(/^[\s.．、]+/, ''));
+  stem = dedupTail(stem);
   if (stem.length < 8) return { ok: false, reason: '原卷這一題的題幹是空的' };
-  const o = { A: src.options[0], B: src.options[1], C: src.options[2], D: src.options[3] };
-  if (!KEYS.every((x) => visible(o[x]))) return { ok: false, reason: '原卷這一題的選項解不齊（有格子只剩不可見字元）' };
+  // 疊字收不掉的時候：題庫那一題結尾本來就是疊字（人名）就放行，否則當成跨欄重疊擋掉。
+  if (TAIL_DUP.test(stem) && !TAIL_DUP.test(String(q.question || ''))) {
+    return { ok: false, reason: '原卷這一題的題幹結尾有跨欄重疊的字' };
+  }
+  const o = {};
+  KEYS.forEach((k, i) => { o[k] = deFurniture(src.options[i]); });
+  if (!KEYS.every((x) => visible(o[x]).length >= 1)) return { ok: false, reason: '原卷這一題的選項解不齊（有格子只剩不可見字元）' };
   if (KEYS.some((x) => /^[A-D]\s*[.．、]/.test(String(o[x])))) return { ok: false, reason: '原卷選項還帶著 A. 標記' };
   if (new Set(KEYS.map((x) => cmp(o[x]))).size !== 4) return { ok: false, reason: '原卷這一題的選項有重複' };
   const ans = paper.answers[String(q.number)];

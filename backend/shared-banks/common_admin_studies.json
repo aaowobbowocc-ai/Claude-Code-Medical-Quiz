@@ -2,7 +2,7 @@
   "bankId": "common_admin_studies",
   "name": "行政學",
   "description": "公職考試三等／特考共通科目：行政學（含組織理論、人事、財務、政策等）",
-  "bankVersion": 7,
+  "bankVersion": 9,
   "last_synced_at": "2026-09-27T10:49:06.464Z",
   "levels": [
     "senior"
@@ -4810,7 +4810,7 @@
         "A": "職級",
         "B": "職門",
         "C": "職組",
-        "D": "職系（請接背面）20140、20240"
+        "D": "職系"
       },
       "answer": "D",
       "level": "senior",
@@ -5434,7 +5434,7 @@
         "A": "重大災變",
         "B": "依法律增加業務",
         "C": "國防緊急設施或戰爭",
-        "D": "不定期或數年一次之重大政事（請接背面）20140|20240全一張20440105年公務人員高等考試三級考試試題20640（背面）22540|22640類 _____ 科： 一般行政、一般民政、客家事務行政、人事行政、法律廉政、財經廉政科 _____ 目： 行政學"
+        "D": "不定期或數年一次之重大政事"
       },
       "answer": "B",
       "level": "senior",
@@ -6084,7 +6084,7 @@
         "A": "支出移轉（redirection）",
         "B": "節流分享（gain-sharing）",
         "C": "標竿學習（benchmark learning）",
-        "D": "總額控制（spending celling）（請接背面）20140－20340 全一張106年公務人員高等考試三級考試試題20540、22140 22240（背面）類 _____ 科：一般行政、一般民政、客家事務行政、人事行政、法律廉政、財經廉政科 _____ 目：行政學"
+        "D": "總額控制（spending celling）"
       },
       "answer": "B",
       "level": "senior",
@@ -10538,7 +10538,8 @@
       "parent_id": null,
       "case_context": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "no_image_in_source": true
     },
     {
       "id": "common_admin_studies-113-civil-senior-8",

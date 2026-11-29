@@ -2,7 +2,7 @@
   "bankId": "common_admin_studies_junior",
   "name": "普通考試 行政學概要",
   "description": "公務人員普通考試（四等）行政學概要，106–114 年，每年 50 題選擇題。",
-  "bankVersion": 13,
+  "bankVersion": 14,
   "last_synced_at": "2026-09-27T10:51:25.346Z",
   "levels": [
     "junior"
@@ -16413,7 +16413,9 @@
       "parent_id": null,
       "case_context": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "incomplete": "broken_options_shared",
+      "incomplete_note": "組合題圈號被字型壓成 ①，選項無法分辨"
     },
     {
       "id": "common_admin_studies_junior-105-civil-junior-general-33",
@@ -16517,7 +16519,9 @@
       "parent_id": null,
       "case_context": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "incomplete": "broken_options_shared",
+      "incomplete_note": "組合題圈號被字型壓成 ①，選項無法分辨"
     },
     {
       "id": "common_admin_studies_junior-105-civil-junior-general-37",

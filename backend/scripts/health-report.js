@@ -18,7 +18,19 @@ const PUA = /[-]/
 const HEADER = /^(代號|頁次|座號|等別|類科名稱|科目名稱|考試時間|考試名稱)\s*[：:]/
 const INVIS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u00AD\u200B-\u200D\u2060\uFEFF]/
 
-const files = fs.readdirSync(DIR).filter(f => /^questions(-.*)?\.json$/.test(f) && !/\.bak/.test(f))
+/*
+ * 共用題庫（shared-banks/）也要掃。它們一樣是使用者在練的題，但 2026-11-29
+ * 之前這支只看 questions*.json —— 於是 common_state_english 103 年有三題
+ * **題幹是空字串**、一題題幹是自己的選項那一行，而報表照樣說
+ * 「使用者看得到的問題 0 題」。見 project_shared_bank_answer_shift。
+ * 共用題庫的欄位名不一樣（source_exam_code／subject_tags），
+ * 但下面的判準只用 question／options／answer／image_*／case_context，都相容。
+ */
+const files = [
+  ...fs.readdirSync(DIR).filter(f => /^questions(-.*)?\.json$/.test(f) && !/\.bak/.test(f)),
+  ...fs.readdirSync(path.join(DIR, 'shared-banks')).filter(f => f.endsWith('.json'))
+    .map(f => path.join('shared-banks', f)),
+]
 const tally = { total: 0, incomplete: {}, visible: {} }
 const detail = {}
 
@@ -42,7 +54,9 @@ for (const f of files) {
   const raw = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))
   const arr = Array.isArray(raw) ? raw : raw.questions
   if (!arr) continue
-  const exam = f === 'questions.json' ? 'doctor1' : f.replace('questions-', '').replace('.json', '')
+  const exam = f === 'questions.json' ? 'doctor1'
+    : f.startsWith('shared-banks') ? path.basename(f).replace('.json', '')
+      : f.replace('questions-', '').replace('.json', '')
   const dupKeys = new Map()
 
   for (const q of arr) {
@@ -141,7 +155,8 @@ for (const f of files) {
     // 危險感知題同理，差別在**影片**：moto_hazard_72/74 題幹與選項一字不差、
     // 答案都是 B，看的是 4213 與 4215 兩支不同的影片。
     const imgKey = JSON.stringify(q.images || q.image || q.image_url || q.video_url || q.option_images || null)
-    const k = `${q.exam_code}|${q.subject}||${skeleton(stem)}||${vals.map(skeleton).join('|')}||${imgKey}`
+    const paperKey = q.exam_code != null ? `${q.exam_code}|${q.subject}` : `${q.source_exam_code}|${q.roc_year}`
+    const k = `${paperKey}||${skeleton(stem)}||${vals.map(skeleton).join('|')}||${imgKey}`
     if (skeleton(stem).length >= 8) {
       if (dupKeys.has(k)) bump('visible', '同卷內完全重複', exam)
       else dupKeys.set(k, 1)

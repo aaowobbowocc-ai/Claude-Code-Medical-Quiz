@@ -2,7 +2,7 @@
   "bankId": "common_public_mgmt",
   "name": "公共管理概要",
   "description": "公務人員普通考試（四等）一般行政「公共管理概要」測驗題部分，103–112 年（113 起停考）。",
-  "bankVersion": 12,
+  "bankVersion": 14,
   "last_synced_at": "2026-05-20T02:09:20.982Z",
   "levels": [
     "junior"
@@ -232,7 +232,7 @@
         "A": "顧客導向管理",
         "B": "標竿學習",
         "C": "目標管理",
-        "D": "團隊管理（請接背面）全一張"
+        "D": "團隊管理"
       },
       "answer": "A",
       "level": "junior",
@@ -908,7 +908,7 @@
         "A": "適中化政府",
         "B": "彈性化政府",
         "C": "最大化政府",
-        "D": "最小化政府（請接背面）全一張"
+        "D": "最小化政府"
       },
       "answer": "D",
       "level": "junior",
@@ -1558,7 +1558,7 @@
         "A": "Ｙ理論",
         "B": "Ｘ理論",
         "C": "歸因理論",
-        "D": "官僚理論（請接背面）全一張"
+        "D": "官僚理論"
       },
       "answer": "A",
       "level": "junior",
@@ -1722,7 +1722,9 @@
       "parent_id": null,
       "case_context": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "incomplete": "broken_options_shared",
+      "incomplete_note": "組合題圈號被字型壓成 ①，選項無法分辨"
     },
     {
       "id": "common_public_mgmt-105-civil-junior-general-17",
@@ -2208,7 +2210,7 @@
         "A": "市場式政府",
         "B": "彈性化政府",
         "C": "管制式政府",
-        "D": "參與式政府（請接背面）全一張"
+        "D": "參與式政府"
       },
       "answer": "C",
       "level": "junior",

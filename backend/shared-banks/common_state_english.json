@@ -2,7 +2,7 @@
   "bankId": "common_state_english",
   "name": "國營聯招英文",
   "description": "經濟部國營事業聯招 共同科目「英文」測驗題（字彙、文法、克漏字、閱讀測驗），100–114 年。",
-  "bankVersion": 8,
+  "bankVersion": 9,
   "last_synced_at": "2026-11-28T11:24:43.853Z",
   "levels": [
     "state"
@@ -838,7 +838,9 @@
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "incomplete": "broken_options_shared",
+      "incomplete_note": "選項重複，無法分辨"
     },
     {
       "id": "common_state_english-100-33",

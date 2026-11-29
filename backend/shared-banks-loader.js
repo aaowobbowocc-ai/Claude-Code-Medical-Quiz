@@ -51,7 +51,10 @@ function getBankMeta(bankId) {
   const bank = loadBank(bankId);
   if (!bank) return null;
   const all = bank.questions || [];
-  const active = all.filter(q => !q.is_deprecated);
+  // incomplete 跟主題庫同一個意思：題目壞掉、前端不要出。共用題庫過去只看
+  // is_deprecated，所以標了 incomplete 的題照樣會被抽出來考（2026-11-29 發現）。
+  const usable = q => !q.is_deprecated && !q.incomplete;
+  const active = all.filter(usable);
   return {
     bankId: bank.bankId || bankId,
     name: bank.name || bankId,
@@ -89,7 +92,7 @@ function getSharedQuestionsForExam(cfg) {
     if (!bank) continue;
     const fallbackLabel = bank.name || bankId;
     for (const q of bank.questions || []) {
-      if (q.is_deprecated) continue;
+      if (q.is_deprecated || q.incomplete) continue;
       if (allowedLevels.length > 0 && !allowedLevels.includes(q.level)) continue;
       bucket.push({
         ...q,
@@ -110,7 +113,7 @@ function getSharedPapersForExam(cfg) {
     const bank = loadBank(bankId);
     if (!bank) continue;
     const count = (bank.questions || []).filter(q =>
-      !q.is_deprecated && (allowedLevels.length === 0 || allowedLevels.includes(q.level))
+      !q.is_deprecated && !q.incomplete && (allowedLevels.length === 0 || allowedLevels.includes(q.level))
     ).length;
     papers.push({
       id: `shared_${bank.bankId || bankId}`,

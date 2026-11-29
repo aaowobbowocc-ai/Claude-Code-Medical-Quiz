@@ -222,7 +222,7 @@ async function identifyPaper({ exam, code, subject, siblings, broken, maxProbe =
  * 代號：30170 全一張（背面）考試別：…科目：行政學」會整串黏在最後一個選項
  * 後面（police 105070 行政學 #9 的 D）。從第一個家具標記開始整段切掉。
  */
-const FURNITURE = /(?:（?請接背面）?|背面尚有試題|【請翻頁繼續作答】|代號[：:]|頁次[：:]|座號[：:]|全一張|考試別[：:]|等\s*別[：:]|類科別[：:]|科\s*目[：:]|本試題共|\d{2,3}\s*年(?:公務人員|專門職業|特種考試))[\s\S]*$/;
+const FURNITURE = /(?:（?請接背面）?|背面尚有試題|【請[^】]{0,8}繼續作答】|背面尚有試題|代號[：:]|頁次[：:]|座號[：:]|全一張|考試別[：:]|等\s*別[：:]|類科別[：:]|科\s*目[：:]|本試題共|\d{2,3}\s*年(?:公務人員|專門職業|特種考試))[\s\S]*$/;
 const deFurniture = (t) => String(t == null ? '' : t).replace(FURNITURE, '').trim();
 
 /*
@@ -277,4 +277,4 @@ function applyRebuild(q, r) {
   delete q.disputed;
 }
 
-module.exports = { identifyPaper, rebuildOne, applyRebuild, KEYS, cmp };
+module.exports = { identifyPaper, rebuildOne, applyRebuild, deFurniture, KEYS, cmp };

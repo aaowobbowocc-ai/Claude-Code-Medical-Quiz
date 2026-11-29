@@ -35,8 +35,16 @@ function interpretMarker(raw) {
   if (letters.length === 0) {
     return hasGive ? { answer: null, disputed: true } : null   // 非答案標記
   }
-  if (letters.length > 1 || hasGive || /或|、|，|,/.test(raw)) {
-    return { answer: letters[0], disputed: true }              // 多答案/送分 → 爭議題
+  /*
+   * 多答案的爭議題要把字母**全部**留下來（「A或D」→「A,D」）。
+   * 只留第一個的話題庫會宣告只有 A 是正解，選 D 的人被判錯 ——
+   * 前端的 isAnswerCorrect 看到「A,D」才會兩個都給分。見 feedback_official_corrections。
+   */
+  if (letters.length > 1) {
+    return { answer: [...new Set(letters)].sort().join(','), disputed: true }
+  }
+  if (hasGive || /或|、|，|,/.test(raw)) {
+    return { answer: letters[0], disputed: true }
   }
   return { answer: letters[0], disputed: false }
 }
@@ -57,8 +65,16 @@ function splitOptions(block) {
     if (id < 0) continue
     const stem = block.slice(0, ia)
     let dRegion = block.slice(id + 3)
-    // 選項 D 在第一個空行處結束，其後為題組文章（trailing）
-    const blankIdx = dRegion.search(/\n[ \t]*\n/)
+    /*
+     * 選項 D 的收手位置：空行，**或**下一個大段的段標題／翻頁提示。
+     * 只看空行的話，段標題緊接在 D 下一行（中間沒有空行）時，D 會把整段
+     * 克漏字文章吃進去 —— 共用題庫英文 103 #30 的 D 變成
+     * 「vulnerably 二、克漏字 The internship—a spell of…」。
+     * 收在段標題也讓 trailing 剛好是那段文章，題組的 case_context 才接得到。
+     */
+    const SECTION = /\n[ \t]*(?:[一二三四五六七八九十]\s*、|【[^】]{2,12}】|共同科目)/
+    const stops = [dRegion.search(/\n[ \t]*\n/), dRegion.search(SECTION)].filter((x) => x >= 0)
+    const blankIdx = stops.length ? Math.min(...stops) : -1
     let optD = dRegion, trailing = ''
     if (blankIdx >= 0) {
       optD = dRegion.slice(0, blankIdx)
@@ -85,19 +101,53 @@ function splitOptions(block) {
 function parseTaipowerPdf(text) {
   const body = stripNoise(text)
 
-  // 標記：[答案] 題號.   標記內容（如「本題\n送分」）與題號間可跨行；
-  // 題號後的句點為選填（103 年起部分卷題號無句點）。
-  const markerRe = /\[([^\]]{1,24})\]\s*(\d{1,3})\s*[.．、]?/g
+  /*
+   * 標記：[答案] 題號.   標記內容（如「本題\n送分」）與題號間可跨行；
+   * 題號後的句點為選填（103 年起部分卷題號無句點）。
+   *
+   * ⚠️ 題號自己也會**跨行**：兩位數的題號有時一位一行。
+   *     [C]      2
+   *     4__________ I reached the front porch when it started pouring.
+   * 用 \d{1,3} 只讀到「2」，接不上 prev=23 於是整個標記被丟掉 ——
+   * 然後 #24 的題幹與選項被併進 #23 的題塊，splitOptions 取最後一組
+   * (A)~(D)，結果 **#24 的題目配上 #23 的答案**存進題庫
+   * （共用題庫英文 103 #24、#39 就是這樣答案變成 B）。整題沒有任何外顯症狀。
+   *
+   * 所以數字之間允許夾空白，再用「接不接得上」決定吃幾位數：
+   * 先試三位、再兩位、再一位，第一個接得上的才算。接不上一律丟掉
+   * （維持原本的防誤判行為）。
+   */
+  /*
+   * 標記大多長成「[A]」「[一律\n送分]」，但送分那種有時**沒有方括號**，
+   * 自己一行寫「一律給分」（共同科目英文 104 #15）。認不出來的話那一題
+   * 的題幹與選項會被併進前一題，而前一題還留著自己的答案。
+   * 誤判的風險由下面「題號接不接得上」擋住。
+   */
+  const markerRe = /\[([^\]]{1,24})\]|((?:一律|本題)\s*[送給]\s*分)/g
   const markers = []
   let m, prev = 0
   while ((m = markerRe.exec(body)) !== null) {
-    const info = interpretMarker(m[1])
+    const info = interpretMarker(m[1] !== undefined ? m[1] : m[2])
     if (!info) continue                              // 非答案標記，跳過
-    const num = parseInt(m[2], 10)
-    if (!(num === prev + 1 || (prev === 0 && num === 1) || (num > prev && num <= prev + 3))) {
-      continue                                       // 題號不連續 → 視為誤判
+    let i = m.index + m[0].length
+    while (i < body.length && /\s/.test(body[i])) i++
+    const digits = []
+    for (let j = i; j < body.length && digits.length < 3; j++) {
+      if (/[0-9]/.test(body[j])) { digits.push({ c: body[j], end: j + 1 }); continue }
+      if (/\s/.test(body[j]) && digits.length) continue
+      break
     }
-    markers.push({ num, info, contentStart: m.index + m[0].length, markerStart: m.index })
+    let num = null, contentStart = null
+    for (let take = digits.length; take >= 1; take--) {
+      const cand = parseInt(digits.slice(0, take).map((x) => x.c).join(''), 10)
+      if (cand === prev + 1 || (prev === 0 && cand === 1) || (cand > prev && cand <= prev + 3)) {
+        num = cand; contentStart = digits[take - 1].end; break
+      }
+    }
+    if (num === null) continue                       // 題號不連續 → 視為誤判
+    const punct = /^\s*[.．、]/.exec(body.slice(contentStart, contentStart + 4))
+    if (punct) contentStart += punct[0].length
+    markers.push({ num, info, contentStart, markerStart: m.index })
     prev = num
   }
 
@@ -123,10 +173,22 @@ function parseTaipowerPdf(text) {
    *   · **要接得上前後那一個**（模 26 遞增 3）。某一題漏印邊欄數字時，
    *     抓到的會是那一格自己的尾數，接不上就不要退。
    */
-  const marginRe = /(\d{1,3})\s*$/;
+  /*
+   * 邊欄數字兩位數的時候會**直排**（一位一行），抽出來就是「4
+8」。
+   * 只收「結尾連續的數字」會只抓到最後那個 8，於是前面那個 4 留在選項尾巴
+   * （人資 109 #5 的 D 變成「明星 1」、題庫那邊更早的解析留下「明星 18」）。
+   * 所以數字之間允許夾空白，再把空白去掉還原成一個數。
+   */
+  // 劃記列號最多兩位（答案卡列數 ≤ 50）。允許夾空白之後若還收三位，
+  // 會把選項尾巴的真數字一起吃掉（資訊「1010100110.110 16」被削成「…110.11」）。
+  const marginRe = /((?:\d\s*){1,2})$/;
   const margins = markers.map((mk) => {
     const g = marginRe.exec(body.slice(0, mk.markerStart));
-    return g ? { val: +g[1], at: mk.markerStart - g[0].length } : null;
+    if (!g) return null;
+    const digits = g[1].replace(/\s+/g, '');
+    if (!digits) return null;
+    return { val: +digits, at: mk.markerStart - g[0].length };
   });
   const fits = (a, b) => !!a && !!b && ((b.val - a.val - 3) % 26 + 26) % 26 === 0;
   const chained = margins.map((cur, i) => !!cur

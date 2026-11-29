@@ -90,10 +90,12 @@ async function scrapeCategory(catName, index, filterYear, dryRun) {
         number: q.number,
         question: q.question,
         options: q.options,
-        answer: q.answer || 'A',
+        // 原卷寫「一律送分」時 parseTaipowerPdf 回 answer=null。寫成 'A' 再標 incomplete
+        // 的話，題庫等於宣告 A 是正解而且整題被隱藏（資訊 113 #17 實際發生過）；
+        // 前端的 isAnswerCorrect 認得「送分」＝每個選項都算對，照實寫就好。
+        answer: q.answer || '送分',
         explanation: '',
-        ...(q.disputed ? { disputed: true } : {}),
-        ...(answerKnown ? {} : { incomplete: true }),   // 純送分無答案 → 排除出題池
+        ...(q.disputed || !answerKnown ? { disputed: true } : {}),
         ...(q.case_context ? { case_context: q.case_context } : {}),
       })
       kept++
@@ -141,12 +143,11 @@ async function scrapeEnglish(index, filterYear, dryRun) {
         source_exam_name: `${year} 年經濟部國營事業聯招`,
         subject: '英文', subject_tags: ['state_english'],
         number: q.number, question: q.question, options: q.options,
-        answer: q.answer || 'A',
+        answer: q.answer || '送分',
         case_context: q.case_context || null,
         level: 'state', shared_bank: 'common_state_english',
         parent_id: null, is_deprecated: false, deprecated_reason: null,
-        ...(q.disputed ? { disputed: true } : {}),
-        ...(answerKnown ? {} : { incomplete: true }),
+        ...(q.disputed || !answerKnown ? { disputed: true } : {}),
       })
       kept++
     }

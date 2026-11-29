@@ -3376,8 +3376,9 @@
         "C": "25",
         "D": "80"
       },
-      "answer": "D",
-      "explanation": ""
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-103-20",
@@ -5137,7 +5138,7 @@
         "A": "此為雙尾檢定",
         "B": "自由度為99的T檢定",
         "C": "檢定統計量為 3.15",
-        "D": "拒絕H 0"
+        "D": "拒絕H"
       },
       "answer": "C",
       "explanation": ""
@@ -5532,12 +5533,12 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 37,
-      "question": "關於巨量資料分析常使用的 NoSQL 資料庫，下列敘述何者有誤？",
+      "question": "關於巨量資料分析常使用的 NoSQL 資料庫，下列敘述何者有誤？",
       "options": {
-        "A": "NoSQL 指的是 Not only SQL，通常不使用 SQL 做為查詢語言",
-        "B": "NoSQL 與傳統資料庫相同，都必須隨時確保資料一致",
-        "C": "NoSQL 沒有資料庫 schema 的欄位架構，因此可以隨著資料變動有彈性的進行欄位調整",
-        "D": "NoSQL 通常不支援 Join 操作 【請另頁繼續作答】"
+        "A": "NoSQL 指的是 Not only SQL，通常不使用 SQL 做為查詢語言",
+        "B": "NoSQL 與傳統資料庫相同，都必須隨時確保資料一致",
+        "C": "NoSQL 沒有資料庫 schema 的欄位架構，因此可以隨著資料變動有彈性的進行欄位調整",
+        "D": "NoSQL 通常不支援 Join 操作"
       },
       "answer": "B",
       "explanation": ""
@@ -5812,7 +5813,7 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 1,
-      "question": "某一數位邏輯電路有ABC三個輸入，布林函數為：F=ܣ ̅ Bܥ ̅ +ܣ ̅ B C + A Bܥ ̅ ，請問下列何者之輸出 F為1？",
+      "question": "某一數位邏輯電路有ABC三個輸入，布林函數為：F=퐴 ̅ B퐶 ̅ +퐴 ̅ BC+AB퐶 ̅ ，請問下列何者之輸出 F為1？",
       "options": {
         "A": "A=0 B=0 C=1",
         "B": "A=1 B=0 C=0",
@@ -5837,7 +5838,7 @@
         "A": "Linux系統上之虛擬記憶體，常以獨立硬碟分割區SWAP區來使用",
         "B": "Linux系統虛擬記憶體不足時，必須重新進行硬碟分割調整SWAP大小，無法以新增檔案 方式來增加",
         "C": "Windows系統上之虛擬記憶體，常以檔案方式來使用",
-        "D": "Windows系統若由系統自動管理，預設為主記憶體相同空間大小 9"
+        "D": "Windows系統若由系統自動管理，預設為主記憶體相同空間大小"
       },
       "answer": "B",
       "explanation": ""
@@ -5857,7 +5858,7 @@
         "A": "位址暫存器",
         "B": "程式計數器",
         "C": "指令暫存器",
-        "D": "記憶體緩衝暫存器 12"
+        "D": "記憶體緩衝暫存器"
       },
       "answer": "A",
       "explanation": ""
@@ -5877,7 +5878,7 @@
         "A": "8倍",
         "B": "8分之1倍",
         "C": "4倍",
-        "D": "4分之1倍 15"
+        "D": "4分之1倍"
       },
       "answer": "A",
       "explanation": ""
@@ -5897,7 +5898,7 @@
         "A": "36",
         "B": "35",
         "C": "34",
-        "D": "33 18"
+        "D": "33"
       },
       "answer": "D",
       "explanation": ""
@@ -5917,7 +5918,7 @@
         "A": "廠商可依據CPU數量提供不同效能和價錢的商品",
         "B": "工作能夠分割或重新組織，比同類型單一處理器有更佳的效能表現",
         "C": "單一的CPU故障，會導致分配至該CPU之工作無法繼續而當機",
-        "D": "所有的處理器可利用系統通道存取共同的I/O裝置 21"
+        "D": "所有的處理器可利用系統通道存取共同的I/O裝置"
       },
       "answer": "C",
       "explanation": ""
@@ -5937,7 +5938,7 @@
         "A": "溢位",
         "B": "進位",
         "C": "取補數",
-        "D": "處理正負號 24"
+        "D": "處理正負號"
       },
       "answer": "B",
       "explanation": ""
@@ -5997,7 +5998,7 @@
         "A": "更快的隨機存取時間",
         "B": "更低的位元成本與容量優勢",
         "C": "更好的衝撞及震動忍受能力",
-        "D": "更大的資料傳輸量 7"
+        "D": "更大的資料傳輸量"
       },
       "answer": "B",
       "explanation": ""
@@ -6017,7 +6018,7 @@
         "A": "Raid1",
         "B": "Raid2",
         "C": "Raid5",
-        "D": "Raid6 10"
+        "D": "Raid6"
       },
       "answer": "A",
       "explanation": ""
@@ -6037,7 +6038,7 @@
         "A": "處理I/O",
         "B": "分配CPU使用權",
         "C": "程式介面",
-        "D": "處理單元之間同步 13"
+        "D": "處理單元之間同步"
       },
       "answer": "C",
       "explanation": ""
@@ -6057,7 +6058,7 @@
         "A": "NTFS",
         "B": "EXT4",
         "C": "FAT32",
-        "D": "HDFS 16"
+        "D": "HDFS"
       },
       "answer": "D",
       "explanation": ""
@@ -6077,7 +6078,7 @@
         "A": "先儲存目前程式相關資訊",
         "B": "先完成目前正執行中的指令",
         "C": "先將程式計數器指向中斷服務常式",
-        "D": "先回應該中斷請求 19"
+        "D": "先回應該中斷請求"
       },
       "answer": "B",
       "explanation": ""
@@ -6097,7 +6098,7 @@
         "A": "直譯程式語言為原始程式碼逐行讀取並執行",
         "B": "JavaScript為直譯程式語言",
         "C": "編譯程式語言經編譯後，尚須連結與載入方能執行",
-        "D": "R與Perl皆屬編譯程式語言 22"
+        "D": "R與Perl皆屬編譯程式語言"
       },
       "answer": "D",
       "explanation": ""
@@ -6117,7 +6118,7 @@
         "A": "3",
         "B": "12",
         "C": "9",
-        "D": "15 25"
+        "D": "15"
       },
       "answer": "B",
       "explanation": ""
@@ -6137,7 +6138,7 @@
         "A": "各元素不一定占用連續的記憶體空間",
         "B": "使用前無須宣告大小，並可增刪空間",
         "C": "各元素型態皆須一致",
-        "D": "需額外的連結指標空間需求 2"
+        "D": "需額外的連結指標空間需求"
       },
       "answer": "C",
       "explanation": ""
@@ -6157,7 +6158,7 @@
         "A": "View不儲存資料",
         "B": "View之資料來源可為其他運算結果",
         "C": "View可為資料表之映射",
-        "D": "View只能與View做運算 5"
+        "D": "View只能與View做運算"
       },
       "answer": "D",
       "explanation": ""
@@ -6177,7 +6178,7 @@
         "A": "處理步驟、邏輯判斷、控制流程",
         "B": "控制流程、邏輯判斷、處理步驟",
         "C": "邏輯判斷、處理步驟、控制流程",
-        "D": "邏輯判斷、控制流程、處理步驟 8"
+        "D": "邏輯判斷、控制流程、處理步驟"
       },
       "answer": "A",
       "explanation": "",
@@ -6198,7 +6199,7 @@
         "A": "5.3 MByte",
         "B": "5.3 MBit",
         "C": "10.6 MByte",
-        "D": "10.6 MBit 11"
+        "D": "10.6 MBit"
       },
       "answer": "C",
       "explanation": ""
@@ -6218,7 +6219,7 @@
         "A": "不允許同時有兩個(含)以上的處理單元進入臨界段落",
         "B": "處理單元位於臨界段落時，當有中斷請求時，優先處理中斷請求",
         "C": "當有多個處理單元要求進入臨界段落時，會限制同一處理單元進入的次數，以避免其他處 理單元等待過久",
-        "D": "等待進入臨界段落的處理單元，不可以發生無限期延遲(Indefinite Postponement) 14"
+        "D": "等待進入臨界段落的處理單元，不可以發生無限期延遲(Indefinite Postponement)"
       },
       "answer": "B",
       "explanation": ""
@@ -6258,7 +6259,7 @@
         "A": "進行線上備份，則在進行備份期間內發生的異動，在還原時有可能無法回復",
         "B": "在資料備份的內容上，可區分為完整備份及增量式備份",
         "C": "備份的頻率對資料的完整性沒有影響",
-        "D": "大容量之資料庫因備份時間長，較難適用離線備份 20"
+        "D": "大容量之資料庫因備份時間長，較難適用離線備份"
       },
       "answer": "C",
       "explanation": ""
@@ -6278,7 +6279,7 @@
         "A": "不固定",
         "B": "1位元組",
         "C": "2位元組",
-        "D": "3位元組 23"
+        "D": "3位元組"
       },
       "answer": "A",
       "explanation": ""
@@ -6297,8 +6298,8 @@
       "options": {
         "A": "N條",
         "B": "N/2條",
-        "C": "2 ே 條",
-        "D": "Log 2 (N)條 28"
+        "C": "2 푁 條",
+        "D": "Log 2 (N)條"
       },
       "answer": "D",
       "explanation": ""
@@ -6318,7 +6319,7 @@
         "A": "HDLC frame",
         "B": "Ethernet frame",
         "C": "IP datagram",
-        "D": "TCP Packet 31"
+        "D": "TCP Packet"
       },
       "answer": "C",
       "explanation": ""
@@ -6338,7 +6339,7 @@
         "A": "資料掉包(data diddling)",
         "B": "邏輯炸彈(logic bombs)",
         "C": "特洛依木馬(trojan horse)",
-        "D": "制壓(super zapping) 34"
+        "D": "制壓(super zapping)"
       },
       "answer": "B",
       "explanation": ""
@@ -6360,8 +6361,9 @@
         "C": "RSA數位簽章(digital signature)",
         "D": "非對稱式加解密技術"
       },
-      "answer": "A",
-      "explanation": ""
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-106-29",
@@ -6378,7 +6380,7 @@
         "A": "186.62 Mbps",
         "B": "1.49 Gbps",
         "C": "14.93 Gbps",
-        "D": "18.67 Gbps 40"
+        "D": "18.67 Gbps"
       },
       "answer": "B",
       "explanation": ""
@@ -6398,7 +6400,7 @@
         "A": "SMTP",
         "B": "ARP",
         "C": "RIP",
-        "D": "SNMP 43"
+        "D": "SNMP"
       },
       "answer": "D",
       "explanation": ""
@@ -6438,10 +6440,11 @@
         "A": "Google Docs /軟體即服務(Software as a service)",
         "B": "Google App Engine /平台即服務(Platform as a service)",
         "C": "Amazon SQS/SNS /平台即服務(Platform as a service)",
-        "D": "Microsoft Azure /基礎設備即服務(Infrastructure as a service) 49"
+        "D": "Microsoft Azure /基礎設備即服務(Infrastructure as a service)"
       },
-      "answer": "D",
-      "explanation": ""
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-106-33",
@@ -6458,7 +6461,7 @@
         "A": "10.14.64.255",
         "B": "10.14.73.255",
         "C": "10.14.95.255",
-        "D": "10.14.131.255 26"
+        "D": "10.14.131.255"
       },
       "answer": "C",
       "explanation": ""
@@ -6478,7 +6481,7 @@
         "A": "presentation部分",
         "B": "interrupt部分",
         "C": "logic部分",
-        "D": "data部分 29"
+        "D": "data部分"
       },
       "answer": "A",
       "explanation": ""
@@ -6498,7 +6501,7 @@
         "A": "OSI模型的會議層對應至DoD的網路層",
         "B": "OSI模型的實體層對應至DoD的傳輸層",
         "C": "OSI模型的表現層對應至DoD的應用層",
-        "D": "OSI模型的傳輸層對應至DoD的鏈結層 32"
+        "D": "OSI模型的傳輸層對應至DoD的鏈結層"
       },
       "answer": "C",
       "explanation": ""
@@ -6518,7 +6521,7 @@
         "A": "鑑別性",
         "B": "機密性",
         "C": "完整性",
-        "D": "不可否認性 35"
+        "D": "不可否認性"
       },
       "answer": "C",
       "explanation": ""
@@ -6558,7 +6561,7 @@
         "A": "master",
         "B": "slave-only",
         "C": "cache-only",
-        "D": "cache 41"
+        "D": "cache"
       },
       "answer": "C",
       "explanation": ""
@@ -6578,7 +6581,7 @@
         "A": "甲乙丙",
         "B": "甲丙丁",
         "C": "乙丙丁",
-        "D": "甲乙丁 44"
+        "D": "甲乙丁"
       },
       "answer": "D",
       "explanation": ""
@@ -6593,12 +6596,12 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 40,
-      "question": "關於無線網路的敘述，下列哪些正確？ 甲、LTE是新一代行動無線寬頻技術 乙、Wi-Max使用 IEEE802.16 的標準 丙、藍芽屬於802.11的標準 丁、Wi-Fi屬於一種無線區域網路 戊、3G、3.5G、4G技術主要差別在於傳輸距離",
+      "question": "關於無線網路的敘述，下列哪些正確？ 甲、LTE是新一代行動無線寬頻技術 乙、Wi-Max使用 IEEE802.16 的標準 丙、藍芽屬於802.11的標準 丁、Wi-Fi屬於一種無線區域網路 戊、3G、3.5G、4G技術主要差別在於傳輸距離",
       "options": {
         "A": "甲丙丁",
         "B": "甲乙丁",
         "C": "甲乙丙丁",
-        "D": "甲乙丙丁戊 47"
+        "D": "甲乙丙丁戊"
       },
       "answer": "B",
       "explanation": ""
@@ -6618,7 +6621,7 @@
         "A": "漢明碼",
         "B": "BCD碼",
         "C": "EBCDIC碼",
-        "D": "同位元碼 50"
+        "D": "同位元碼"
       },
       "answer": "A",
       "explanation": ""
@@ -6658,7 +6661,7 @@
         "A": "存活時間(TTL)",
         "B": "最大傳送單位(MTU)",
         "C": "服務類型(TOS)",
-        "D": "分割定位(FO) 30"
+        "D": "分割定位(FO)"
       },
       "answer": "B",
       "explanation": ""
@@ -6677,8 +6680,8 @@
       "options": {
         "A": "兩者同時具有資料傳輸的隱密性",
         "B": "兩者同時具有傳輸資料的完整性",
-        "C": "兩者同時具有交易的不可否認性",
-        "D": "SET的安全等級較SSL為高 33"
+        "C": "兩者同時具有交易的不可否認性",
+        "D": "SET的安全等級較SSL為高"
       },
       "answer": "C",
       "explanation": ""
@@ -6698,7 +6701,7 @@
         "A": "甲乙",
         "B": "乙丁",
         "C": "丁戊",
-        "D": "乙戊 36"
+        "D": "乙戊"
       },
       "answer": "D",
       "explanation": ""
@@ -6718,7 +6721,7 @@
         "A": "立刻重送Ethernet frame",
         "B": "電腦送出一個壅塞(jam)信號",
         "C": "Backoff值重設為0",
-        "D": "Backoff值減1 39"
+        "D": "Backoff值減1"
       },
       "answer": "B",
       "explanation": ""
@@ -6738,7 +6741,7 @@
         "A": "以甲的私鑰加密",
         "B": "以甲的公鑰加密",
         "C": "以乙的私鑰加密",
-        "D": "以乙的公鑰加密 42"
+        "D": "以乙的公鑰加密"
       },
       "answer": "A",
       "explanation": ""
@@ -6758,7 +6761,7 @@
         "A": "電腦在傳送資料前須先取得權杖(Token)記號，才能開始傳送資料",
         "B": "每個電腦要傳送資料前，都會先偵測網路上是否有其他電腦正在傳輸資料",
         "C": "連接到區域網路上各節點的電腦，都可以接收到資料",
-        "D": "常用於乙太網路(Ethernet)架構 45"
+        "D": "常用於乙太網路(Ethernet)架構"
       },
       "answer": "A",
       "explanation": ""
@@ -7060,8 +7063,9 @@
         "C": "採用頁替換法則時，頁框(Frame)個數增加，取頁失敗(Page Fault)次數不增反降，稱為畢雷 帝異常現象(Belady’s anormaly)",
         "D": "最久未用的頁取代法(LRU)，其策略符合局限性理論(Theory of Locality)"
       },
-      "answer": "B",
-      "explanation": ""
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-107-14",
@@ -7780,8 +7784,9 @@
         "C": "W3C",
         "D": "HTML5"
       },
-      "answer": "B",
-      "explanation": ""
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-107-50",
@@ -7933,7 +7938,7 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 7,
-      "question": "設 X 1 , X 2 , X 3 , X 4 為 4 個獨立之隨機變數且都來自於常態分布 N(8 , 16)，已知 X  = ∑ X  /4，試 問下列何者為 X  之標準誤( Var(X  ) )？",
+      "question": "設 X 1 , X 2 , X 3 , X 4 為 4 個獨立之隨機變數且都來自於常態分布 N(8 , 16)，已知 X ̅ = ∑ X i 4 1 /4，試 問下列何者為 X ̅ 之標準誤( √ Var(X ̅ ) )？",
       "options": {
         "A": "16",
         "B": "8",
@@ -7953,7 +7958,7 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 8,
-      "question": "班上學生人數共 20 人，第一次統計考試中，學生唸書時間及成績之判定係數(coefficient of determination)為 80 %。迴歸方程式之變異數   估計式的標準誤(standard error of estimate)為 10。以上資訊可編製變異數分析表(ANOVA)表，試問總變異(total sum of square)為何？",
+      "question": "班上學生人數共 20 人，第一次統計考試中，學生唸書時間及成績之判定係數(coefficient of determination)為 80 %。迴歸方程式之變異數 휎 2 估計式的標準誤(standard error of estimate)為 10。以上資訊可編製變異數分析表(ANOVA)表，試問總變異(total sum of square)為何？",
       "options": {
         "A": "7,200",
         "B": "9,000",
@@ -8073,7 +8078,7 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 14,
-      "question": "對於標準常態分布 Z，設 Z  表示 P(Z > Z  ) = α 之百分位點，0 < α < 1。下列何者正確？",
+      "question": "對於標準常態分布 Z，設 Z α 表示 P(Z > Z α ) = α 之百分位點，0 < α < 1。下列何者正確？",
       "options": {
         "A": "Z 0.5 = 0.5",
         "B": "Z 0.5 = 1.96",
@@ -8095,7 +8100,7 @@
       "number": 15,
       "question": "設 X 1 , X 2 , ..., X n 表一組獨立且來自於常態分布 N(μ , 1) 之隨機樣本。下列何者不是 μ 之不偏估 計(unbiased estimate)？",
       "options": {
-        "A": "X  (樣本平均值)",
+        "A": "X ̅ (樣本平均值)",
         "B": "X 1",
         "C": "( X 1 + X 2 ) / 2",
         "D": "X (1) (最小順序統計量)"
@@ -8133,10 +8138,10 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 17,
-      "question": "設樣本空間 S={ ,   ,   ,  ,   }，其中  ,   ,...,   為樣本點(sample point)。各樣本點機率 為  (  ) = 0.3 , P(  ) = 0.3 , P(  ) = 0.1 , P( ) = 0.15。令 A = {  ,  ,   } 和 B = {   ,  }， 下列何者正確？",
+      "question": "設樣本空間 S={퐸 1 , 퐸 2 , 퐸 3 , 퐸 4 , 퐸 5 }，其中 퐸 1 , 퐸 2 ,..., 퐸 5 為樣本點(sample point)。各樣本點機率 為 푃 ( 퐸 1 ) = 0.3 , P(퐸 2 ) = 0.3 , P(퐸 3 ) = 0.1 , P(퐸 4 ) = 0.15。令 A = { 퐸 1 , 퐸 4 , 퐸 5 } 和 B = { 퐸 3 , 퐸 4 }， 下列何者正確？",
       "options": {
-        "A": "P( E  ) = 0.1",
-        "B": "P( A∩B  ) = 0.4",
+        "A": "P( E 5 ) = 0.1",
+        "B": "P( A∩B c ) = 0.4",
         "C": "P ( B | A ) = 0.25",
         "D": "A 和 B 不獨立"
       },
@@ -8153,12 +8158,12 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 18,
-      "question": "設事件 和  之驗前機率為 P ( A ) = 0.4 和 P( A  ) = 0.6，已知 和  互斥，P ( B | A ) = 0.2 和 P ( B | A  ) = 0.1，下列何者正確？",
+      "question": "設事件 퐴 1 和 퐴 2 之驗前機率為 P ( A 1 ) = 0.4 和 P( A 2 ) = 0.6，已知 퐴 1 和 퐴 2 互斥，P ( B | A 1 ) = 0.2 和 P ( B | A 2 ) = 0.1，下列何者正確？",
       "options": {
-        "A": "P ( A | B ) = 3/7",
-        "B": "P( ∩! ) = 0.06",
+        "A": "P ( A 1 | B ) = 3/7",
+        "B": "P( 퐴 1 ∩퐵 ) = 0.06",
         "C": "P(B) = 0.14",
-        "D": "P( A  ∪B ) = 0.46"
+        "D": "P( A 2 ∪B ) = 0.46"
       },
       "answer": "C",
       "explanation": ""
@@ -8780,8 +8785,9 @@
         "C": "無法直接透過 SQL 來查詢 Hadoop 儲存之資料",
         "D": "Apache Hive 就是把 SQL 編譯成 Map Reduce，從而讀取和操作 Hadoop 上之資料"
       },
-      "answer": "B",
-      "explanation": ""
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-108-50",
@@ -9976,7 +9982,7 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 9,
-      "question": "代數函數X=A' B' +AB為下列 何種邏輯閘(Gate)？",
+      "question": "代數函數X=A ̅ B ̅ +AB為下列何種邏輯閘(Gate)？",
       "options": {
         "A": "NAND",
         "B": "NOR",
@@ -10016,10 +10022,10 @@
       "subject_name": "計算機原理、網路概論",
       "stage_id": 0,
       "number": 11,
-      "question": "下列何者為布林函數ABC+A' BC+ABC' +A' BC' +B' 簡化之結果？",
+      "question": "下列何者為布林函數ABC+A ̅ BC+ABC ̅ +A ̅ BC ̅ +B ̅ 簡化之結果？",
       "options": {
         "A": "1",
-        "B": "A' C+B",
+        "B": "A ̅ C+B",
         "C": "B",
         "D": "C"
       },
@@ -10543,8 +10549,9 @@
         "C": "WEP",
         "D": "WPS"
       },
-      "answer": "D",
-      "explanation": ""
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-110-38",
@@ -10698,10 +10705,10 @@
       "number": 45,
       "question": "下列有關物聯網層級架構由下而上的順序，何者正確？",
       "options": {
-        "A": "感知層網路層應用層",
-        "B": "網路層感知層應用層",
-        "C": "應用層網路層感知層",
-        "D": "網路層應用層感知層"
+        "A": "感知層→網路層→應用層",
+        "B": "網路層→感知層→應用層",
+        "C": "應用層→網路層→感知層",
+        "D": "網路層→應用層→感知層"
       },
       "answer": "A",
       "explanation": ""
@@ -12003,8 +12010,9 @@
         "C": "Dijkstra",
         "D": "Kruskal"
       },
-      "answer": "D",
-      "explanation": ""
+      "answer": "A,D",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-112-11",
@@ -12223,8 +12231,9 @@
         "C": "RAID 5",
         "D": "RAID 1 + 0"
       },
-      "answer": "B",
-      "explanation": ""
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-112-22",
@@ -12443,8 +12452,9 @@
         "C": "橋接器可分割廣播網域",
         "D": "交換器可將數位轉換為類比訊號"
       },
-      "answer": "A",
-      "explanation": ""
+      "answer": "A,B",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-it-112-33",
@@ -13143,10 +13153,9 @@
         "C": "72",
         "D": "5040"
       },
-      "answer": "A",
+      "answer": "送分",
       "explanation": "",
-      "disputed": true,
-      "incomplete": true
+      "disputed": true
     },
     {
       "id": "state-it-113-18",
@@ -13665,7 +13674,7 @@
         "C": "30",
         "D": "31"
       },
-      "answer": "B",
+      "answer": "B,C",
       "explanation": "",
       "disputed": true
     },

@@ -2,7 +2,7 @@
   "bankId": "common_state_english",
   "name": "國營聯招英文",
   "description": "經濟部國營事業聯招 共同科目「英文」測驗題（字彙、文法、克漏字、閱讀測驗），100–114 年。",
-  "bankVersion": 5,
+  "bankVersion": 8,
   "last_synced_at": "2026-11-28T11:24:43.853Z",
   "levels": [
     "state"
@@ -3044,7 +3044,7 @@
         "C": "flavors",
         "D": "ingredients"
       },
-      "answer": "C",
+      "answer": "C,D",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
@@ -3357,7 +3357,7 @@
         "C": "manner",
         "D": "good-mannered"
       },
-      "answer": "B",
+      "answer": "B,D",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
@@ -3377,12 +3377,12 @@
         "state_english"
       ],
       "number": 16,
-      "question": "Playing sports in school _____ meant to teach teamwork and leadership skills students can use later in life. (A) which is an activity (B) because activity is (C) being an activity which is (D) is an activity [D] 1 7 ______________ is guaranteed, or we will refund your money 100%.",
+      "question": "Playing sports in school _____ meant to teach teamwork and leadership skills students can use later in life.",
       "options": {
-        "A": "Satisfying",
-        "B": "Satisfied",
-        "C": "Satisfactory",
-        "D": "Satisfaction"
+        "A": "which is an activity",
+        "B": "because activity is",
+        "C": "being an activity which is",
+        "D": "is an activity"
       },
       "answer": "D",
       "case_context": null,
@@ -3429,12 +3429,12 @@
         "state_english"
       ],
       "number": 19,
-      "question": "The banks complained that they _____ adequate notice regarding this new monetary policy. (A) are being given (B) had only been given(C) had not given (D) had not been given [C] 2 0 Having experienced many failures, Jackson starts to fear __________ the future holds for him.",
+      "question": "The banks complained that they _____ adequate notice regarding this new monetary policy.",
       "options": {
-        "A": "that",
-        "B": "whether",
-        "C": "what",
-        "D": "when"
+        "A": "are being given",
+        "B": "had only been given",
+        "C": "had not given",
+        "D": "had not been given"
       },
       "answer": "D",
       "case_context": null,
@@ -3507,12 +3507,12 @@
         "state_english"
       ],
       "number": 23,
-      "question": "The end of year sales seminar will be held on ________ Saturday the 21st or Sunday the 22 nd . (A) both (B) either (C) neither (D) or [C] 2 4__________ I reached the front porch when it started pouring.",
+      "question": "The end of year sales seminar will be held on ________ Saturday the 21st or Sunday the 22 nd .",
       "options": {
-        "A": "After",
-        "B": "As soon as",
-        "C": "Scarcely had",
-        "D": "No sooner had"
+        "A": "both",
+        "B": "either",
+        "C": "neither",
+        "D": "or"
       },
       "answer": "B",
       "case_context": null,
@@ -3533,7 +3533,7 @@
         "state_english"
       ],
       "number": 24,
-      "question": "________ I reached the front porch when it started pouring.",
+      "question": "__________ I reached the front porch when it started pouring.",
       "options": {
         "A": "After",
         "B": "As soon as",
@@ -3689,7 +3689,7 @@
         "state_english"
       ],
       "number": 30,
-      "question": "When we exchanged greetings with him, he had his eyes turned away. It was hard to tell if he was ________ happy to see us.",
+      "question": "When we exchanged greetings with him, he had his eyes turned away. It was hard to tell if he was _____ happy to see us.",
       "options": {
         "A": "genuinely",
         "B": "tediously",
@@ -3715,7 +3715,7 @@
         "state_english"
       ],
       "number": 31,
-      "question": "",
+      "question": "依據上文，選出第 31 題最適當的答案。",
       "options": {
         "A": "conventional",
         "B": "convenient",
@@ -3723,7 +3723,7 @@
         "D": "such"
       },
       "answer": "D",
-      "case_context": null,
+      "case_context": "二、克漏字 The internship—a spell of cv-burnishing work experience--is now ubiquitous across America and beyond. This year young Americans will complete perhaps one million 31 placements; Google alone recruited 3,000 interns this summer, 32 them the chance to “do cool things that matter”. Brussels and Luxembourg are the summer homes of 1,400 stagiaires, 33 embryonic Eurocrats, doing five-month spells at the European Commission. The “Big Four” audit companies—Deloitte, Ernst & Young, KPMG and PricewaterhouseCoopers(PWC)—will 34 more than 30,000 interns this year. Bank of China runs an eight-week program (“full of contentment, yet indescribable”, according to an intern 35 on its website); Alibaba, a Chinese online-retailing behemoth, has a global scheme. Infosy, an Indian tech giant, brings 150 interns from around the world to Bangalore each year.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
@@ -3741,7 +3741,7 @@
         "state_english"
       ],
       "number": 32,
-      "question": "",
+      "question": "依據上文，選出第 32 題最適當的答案。",
       "options": {
         "A": "humiliating",
         "B": "misleading",
@@ -3749,7 +3749,7 @@
         "D": "seducing"
       },
       "answer": "C",
-      "case_context": null,
+      "case_context": "二、克漏字 The internship—a spell of cv-burnishing work experience--is now ubiquitous across America and beyond. This year young Americans will complete perhaps one million 31 placements; Google alone recruited 3,000 interns this summer, 32 them the chance to “do cool things that matter”. Brussels and Luxembourg are the summer homes of 1,400 stagiaires, 33 embryonic Eurocrats, doing five-month spells at the European Commission. The “Big Four” audit companies—Deloitte, Ernst & Young, KPMG and PricewaterhouseCoopers(PWC)—will 34 more than 30,000 interns this year. Bank of China runs an eight-week program (“full of contentment, yet indescribable”, according to an intern 35 on its website); Alibaba, a Chinese online-retailing behemoth, has a global scheme. Infosy, an Indian tech giant, brings 150 interns from around the world to Bangalore each year.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
@@ -3767,15 +3767,15 @@
         "state_english"
       ],
       "number": 33,
-      "question": "(A) and (B) from (C) or (D) to [B] 3 4",
+      "question": "依據上文，選出第 33 題最適當的答案。",
       "options": {
-        "A": "bargain",
-        "B": "employ",
-        "C": "kidnap",
-        "D": "penetrate"
+        "A": "and",
+        "B": "from",
+        "C": "or",
+        "D": "to"
       },
       "answer": "C",
-      "case_context": null,
+      "case_context": "二、克漏字 The internship—a spell of cv-burnishing work experience--is now ubiquitous across America and beyond. This year young Americans will complete perhaps one million 31 placements; Google alone recruited 3,000 interns this summer, 32 them the chance to “do cool things that matter”. Brussels and Luxembourg are the summer homes of 1,400 stagiaires, 33 embryonic Eurocrats, doing five-month spells at the European Commission. The “Big Four” audit companies—Deloitte, Ernst & Young, KPMG and PricewaterhouseCoopers(PWC)—will 34 more than 30,000 interns this year. Bank of China runs an eight-week program (“full of contentment, yet indescribable”, according to an intern 35 on its website); Alibaba, a Chinese online-retailing behemoth, has a global scheme. Infosy, an Indian tech giant, brings 150 interns from around the world to Bangalore each year.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
@@ -3793,7 +3793,7 @@
         "state_english"
       ],
       "number": 34,
-      "question": "The “Big Four” audit companies—Deloitte, Ernst & Young, KPMG and PricewaterhouseCoopers(PWC)—will ________ more than 30,000 interns this year.",
+      "question": "依據上文，選出第 34 題最適當的答案。",
       "options": {
         "A": "bargain",
         "B": "employ",
@@ -3801,7 +3801,7 @@
         "D": "penetrate"
       },
       "answer": "B",
-      "case_context": "The internship—a spell of cv-burnishing work experience—is now ubiquitous across America and beyond. This year young Americans will complete perhaps one million __31__ placements; Google alone recruited 3,000 interns this summer, __32__ them the chance to “do cool things that matter”. Brussels and Luxembourg are the summer homes of 1,400 *stagiaires*, __33__ embryonic Eurocrats, doing five-month spells at the European Commission. The “Big Four” audit companies—Deloitte, Ernst & Young, KPMG and PricewaterhouseCoopers(PWC)—will __34__ more than 30,000 interns this year. Bank of China runs an eight-week program (“full of contentment, yet indescribable”, according to an intern __35__ on its website); Alibaba, a Chinese online-retailing behemoth, has a global scheme. Infosys, an Indian tech giant, brings 150 interns from around the world to Bangalore each year.",
+      "case_context": "二、克漏字 The internship—a spell of cv-burnishing work experience--is now ubiquitous across America and beyond. This year young Americans will complete perhaps one million 31 placements; Google alone recruited 3,000 interns this summer, 32 them the chance to “do cool things that matter”. Brussels and Luxembourg are the summer homes of 1,400 stagiaires, 33 embryonic Eurocrats, doing five-month spells at the European Commission. The “Big Four” audit companies—Deloitte, Ernst & Young, KPMG and PricewaterhouseCoopers(PWC)—will 34 more than 30,000 interns this year. Bank of China runs an eight-week program (“full of contentment, yet indescribable”, according to an intern 35 on its website); Alibaba, a Chinese online-retailing behemoth, has a global scheme. Infosy, an Indian tech giant, brings 150 interns from around the world to Bangalore each year.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
@@ -3819,7 +3819,7 @@
         "state_english"
       ],
       "number": 35,
-      "question": "",
+      "question": "依據上文，選出第 35 題最適當的答案。",
       "options": {
         "A": "quoted",
         "B": "recycled",
@@ -3827,7 +3827,7 @@
         "D": "tackled"
       },
       "answer": "A",
-      "case_context": null,
+      "case_context": "二、克漏字 The internship—a spell of cv-burnishing work experience--is now ubiquitous across America and beyond. This year young Americans will complete perhaps one million 31 placements; Google alone recruited 3,000 interns this summer, 32 them the chance to “do cool things that matter”. Brussels and Luxembourg are the summer homes of 1,400 stagiaires, 33 embryonic Eurocrats, doing five-month spells at the European Commission. The “Big Four” audit companies—Deloitte, Ernst & Young, KPMG and PricewaterhouseCoopers(PWC)—will 34 more than 30,000 interns this year. Bank of China runs an eight-week program (“full of contentment, yet indescribable”, according to an intern 35 on its website); Alibaba, a Chinese online-retailing behemoth, has a global scheme. Infosy, an Indian tech giant, brings 150 interns from around the world to Bangalore each year.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
@@ -3845,15 +3845,15 @@
         "state_english"
       ],
       "number": 36,
-      "question": "What is the author’s purpose in writing this passage? (A) To clarify a myth about ice cream flavors. (B) To discuss the evolution of ice cream in America. (C) To inform us about the history of ice cream. (D) To provide reasons for the popularity of ice cream. [D] 3 7According to the passage, which of the following is NOT true?",
+      "question": "What is the author’s purpose in writing this passage?",
       "options": {
-        "A": "Marco Polo brought the recipe for sherbet from the Orient.",
-        "B": "The Roman emperor Nero enjoyed ice and fruit juices.",
-        "C": "Henry II of France served ice cream to celebrate his marriage.",
-        "D": "The Italians are generally credited for creating the first sherbet."
+        "A": "To clarify a myth about ice cream flavors.",
+        "B": "To discuss the evolution of ice cream in America.",
+        "C": "To inform us about the history of ice cream.",
+        "D": "To provide reasons for the popularity of ice cream."
       },
       "answer": "C",
-      "case_context": "三、閱讀測驗 The exact historical origins of the ice cream that young and old alike adore are shrouded in mystery. Before this popular dessert was invented, Marco Polo had returned from the Orient with a recipe fo r sherbet. Hundred of years earlier, the Roman emperor Nero had snow and ice rushed to Rome from the mountains by special teams of runners. He then flavored the ice with fruit juices. Ice creams like the modern variety were probably invented in Italy, where it quickly became an expensive treat fo r the very rich. King Charles I of England bragged of his secret recipe for ice cream; Henry II of France served a different flavor to his court each day for a month to mark his marriage. In America, Thomas Jefferson also bragged of his secret flavors. George Washington, according to a merchant’s book, spent almost $200 on ice cream in 1790. And Dolly Madison served ice cream at her husband’s Second Inaugural at the White House. It was pointedly evident that the cream was from the president’s cows; the fruit, from the White House garden. Not until the nineteenth century, when insulated icehouses for keeping ice and hand-cranked ice-cream freezers were invented, were the lower classes able to afford ice cream.",
+      "case_context": "三、閱讀測驗 The exact historical origins of the ice cream that young and old alike adore are shrouded in mystery. Before this popular dessert was invented, Marco Polo had returned from the Orient with a recipe fo r sherbet. Hundred of years earlier, the Roman emperor Nero had snow and ice rushed to Rome from the mountains by special teams of runners. He then flavored the ice with fruit juices. Ice creams like the modern variety were probably invented in Italy, where it quickly became an expensive treat fo r the very rich. King Charles I of England bragged of his secret recipe for ice cream; Henry II of France served a different flavor to his court each day for a month to mark his marriage. In America, Thomas Jefferson also bragged of his secret flavors. George Washington, according to a merchant’s book, spent almost $200 on ice cream in 1790. And Dolly Madison served ice cream at her husband’s Second Inaugural at the White House. It was pointedly evident that the cream was from the president’s cows; the fruit, from the White House garden. Not until the nineteenth century, when insulated icehouses for keeping ice and hand-cranked ice-cream freezers were invented, were the lower classes able to afford ice cream.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
@@ -3923,7 +3923,7 @@
         "state_english"
       ],
       "number": 39,
-      "question": "The passage suggests that ______.",
+      "question": "The passage suggests that _____.",
       "options": {
         "A": "Dolly Madison could make ice creams better than anyone else",
         "B": "after the lower classes could afford ice cream, the rich lost interest in the treat",
@@ -3931,7 +3931,7 @@
         "D": "it wasn't until 1800 that ice cream was made available to the general public"
       },
       "answer": "D",
-      "case_context": "The exact historical origins of the ice cream that young and old alike adore are shrouded in mystery. Before this popular dessert was invented, Marco Polo had returned from the Orient with a recipe for sherbet. Hundred of years earlier, the Roman emperor Nero had snow and ice rushed to Rome from the mountains by special teams of runners. He then flavored the ice with fruit juices. Ice creams like the modern variety were probably invented in Italy, where it quickly became an expensive treat for the very rich. King Charles I of England bragged of his secret recipe for ice cream; Henry II of France served a different flavor to his court each day for a month to mark his marriage. In America, Thomas Jefferson also bragged of his secret flavors. George Washington, according to a merchant's book, spent almost $200 on ice cream in 1790. And Dolly Madison served ice cream at her husband's Second Inaugural at the White House. It was pointedly evident that the cream was from the president's cows; the fruit, from the White House garden. Not until the nineteenth century, when insulated icehouses for keeping ice and hand-cranked ice-cream freezers were invented, were the lower classes able to afford ice cream.",
+      "case_context": "三、閱讀測驗 The exact historical origins of the ice cream that young and old alike adore are shrouded in mystery. Before this popular dessert was invented, Marco Polo had returned from the Orient with a recipe fo r sherbet. Hundred of years earlier, the Roman emperor Nero had snow and ice rushed to Rome from the mountains by special teams of runners. He then flavored the ice with fruit juices. Ice creams like the modern variety were probably invented in Italy, where it quickly became an expensive treat fo r the very rich. King Charles I of England bragged of his secret recipe for ice cream; Henry II of France served a different flavor to his court each day for a month to mark his marriage. In America, Thomas Jefferson also bragged of his secret flavors. George Washington, according to a merchant’s book, spent almost $200 on ice cream in 1790. And Dolly Madison served ice cream at her husband’s Second Inaugural at the White House. It was pointedly evident that the cream was from the president’s cows; the fruit, from the White House garden. Not until the nineteenth century, when insulated icehouses for keeping ice and hand-cranked ice-cream freezers were invented, were the lower classes able to afford ice cream.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
@@ -4242,13 +4242,14 @@
         "C": "feet",
         "D": "minds"
       },
-      "answer": "B",
+      "answer": "B,D",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-104-12",
@@ -4346,13 +4347,14 @@
         "C": "back and forth",
         "D": "inside out"
       },
-      "answer": "B",
+      "answer": "送分",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-104-16",
@@ -4918,13 +4920,14 @@
         "C": "winter is the worst season for fires.",
         "D": "fire prevention techniques vary from region to region."
       },
-      "answer": "D",
+      "answer": "C,D",
       "case_context": "三、閱讀測驗 Weather seems to be the most important factor dictating the severity of forest fires. Hot, dry weather lowers the moisture content of fuel. Once a fire has started, wind would become influential concerning oxygen supply and the rate of spread. Other important factors include forest types and forest conditions. For example, fire is more likely to occur in conifers than in hardwoods; slash-covered or brushy areas are especially hazardous because the rate at which combustion consumes fuel is related to fuelvolume or surface area. Some fires are caused by lightening; others are caused by people. Those caused by people may be accidental or intentional. Regional differences exist regarding the causes of fire. For example, fires in Rocky Mountains present a different picture from the fires in the South. 70 percent of the fires in the former area are caused by lightening, whereas intentional fires take up to 40 percent in the later.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-104-38",
@@ -5672,13 +5675,14 @@
         "C": "forward",
         "D": "supposed"
       },
-      "answer": "B",
+      "answer": "B,D",
       "case_context": "Nathaniel Hawthorne (1804-1864), one of America’s all-time major authors, had many disappointments in his literary career. Being of a melancholy nature, he was 26 to become gloomy about his future as a writer. Pessimism was Hawthorne’s bitterest foe. Three different times in his life Hawthorne had to give up writing as a livelihood and take a government job. At such times he had not been 27 his understanding wife Sophia he might very possibly have abandoned literature altogether. On one especially discouraging occasion, Hawthorne returned home with the announcement that he had just lost his government position. “What will we do now, Sophia?” he sighed in 28 . “This is the end.” American literature is beholden 29 Sophia for what happened next. Instead of 30 her husband for losing his job, she went to the cupboard, took down pen, ink, and paper, and placed them on the table. Then, caressing her husband affectionately, she smiled and said, “Just think of it! Now you’ll be completely free to write that book you’ve had in mind and couldn’t find time for.” Sophia’s positive attitude caused Hawthorne to master up enough courage to sit down at the table and begin work. The result was The Scarlet Letter, Hawthorne’s finest novel and one of the most valuable contributions to American literature.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-105-27",
@@ -6684,7 +6688,7 @@
         "A": "did Jack Hamilton seriously seek",
         "B": "sincerely Jack Hamilton sought",
         "C": "Jack Hamilton seriously sought",
-        "D": "Jack Hamilton has sincerely sought 三、克漏字"
+        "D": "Jack Hamilton has sincerely sought"
       },
       "answer": "A",
       "case_context": null,
@@ -6764,13 +6768,14 @@
         "C": "down",
         "D": "aside 29"
       },
-      "answer": "D",
+      "answer": "B,D",
       "case_context": "A new poll finds that many workers are still living hand-to-mouth. According to a study by the 1111 online job bank, some 40 percent of respondents say they spend their entire (26) every month. A further 9 percent need to borrow money to (27) . Of those workers who are able to put some money (28) in savings, the amount they can save (29) just 6,345 NT a month. Also, 92 percent of respondents were unsatisfied with their current salaries. About a quarter of respondents blamed this (30) low starting pay, 19 percent said it was hard to get raises, and about 10 percent says job opportunities are too few. 26",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-106-29",
@@ -6944,7 +6949,7 @@
         "A": "drink",
         "B": "drinking",
         "C": "of drinking",
-        "D": "to drink 四、閱讀測驗"
+        "D": "to drink"
       },
       "answer": "D",
       "case_context": "Taiwan’s Environmental Protection Administration (EPA) said it will include plastic straws as part of its measure to reduce plastic use. The EPA is (31) the public to reduce or eliminate the use of plastic straws in our daily lives, for it is the third most found plastic waste in the ocean. The EPA also planned to inhibit tea shops (32) customers plastic straws starting next year. According to the Liberty Times, the Taiwanese use about 3 billion straws every year. The straws reportedly take up to 500 years to rot, and they (33) in the sea and landfill and contribute to the pollution problem which kills marine wildlife and leaves tones of litter on beaches.... The public has different opinions on this issue. Some think it will be very inconvenient when buying drinks from tea shops, (34) others feel that it is environmental friendly and tea shops should come up with new designs of cups enabling customers (35) the beverage without using single-use plastic straws. 31",
@@ -7414,13 +7419,14 @@
         "C": "falls",
         "D": "fallen"
       },
-      "answer": "B",
+      "answer": "B,D",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-107-14",
@@ -7700,13 +7706,14 @@
         "C": "much larger than other brains are",
         "D": "while others larger than average 24"
       },
-      "answer": "D",
+      "answer": "送分",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-107-25",
@@ -8350,13 +8357,14 @@
         "C": "satisfaction",
         "D": "classification"
       },
-      "answer": "D",
+      "answer": "A,D",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-108-10",
@@ -10274,13 +10282,14 @@
         "C": "motivates",
         "D": "appreciates 1"
       },
-      "answer": "D",
+      "answer": "A,D",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-110-4",
@@ -11080,13 +11089,14 @@
         "C": "was more stable",
         "D": "were more stable"
       },
-      "answer": "B",
+      "answer": "B,D",
       "case_context": "The Stanford Marshmallow experiment is a psychological experiment to (31) children’s ability to control their impulses. The idea was to see (32) the difference was between children who managed to control their impulses and those who could not. The results showed that those who succeeded in (33) . the immediate temptation to eat the marshmallow were able to perform better at exams and (34) in other aspects of their lives than those who had grabbed the marshmallow directly. The researchers were also able to show that the impulsive group also seemed to suffer more (35) stress and problems in relationship in later life.",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-110-35",
@@ -11210,13 +11220,14 @@
         "C": "There is an increase in the amount of dopamine present in the brain when people are in love.",
         "D": "People’s brains are influenced by hormones and chemicals that cause them to feel the way they feel. 40"
       },
-      "answer": "B",
+      "answer": "A,B",
       "case_context": "Recent biological research indicates that there is a biochemical basis to love, which explains why people in love feel as if they were in a more beautiful world. Psychologists such as Dr. Elaine Hatfield, Robert Sternberg and Zick Rubin posit that love consists of three or more stages. The three main stages are lust, attraction, and attachment, while some of the other stages are intimacy, trust, and jealousy. Each stage is ruled or initiated by specific hormonal controllers. In their studies, every love passes through some of these stages and occurs due to the mediation of certain molecules in these specific chemical controllers. Biological research has shown that the hormones dominant in the different phases include testosterone and estrogen (the sexual hormones); dopamine, norepinephrine and serotonin (these are the “pleasure chemicals” - the hormones invoking feelings of pleasure and excitement); and oxytocin (the “cuddle chemical” - the hormone producing feelings of attachment to another person). For example, in the second phase of attraction, when people have the feeling of being in love, the little molecule phenylethylamine (known as PEA), controlling the love chemicals dopamine and noreinephrine, can cause feelings of elation, exhilaration and euphoria. People feel excited and fulfilled. Additionally, biological anthropologist Helen Fisher, an expert on romantic love, discusses what happens in the brain when people are in love and proposes that there is a dramatic increase in the amount of dopamine and norepinephrine present in the brain when one first becomes infatuated with another person. 38",
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-110-40",
@@ -11548,13 +11559,14 @@
         "C": "is, his",
         "D": "are, them"
       },
-      "answer": "C",
+      "answer": "B,C",
       "case_context": null,
       "level": "state",
       "shared_bank": "common_state_english",
       "parent_id": null,
       "is_deprecated": false,
-      "deprecated_reason": null
+      "deprecated_reason": null,
+      "disputed": true
     },
     {
       "id": "common_state_english-111-13",
@@ -11884,7 +11896,7 @@
         "A": "to talk about",
         "B": "mentioning",
         "C": "to mention",
-        "D": "being mentioned 三、克漏字"
+        "D": "being mentioned"
       },
       "answer": "B",
       "case_context": null,
@@ -12845,8 +12857,8 @@
       "options": {
         "A": "than meet the eyes",
         "B": "than meets the eye",
-        "C": "then meets the e ye",
-        "D": "yet meets the eye 【請另頁繼續作答】"
+        "C": "then meets the eye",
+        "D": "yet meets the eye"
       },
       "answer": "B",
       "case_context": null,

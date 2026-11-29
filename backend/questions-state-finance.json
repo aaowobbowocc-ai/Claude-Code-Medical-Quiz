@@ -4270,8 +4270,9 @@
         "C": "充分就業的失業率",
         "D": "沒有循環性失業的失業率"
       },
-      "answer": "C",
-      "explanation": ""
+      "answer": "C,D",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-finance-104-24",
@@ -7470,8 +7471,9 @@
         "C": "會計審核及成本審核",
         "D": "現金審核及預算審核"
       },
-      "answer": "A",
-      "explanation": ""
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-finance-107-34",
@@ -8110,8 +8112,9 @@
         "C": "在報價有效期內撤回報價",
         "D": "冒用他人名義或證件投標"
       },
-      "answer": "B",
-      "explanation": ""
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-finance-108-16",
@@ -9623,12 +9626,12 @@
       "subject_name": "政府採購法規、會計審計法規",
       "stage_id": 0,
       "number": 41,
-      "question": "各機關之決算須經何人簽名或蓋章後，分送該管上級機關及審計機關？ A○1EA出納人員A○2EA主辦會計人員A○3EA審計人員A○4EA機關長官",
+      "question": "各機關之決算須經何人簽名或蓋章後，分送該管上級機關及審計機關？ ○1出納人員○2主辦會計人員○3審計人員○4機關長官",
       "options": {
-        "A": "A○1EAA○2EA",
-        "B": "A○2EAA○4EA",
-        "C": "A○2EAA○3EA",
-        "D": "A○1EAA○4E 50"
+        "A": "○1○2",
+        "B": "○2○4",
+        "C": "○2○3",
+        "D": "○1○4"
       },
       "answer": "B",
       "explanation": ""
@@ -9650,8 +9653,9 @@
         "C": "應另行補編附入本年度決算",
         "D": "不需編入決算"
       },
-      "answer": "C",
-      "explanation": ""
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-finance-109-43",
@@ -9805,10 +9809,10 @@
       "number": 50,
       "question": "審計法有○1再審查○2聲明覆議○3聲復○4審核通知之規定，請問其發生先後次序下列何者正確？",
       "options": {
-        "A": "○3EAA○1EAA○2EAA○4EA",
-        "B": "A○1EAA○4EAA○3EAA○2EA",
-        "C": "A○4EAA○3EAA○2EAA○1EA",
-        "D": "A○2EAA○1EAA○3EAA○4E"
+        "A": "○3○1○2○4",
+        "B": "○1○4○3○2",
+        "C": "○4○3○2○1",
+        "D": "○2○1○3○4"
       },
       "answer": "C",
       "explanation": ""
@@ -10230,8 +10234,9 @@
         "C": "機關於無法自契約價款中扣除時得移送管轄法務部行政執行署(處)辦理",
         "D": "機關得將2倍之不正利益自契約價款中扣除"
       },
-      "answer": "C",
-      "explanation": ""
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-finance-110-22",
@@ -11850,8 +11855,9 @@
         "C": "請託或關說，得以錄音作成紀錄",
         "D": "不循法定程序，於招標前對預定辦理之採購事項提出請求不算請託或關說"
       },
-      "answer": "C",
-      "explanation": ""
+      "answer": "A,C",
+      "explanation": "",
+      "disputed": true
     },
     {
       "id": "state-finance-112-3",

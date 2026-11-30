@@ -49,6 +49,19 @@ const decode = s => {
  * 題庫被 NFC 正規化過、原卷沒有（相容表意文字），不收 NFKC 的話整卷都對不上
  * —— 見 project_nfc_normalize。
  */
+/*
+ * 99 年的試題卷是**含答案版**：正確選項的標記後面直接印著「<正確答案>」。
+ *   "A."  "B.<正確答案>"  "C."  "D."
+ * 不收掉的話那一格的文字變成「<正確答案>斜方肌」，跟題庫的「斜方肌」比就不符——
+ * 2026-11-30 的全站選項稽核有 4,305 筆假警報全是這一個原因（職能治療師／呼吸治療師／
+ * 獸醫師／牙醫師／放射師 99 年整卷 80/80 全報）。
+ * 順帶一提這個標記就是 99 年的答案來源（見 project_year_99_coverage），
+ * 所以 readPaperOptions 把它解出來的字母放在回傳值的 marked 裡。
+ */
+const CORRECT_MARK = /[<＜]\s*正確答案\s*[>＞]/;
+const CORRECT_MARK_G = new RegExp(CORRECT_MARK.source, 'g');
+const stripMark = t => String(t == null ? '' : t).replace(CORRECT_MARK_G, '').trim();
+
 const nz = s => decode(s).normalize('NFKC')
   .replace(/[（）]/g, c => (c === '（' ? '(' : ')'))
   .replace(/[，、]/g, ',').replace(/[。]/g, '.').replace(/[：]/g, ':').replace(/[；]/g, ';')
@@ -109,10 +122,10 @@ function readPaperOptions(mupdf, buf) {
    */
   if (!ok) {
     const lab = labelOptions(lines);
-    if (lab) return { opts: lab.opts, stems: lab.stems, ok: true, mode: 'label' };
+    if (lab) return { opts: lab.opts, stems: lab.stems, marked: lab.marked || {}, ok: true, mode: 'label' };
   }
 
-  const opts = {}, stems = {};
+  const opts = {}, stems = {}, markedPua = {};
   // 先把每一行切成「片段」：一行裡可能印著好幾個選項（短選項四個排同一列）。
   const seq = [];
   let cur = null, lastSolo = null;
@@ -121,15 +134,17 @@ function readPaperOptions(mupdf, buf) {
     const hm = /^(\d{1,3})\s*$/.exec(trimmed) || /^(\d{1,3})\s*[.、．]/.exec(trimmed);
     if (hm && l.x < 90) {
       cur = +hm[1]; lastSolo = null;
-      opts[cur] = opts[cur] || {}; stems[cur] = stems[cur] || '';
+      opts[cur] = opts[cur] || {}; stems[cur] = stems[cur] || '';   // eslint-disable-line
       const tail = trimmed.replace(/^\d{1,3}\s*[.、．]?\s*/, '');
-      if (tail) stems[cur] += tail;
+      if (tail) stems[cur] += glue(stems[cur], tail) + tail;
       seq.push({ kind: 'head', n: cur });
       continue;
     }
     if (!cur) continue;
     if (!MARK[l.t[0]]) {
-      if (!Object.keys(opts[cur]).length) stems[cur] += l.t;
+      // 題幹續行也要走 glue：英文題的 run 之間沒有空白字元，直接相接會把
+      // 「but to」＋「his throne.」黏成「but tohis throne.」（關務 115040 英文 #20）。
+      if (!Object.keys(opts[cur]).length) stems[cur] += glue(stems[cur], l.t) + l.t;
       /*
        * 續行：選項太長換行時，下一行沒有標記。只有在「上一行就只有一個選項」
        * 而且這一行的起點對得齊時才接 —— 四個選項排成一列的版型，
@@ -173,7 +188,16 @@ function readPaperOptions(mupdf, buf) {
     const nx = seq[i + 1];
     o.next = nx ? nx.kind : 'end';
   }
-  return { opts, stems, ok, mode: 'pua' };
+  // 含答案版的標記也可能出現在 PUA 版型的格子裡，統一收掉
+  for (const n of Object.keys(opts)) {
+    for (const k of Object.keys(opts[n])) {
+      const o = opts[n][k];
+      if (CORRECT_MARK.test(String(o.raw)) || CORRECT_MARK.test(String(o.fullRaw))) markedPua[n] = k;
+      o.raw = stripMark(o.raw);
+      if (o.fullRaw != null) o.fullRaw = stripMark(o.fullRaw);
+    }
+  }
+  return { opts, stems, marked: markedPua, ok, mode: 'pua' };
 }
 
 /**
@@ -215,7 +239,7 @@ function labelOptions(lines) {
   if (!top || top[1] < 5) return null;
   const numX = +top[0];
 
-  const opts = {}, stems = {}, seq = [];
+  const opts = {}, stems = {}, seq = [], marked = {};
   let cur = null, lastN = 0, lastLetter = null;
   for (const r of rows) {
     const t = r.t.trim();
@@ -254,7 +278,9 @@ function labelOptions(lines) {
       const L = seg.L;
       for (const o of Object.values(opts[cur])) o.open = false;
       if (opts[cur][L] === undefined) {
-        const raw = joinRow(seg.runs).trim().replace(LETTER, '');
+        const raw0 = joinRow(seg.runs).trim().replace(LETTER, '');
+        if (CORRECT_MARK.test(raw0)) marked[cur] = L;   // 含答案版：這一格就是正解
+        const raw = stripMark(raw0);
         opts[cur][L] = { raw, fullRaw: raw, next: null, open: segs.length === 1, lines: 0 };
       }
       lastLetter = L;
@@ -270,7 +296,7 @@ function labelOptions(lines) {
     if (nm && Math.abs(r.x - numX) <= 3 && +nm[1] > lastN && +nm[1] <= lastN + 3) {
       cur = lastN = +nm[1];
       opts[cur] = opts[cur] || {};
-      stems[cur] = (stems[cur] || '') + nm[2].trim();
+      stems[cur] = (stems[cur] || '') + glue(stems[cur] || '', nm[2].trim()) + nm[2].trim();
       lastLetter = null;
       seq.push({ kind: 'head', n: cur });
       continue;
@@ -283,7 +309,7 @@ function labelOptions(lines) {
         o.fullRaw += glue(o.fullRaw, t) + t;
         o.lines++;
       } else if (o) o.open = false;
-    } else stems[cur] += t;
+    } else stems[cur] += glue(stems[cur], t) + t;   // 同上，英文題的 run 要補回空白
     seq.push({ kind: 'text', n: cur });
   }
   for (let i = 0; i < seq.length; i++) {
@@ -296,7 +322,7 @@ function labelOptions(lines) {
   // 四個選項齊全的題太少 → 判定不是這個版型，交回去當作認不得
   const full = Object.keys(opts).filter(n => Object.keys(opts[n]).length === 4).length;
   if (full < 5 || full < Object.keys(opts).length * 0.6) return null;
-  return { opts, stems };
+  return { opts, stems, marked };
 }
 
 /**

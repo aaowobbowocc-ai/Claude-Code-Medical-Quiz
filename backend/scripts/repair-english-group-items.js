@@ -89,15 +89,52 @@ function clozeRows() {
   return out;
 }
 
+/**
+ * 第三個來源（規則算出來的，不是清單）：**題幹就是它自己的選項 A**。
+ *   關務 111050 英文 #9  題幹「mentioning」  A「mentioning」B「frustration」C「blooming」D「fruition」
+ * 使用者看到的題目是一個單字、四個選項是另外四個單字，完全不能作答。
+ * 成因是克漏字題組：原卷那個題號只有一個裸題號（空格在文章裡），
+ * 切點抓錯就把第一個選項當成題幹收進來。
+ *
+ * ⚠️ 為什麼不繼續只讀 _tmp/fragment-stems.json：那是 2026-10 當時手上那 40 題的
+ * 快照，114／115 年的卷補進來之後整批漏掉（實測全站 69 題，清單只認得其中 0 題）。
+ * 硬編清單會隨題庫長大而失效，判準要寫成規則（見 feedback_fix_ledger_rerun）。
+ */
+function stemIsOwnOptionRows() {
+  const out = [];
+  for (const f of fs.readdirSync(BK).filter(n => /^questions(-.*)?\.json$/.test(n) && !/\.bak/.test(n))) {
+    let j;
+    try { j = JSON.parse(fs.readFileSync(path.join(BK, f), 'utf8')); } catch { continue; }
+    const arr = Array.isArray(j) ? j : j.questions; if (!arr) continue;
+    const exam = f === 'questions.json' ? 'doctor1' : f.replace('questions-', '').replace('.json', '');
+    for (const q of arr) {
+      // 題組情境段不算（情境是印在卷上的引言）
+      const stem = nospace(String(q.question || '').replace(/^【題組情境】[\s\S]*?\n\n/, ''));
+      if (!stem || stem.length > 40) continue;
+      if (!['A', 'B', 'C', 'D'].some(k => (q.options || {})[k] != null && nospace(q.options[k]) === stem)) continue;
+      out.push({ exam, code: String(q.exam_code), subject: q.subject, n: +q.number, id: q.id,
+        ans: q.answer || '', stem: String(q.question || '') });
+    }
+  }
+  return out;
+}
+
 const FRAG = path.join(BK, '_tmp', 'fragment-stems.json');
 const fragRows = fs.existsSync(FRAG)
   ? JSON.parse(fs.readFileSync(FRAG, 'utf8')).filter(r => /英文/.test(r.subject))
   : [];
 const cloze = clozeRows();
-// 同一題可能兩邊都列到，以 id 去重（cloze 的判定比較嚴，優先留它）
+const ownOpt = stemIsOwnOptionRows();
+// 同一題可能幾個來源都列到，以 id 去重（cloze 的判定比較嚴，優先留它）
 const seenIds = new Set(cloze.map(r => String(r.id)));
-const rows = [...cloze, ...fragRows.filter(r => !seenIds.has(String(r.id)))];
-console.log(`目標 ${rows.length} 題：cloze_parse_failed ${cloze.length}、fragment-stems ${rows.length - cloze.length}\n`);
+const extra = [];
+for (const r of [...ownOpt, ...fragRows]) {
+  const k = String(r.id) + '|' + r.exam + '|' + r.code + '|' + r.n;
+  if (seenIds.has(String(r.id)) || seenIds.has(k)) continue;
+  seenIds.add(k); extra.push(r);
+}
+const rows = [...cloze, ...extra];
+console.log(`目標 ${rows.length} 題：cloze_parse_failed ${cloze.length}、題幹＝自己的選項 ${ownOpt.length}、fragment-stems 清單 ${fragRows.length}（去重後共 ${extra.length}）\n`);
 
 const groups = {};
 for (const r of rows) (groups[`${r.exam}|${r.code}|${r.subject}`] = groups[`${r.exam}|${r.code}|${r.subject}`] || []).push(r);

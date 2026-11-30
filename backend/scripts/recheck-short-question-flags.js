@@ -92,7 +92,7 @@ const label = (q) => (q.exam_code || q.source_exam_code + '-' + q.roc_year) + ' 
     ...fs.readdirSync(BK).filter((f) => /^questions(-.*)?\.json$/.test(f) && !/\.bak/.test(f)),
     ...fs.readdirSync(path.join(BK, 'shared-banks')).filter((f) => f.endsWith('.json')).map((f) => path.join('shared-banks', f)),
   ];
-  let released = 0, cleaned = 0, kept = 0, borrows = 0;
+  let released = 0, cleaned = 0, kept = 0, borrows = 0, notes = 0;
   const borrowed = new Set();
   for (const f of files) {
     const p = path.join(BK, f);
@@ -130,6 +130,21 @@ const label = (q) => (q.exam_code || q.source_exam_code + '-' + q.roc_year) + ' 
           borrows++; dirty = true;
         }
       }
+      /*
+       * 題幹只有【題組情境】、正文邨是空的時候，使用者看到整篇文章却不知道
+       * 在問哪一格（文章裡 (6) 到 (10) 都在）。跟旗標無關，一律補。
+       * 不補的話主題庫跟共用題庫也會不一致 —— resync-shared-from-main 會把
+       * 共用那份改成主題庫的版本，只改共用題庫的話下一輮就被蓋回去。
+       */
+      {
+        const t0 = String(q.question || '');
+        const body0 = /【題組情境】/.test(t0) ? t0.split(/\n\n/).slice(1).join('\n\n').trim() : '';
+        if (/【題組情境】/.test(t0) && !body0 && hasBlankMarker(t0, q.number)) {
+          q.question = t0.trim() + '\n\n（本題為文章中第 ' + q.number + ' 格）';
+          console.log('  ＋ ' + name + ' 補上「第 ' + q.number + ' 格」');
+          notes++; dirty = true;
+        }
+      }
       if (q.incomplete !== MINE) continue;
       const text = String(q.question || '');
       const grouped = /【題組情境】/.test(text);
@@ -139,12 +154,6 @@ const label = (q) => (q.exam_code || q.source_exam_code + '-' + q.roc_year) + ' 
         kept++; console.log('  · ' + name + ' 保留：找不到本題的空格標記'); continue;
       }
       // 題幹只剩文章的話補一句「第幾格」，不然使用者不知道在問哪一格
-      const body = /【題組情境】/.test(text) ? text.split(/\n\n/).slice(1).join('\n\n').trim() : '';
-      if (grouped && !body) {
-        q.question = text.trim() + '\n\n（本題為文章中第 ' + q.number + ' 格）';
-        console.log('  ＋ ' + name + ' 補上「第 ' + q.number + ' 格」');
-        dirty = true;
-      }
       delete q.incomplete;
       delete q.incomplete_note;
       released++; dirty = true;
@@ -158,6 +167,6 @@ const label = (q) => (q.exam_code || q.source_exam_code + '-' + q.roc_year) + ' 
       if (APPLY) atomicWriteJson(p, raw);
     }
   }
-  console.log('\n解除隱藏 ' + released + ' 題｜借到題組文章 ' + borrows + ' 題｜切掉選項總表 ' + cleaned + ' 題｜保留 ' + kept + ' 題');
+  console.log('\n解除隱藏 ' + released + ' 題｜補上「第 N 格」' + notes + ' 題｜借到題組文章 ' + borrows + ' 題｜切掉選項總表 ' + cleaned + ' 題｜保留 ' + kept + ' 題');
   if (!APPLY) console.log('（這是試跑，加 --apply 才寫檔）');
 })();

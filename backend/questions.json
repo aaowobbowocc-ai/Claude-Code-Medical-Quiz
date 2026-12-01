@@ -71253,15 +71253,14 @@
       "number": 63,
       "question": "下列那一種全身性麻醉劑會抑制呼吸中樞及降低對二氧化碳的敏感性？",
       "options": {
-        "A": "Ketamine",
-        "B": "Thiopental",
-        "C": "Nitrous oxide",
-        "D": "Halothane"
+        "A": "Thiopental",
+        "B": "Halothane",
+        "C": "Ketamine",
+        "D": "Nitrous oxide"
       },
       "answer": "B",
       "explanation": "",
-      "incomplete": false,
-      "disputed": true
+      "incomplete": false
     },
     {
       "id": 1150203451,
@@ -71738,9 +71737,9 @@
       "question": "40 歲男性愛滋病患在追蹤過程中發現腎臟的功能惡化。二十四小時尿蛋白高達10 克。血清學檢查並未發現C 或B 型肝炎病毒抗體。腎臟生檢展現腎絲球足細胞（visceral podocytes）增殖及局部腎絲球塌陷。下列疾病中那一個最符合其臨床及病理表現？",
       "options": {
         "A": "Focal segmental glomerulosclerosis",
-        "B": "Collapsing Glomerulopathy",
-        "C": "Diffuse crescentic glomerulonephritis",
-        "D": "Membranoproliferative glomerulonephritis"
+        "B": "Diffuse crescentic glomerulonephritis",
+        "C": "Membranoproliferative glomerulonephritis",
+        "D": "Minimal change nephropathy"
       },
       "answer": "A",
       "explanation": "",
@@ -91488,15 +91487,14 @@
       "number": 11,
       "question": "一位50 歲男性，其心輸出量（cardiac output）為每分鐘5 L，心跳速率每分鐘80 次。若測得其全身周邊血管總阻力為22 mmHg/L/min，假設其收縮壓為150 毫米汞柱（mmHg），其舒張壓的值最接近多少mmHg？",
       "options": {
-        "A": "60",
-        "B": "70",
-        "C": "80",
-        "D": "90"
+        "A": "70",
+        "B": "80",
+        "C": "90",
+        "D": "110"
       },
       "answer": "C",
       "explanation": "",
       "_original_number": 11,
-      "disputed": true,
       "original_answer": "D"
     },
     {
@@ -91705,15 +91703,16 @@
       "number": 21,
       "question": "下列何者由下視丘所分泌？",
       "options": {
-        "A": "LH",
-        "B": "（luteinizing hormone）",
-        "C": "TSH（thyroid stimulating hormone）",
-        "D": "Dopamine"
+        "A": "LH（luteinizing hormone）",
+        "B": "TSH（thyroid stimulating hormone）",
+        "C": "Dopamine",
+        "D": "Vasopressin"
       },
-      "answer": "D",
+      "answer": "C,D",
       "explanation": "考選部本題送分（答C或D者均給分），標示為其中一個可接受答案。",
+      "_original_number": 21,
       "disputed": true,
-      "_original_number": 21
+      "correction_note": "考選部送分（答C或D者均給分）"
     },
     {
       "id": 1150204406,
@@ -93305,7 +93304,7 @@
       "number": 94,
       "question": "一位20 歲女性，因為肚子痛而至急診，腹部超音波發現胰臟有一直徑約8 公分的腫瘤，腫瘤內有囊狀結構。經手術切除腫瘤，組織學檢查腫瘤內有一些囊狀結構內充滿出血，腫瘤細胞生長方式為成片排列或者為乳突狀突起。則下列何者為最可能的診斷？",
       "options": {
-        "A": "congenital cyst of pancreas",
+        "A": "congenital cyst of pancreasof pancreas",
         "B": "pancreas divisum",
         "C": "solid-pseudopapillary neoplasm",
         "D": "pancreatic pseudocyst"
@@ -133484,7 +133483,7 @@
         "A": "H+/K+ ATPase幫浦位於壁細胞頂端細胞膜（apical membrane）",
         "B": "壁細胞內之H+經由初級主動運輸（primary active transport）分泌至胃腔中",
         "C": "Cl-經由位於壁細胞頂端細胞膜之通道分泌至胃腔中，此通道受到細胞內cAMP的調控",
-        "D": "HCO3"
+        "D": "HCO3-與Cl-於壁細胞底側細胞膜（basolateral membrane）以共同運輸進入壁細胞"
       },
       "answer": "D",
       "explanation": ""
@@ -133562,9 +133561,9 @@
       "question": "mismatch）之敘述，下列何者錯誤？ 有關肺通氣量與血液灌流量比值不吻合（VA/Q",
       "options": {
         "A": "不存在於正常的肺中",
-        "B": "肺泡無效腔（alveolar dead space）的形成，可增加",
-        "C": "相較於肺通氣量，太多或太少的血液灌流量，皆可導致",
-        "D": "慢性支氣管炎（chronic bronchitis）患者發生"
+        "B": "肺泡無效腔（alveolar dead space）的形成，可增加VA&",
+        "C": "相較於肺通氣量，太多或太少的血液灌流量，皆可導致VA&",
+        "D": "慢性支氣管炎（chronic bronchitis）患者發生VA&"
       },
       "answer": "A",
       "explanation": ""
@@ -137298,7 +137297,7 @@
       "options": {
         "A": "肺通氣量：肺尖＜肺底",
         "B": "血液灌流量：肺尖＜肺底",
-        "C": "肺通氣量與血液灌流量之比值（V",
+        "C": "肺通氣量與血液灌流量之比值（VA/Q",
         "D": "肺順應性：肺尖＜肺底"
       },
       "answer": "C",

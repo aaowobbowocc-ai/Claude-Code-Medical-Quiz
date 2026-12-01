@@ -4909,14 +4909,13 @@
     "number": 5,
     "question": "正常成人每日約製造多少個RBC？",
     "options": {
-      "A": "108",
-      "B": "10",
+      "A": "10 8",
+      "B": "1010",
       "C": "1012",
       "D": "1014"
     },
     "answer": "C",
-    "explanation": "",
-    "disputed": true
+    "explanation": ""
   },
   {
     "id": 14806,
@@ -10055,9 +10054,9 @@
     "question": "鈷（Co）為人體必需之微量元素，就目前所知，其唯一參與下列那種維生素之組成？",
     "options": {
       "A": "BB1",
-      "B": "B2",
+      "B": "B2B",
       "C": "BB6",
-      "D": "B12"
+      "D": "B12B"
     },
     "answer": "D",
     "explanation": ""
@@ -11419,10 +11418,10 @@
     "number": 80,
     "question": "以重氮（diazo）法來測定總膽紅素時，必須加入下列何種試劑？",
     "options": {
-      "A": "維生素B",
-      "B": "B6",
-      "C": "葡萄糖-6-磷酸",
-      "D": "咖啡因"
+      "A": "維生素BB6",
+      "B": "葡萄糖-6-磷酸",
+      "C": "咖啡因",
+      "D": "硫酸鋅"
     },
     "answer": "C",
     "explanation": ""
@@ -13945,10 +13944,10 @@
     "number": 40,
     "question": "下列那一項檢查可測定Closing volume（CV）？",
     "options": {
-      "A": "單次呼吸",
-      "B": "氮洗出法（Single-breath nitrogen washout test）",
-      "C": "肺量計",
-      "D": "多次呼吸氦稀"
+      "A": "單次呼吸氮洗出法（Single-breath nitrogen washout test）",
+      "B": "肺量計",
+      "C": "多次呼吸氦稀釋法（Multiple-breath Helium dilution test）",
+      "D": "人體體箱計"
     },
     "answer": "A",
     "explanation": ""
@@ -14275,9 +14274,9 @@
     "question": "關於α-1-抗胰蛋白酶（α-1-antitrypsin）者，最容易產生何種病症？",
     "options": {
       "A": "肺氣腫",
-      "B": "支氣管擴張症",
-      "C": "惡性肺腫瘤",
-      "D": "肺動脈高壓症"
+      "B": "支氣管哮喘",
+      "C": "支氣管擴張",
+      "D": "惡性肺腫瘤"
     },
     "answer": "A",
     "explanation": ""
@@ -14566,10 +14565,10 @@
     "number": 70,
     "question": "下列何種疾病在臨床上常合併出現小結節性肝硬化、糖尿病和皮膚色素沈積？",
     "options": {
-      "A": "Gilbert syndrom",
-      "B": "e",
-      "C": "Wilson disease",
-      "D": "Hemochromatosis"
+      "A": "Gilbert syndrome",
+      "B": "Wilson disease",
+      "C": "Hemochromatosis",
+      "D": "Biliary cirrhosis"
     },
     "answer": "C",
     "explanation": ""
@@ -26235,7 +26234,7 @@
       "A": "Anti-I抗體",
       "B": "抗稀有抗原的抗體",
       "C": "Anti-Mia",
-      "D": "Anti-Di"
+      "D": "Anti-Di a"
     },
     "answer": "C",
     "explanation": ""
@@ -26752,10 +26751,10 @@
     "number": 25,
     "question": "下列關於惡性貧血（pernicious anemia）的敘述，何者錯誤？",
     "options": {
-      "A": "因為維他命B",
-      "B": "B12缺乏造成",
-      "C": "有抗intrinsic factor的自體抗體",
-      "D": "有抗胃壁細胞（parietal cell）的自體抗體"
+      "A": "因為維他命BB12缺乏造成",
+      "B": "有抗intrinsic factor的自體抗體",
+      "C": "有抗胃壁細胞（parietal cell）的自體抗體",
+      "D": "有抗血紅素的自體抗體"
     },
     "answer": "D",
     "explanation": ""
@@ -139389,7 +139388,7 @@
     "number": 59,
     "question": "以逆向反應測定肌酸激酶活性，試劑中應包括下列何者？",
     "options": {
-      "A": "TP",
+      "A": "肌酸",
       "B": "肌酸酐",
       "C": "ADP",
       "D": "ATP"
@@ -312465,7 +312464,7 @@
       "A": "pH: 7.30~7.54",
       "B": "PO2: 60-80 mmHg",
       "C": "PCO2: 40-60 mmHg",
-      "D": "HCO3"
+      "D": "HCO3-: 22-26 mmol/L"
     },
     "answer": "D",
     "explanation": ""
@@ -322004,8 +322003,8 @@
     "question": "動脈血液之pH 值，實際上是由那二項參數的比例決定？ -",
     "options": {
       "A": "PO2與PCO2",
-      "B": "PO2與HCO3",
-      "C": "HCO3",
+      "B": "PO2與HCO3-",
+      "C": "HCO3-與PCO2",
       "D": "Base excess與PCO2"
     },
     "answer": "C",
@@ -327762,8 +327761,8 @@
     "options": {
       "A": "carnitine",
       "B": "CoA",
-      "C": "NAD",
-      "D": "NADP"
+      "C": "NAD+",
+      "D": "NADP+"
     },
     "answer": "D",
     "explanation": ""
@@ -327823,7 +327822,7 @@
       "A": "cGMP",
       "B": "cAMP",
       "C": "SAM",
-      "D": "NAD"
+      "D": "NAD+"
     },
     "answer": "B",
     "explanation": ""
@@ -327940,10 +327939,10 @@
     "number": 18,
     "question": "下列何種金屬離子，不可作為酵素的cofactor？ 2+ 2+ 2+ 2+",
     "options": {
-      "A": "Hg",
-      "B": "Mg",
-      "C": "Mn",
-      "D": "Zn"
+      "A": "Hg2+",
+      "B": "Mg2+",
+      "C": "Mn2+",
+      "D": "Zn2+"
     },
     "answer": "A",
     "explanation": ""

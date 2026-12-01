@@ -2,8 +2,8 @@
   "bankId": "common_english",
   "name": "公職英文",
   "description": "公職考試共通科目：英文（字彙、文法、克漏字、閱讀測驗）",
-  "bankVersion": 19,
-  "last_synced_at": "2026-11-30T03:21:13.633Z",
+  "bankVersion": 20,
+  "last_synced_at": "2026-12-01T05:27:39.495Z",
   "levels": [
     "senior"
   ],
@@ -903,12 +903,12 @@
         "english"
       ],
       "number": 10,
-      "question": "Sophieat John when she discovered to her amazement that John had knocked down her cello to",
+      "question": "Sophie at John when she discovered to her amazement that John had knocked down her cello to the ground.",
       "options": {
-        "A": "the ground.",
-        "B": "galloped",
-        "C": "gasped",
-        "D": "glared"
+        "A": "galloped",
+        "B": "gasped",
+        "C": "glared",
+        "D": "gobbled"
       },
       "answer": "C",
       "level": "senior",
@@ -2073,12 +2073,12 @@
         "english"
       ],
       "number": 5,
-      "question": "The president, hailing a “new era” to bring hopes to his people in the country, was",
+      "question": "The president, hailing a “new era” to bring hopes to his people in the country, was last month.",
       "options": {
-        "A": "last month.",
-        "B": "yielded",
-        "C": "executed",
-        "D": "inaugurated"
+        "A": "yielded",
+        "B": "executed",
+        "C": "inaugurated",
+        "D": "terminated"
       },
       "answer": "C",
       "level": "senior",
@@ -2697,12 +2697,12 @@
         "english"
       ],
       "number": 4,
-      "question": "Chemotherapy did not make John feel better. Instead, his health started to",
+      "question": "Chemotherapy did not make John feel better. Instead, his health started to soon after.",
       "options": {
-        "A": "soon after.",
-        "B": "underscore",
-        "C": "illustrate",
-        "D": "deteriorate"
+        "A": "underscore",
+        "B": "illustrate",
+        "C": "deteriorate",
+        "D": "stimulate"
       },
       "answer": "C",
       "level": "senior",

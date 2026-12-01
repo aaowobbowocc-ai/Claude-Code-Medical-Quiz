@@ -932,10 +932,10 @@
       "number": 47,
       "question": "Clonidine 可經由下列何種作用降低血壓？",
       "options": {
-        "A": "興奮周邊α",
-        "B": "1-受體",
-        "C": "拮抗中樞α2-受體",
-        "D": "興奮中樞α2-受體"
+        "A": "興奮周邊α1-受體",
+        "B": "拮抗中樞α2-受體",
+        "C": "興奮中樞α2-受體",
+        "D": "興奮周邊β2-受體"
       },
       "answer": "C",
       "explanation": ""
@@ -4269,10 +4269,10 @@
       "number": 53,
       "question": "一般狀況下，身體為一維持恆定的系統，下列何種藥動參數可視為不變的定數？",
       "options": {
-        "A": "C",
-        "B": "P",
-        "C": "DB",
-        "D": "Du"
+        "A": "CP",
+        "B": "DB",
+        "C": "Du",
+        "D": "CL/K"
       },
       "answer": "D",
       "explanation": ""
@@ -9796,7 +9796,7 @@
         "A": "C∞max/C∞min",
         "B": "C∞max/C∞av",
         "C": "C∞max/Cn=1",
-        "D": "C∞av/Cn=1"
+        "D": "C∞av/Cn=1min"
       },
       "answer": "C",
       "explanation": ""
@@ -11024,12 +11024,12 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 57,
-      "question": "下列藥物進行何種活化反應後，方具有降壓作用？NNNH2NONH2",
+      "question": "下列藥物進行何種活化反應後，方具有降壓作用？ N N NH2 N O NH2",
       "options": {
         "A": "C-2 NH2轉變為C-2 NHCOCH",
-        "B": "3",
-        "C": "C-3 N→O轉變為C-3 N-O-sulfate",
-        "D": "C-1 N 轉變為C-1 N→O"
+        "B": "C-3 N→O轉變為C-3 N-O-sulfate",
+        "C": "C-1 N 轉變為C-1 N→O",
+        "D": "C-3 N→O 轉變為C-3 N-O-glucuronide"
       },
       "answer": "B",
       "explanation": ""
@@ -161773,7 +161773,7 @@
       "number": 57,
       "question": "黑芥子苷（sinigrin）經myrosinase 酵素水解後，可得下列何產物？ -",
       "options": {
-        "A": "Allyl isothiocyanate＋glucose＋HSO4",
+        "A": "Allyl isothiocyanate＋glucose＋HSO4-",
         "B": "Benzaldehyde＋2 glucose＋HCN",
         "C": "p-Hydroxybenzyl isothiocyanate＋glucose",
         "D": "Mandelonitrile＋glucose＋HCN"

@@ -223517,15 +223517,18 @@
       "subject_name": "生理疾病職能治療",
       "stage_id": 3,
       "number": 17,
-      "question": "下表為四種不同材料特性的副木材料,較建議新手治療師先運用何種材料練習?",
+      "question": "下表為四種不同材料特性的副木材料，較建議新手治療師先運用何種材料練習？",
       "options": {
-        "A": "材料名稱",
-        "B": "Orthoplast",
-        "C": "Aquaplast-T",
-        "D": "Orfit-Classic"
+        "A": "Orthoplast",
+        "B": "Aquaplast-T",
+        "C": "Orfit-Classic",
+        "D": "Orfit Soft-Fit"
       },
       "answer": "C",
-      "explanation": ""
+      "explanation": "",
+      "images": [
+        "/question-images/ot_104090_33_17_tbl.webp"
+      ]
     },
     {
       "id": 11144,

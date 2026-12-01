@@ -18,8 +18,11 @@ for (let i = 0; i <= 9; i++) PUA_CIRCLE[String.fromCodePoint(0xe0c6 + i)] = Stri
  * 頁首頁尾。它們在版面上自成一塊，但跨頁時會接在上一個選項後面，被續行
  * 黏成選項的一部分（警特四等 111070 英文 #20 D「…Tackling Diabetes Is Easy.
  * 代號：3401頁次：4－3」）。在收行的時候就抹掉。
+ * ⚠️ 代號可能是「10150-11150」這種合併卷號（關務同一份卷給兩個類科）。
+ *    只吃掉前半截會留下「-11150」黏在選項尾巴（關務 111050 英文 #5 的 D 變成
+ *    「terminated -11150」），而且短到長度失衡檢查看不出來。
  */
-const FURNITURE = /代號[：:]\s*\d{3,6}|頁次[：:]\s*\d+\s*[－\-—–]\s*\d+|座號[：:]\s*_+/g;
+const FURNITURE = /代號[：:]\s*\d{3,6}(?:\s*[－\-—–]\s*\d{3,6})*|頁次[：:]\s*\d+\s*[－\-—–]\s*\d+|座號[：:]\s*_+/g;
 
 /*
  * 選項在欄界被切成兩行，接回去的時候要不要補一個空格。
@@ -62,6 +65,7 @@ const CORRECT_MARK = /[<＜]\s*正確答案\s*[>＞]/;
 const CORRECT_MARK_G = new RegExp(CORRECT_MARK.source, 'g');
 const stripMark = t => String(t == null ? '' : t).replace(CORRECT_MARK_G, '').trim();
 
+const { joinRuns } = require('./moex-run-overlap');
 const nz = s => decode(s).normalize('NFKC')
   .replace(/[（）]/g, c => (c === '（' ? '(' : ')'))
   .replace(/[，、]/g, ',').replace(/[。]/g, '.').replace(/[：]/g, ':').replace(/[；]/g, ';')
@@ -91,6 +95,97 @@ const nz = s => decode(s).normalize('NFKC')
  *   next 說明這個選項後面緊接著什麼：'mark'（下一個選項）/'head'（下一題）/'text'（續行）。
  *   只有 next !== 'text' 時 raw 才是**完整的**選項，修復工具靠這個把關。
  */
+/*
+ * 落單的短 run 要塞回它在版面上的位置。
+ * 考選部有些卷把一個選項畫成兩段 run，而且順序是反的：
+ *   x= 83 w= 5  "4"
+ *   x= 72 w=54  "Ⓐ,000 Hz"        ← Ⓐ 之後就是 x≈83
+ * 依 x 排序串起來會得到「Ⓐ,000 Hz4」，選項開頭的「4」永遠掉在最後面
+ *（聽力師 104100 聽覺輔具 #12 的 A 變成「,000 Hz」，B/C/D 整格讀不到）。
+ * 全站選項稽核有 86 題是這一個原因，而且題庫那一份是對的。
+ * 判準全是幾何的：短 run 的 x 區間要**完全落在**另一段裡面，插入點用字寬模型
+ * （ASCII 算 1、全形與 PUA 算 2）換算，誤差要小於一個字寬才動。
+ */
+function spliceOrphanRuns(lines) {
+  const units = (t) => { let n = 0; for (const c of String(t)) n += (c.codePointAt(0) < 0x7f ? 1 : 2); return n; };
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const r = lines[i];
+    const txt = String(r.t || "").trim();
+    if (!txt || txt.length > 3 || !/^[0-9A-Za-z]+$/.test(txt)) continue;
+    if (!(r.w > 0)) continue;
+    let host = null;
+    for (const h of lines) {
+      if (h === r || h.pg !== r.pg || Math.abs(h.y - r.y) > 3) continue;
+      if (!(h.w > 0) || !String(h.t || "").trim()) continue;
+      if (r.x <= h.x || r.x + r.w > h.x + h.w + 1) continue;
+      if (!host || h.w > host.w) host = h;
+    }
+    if (!host) continue;
+    const chars = [...String(host.t)];
+    const total = units(host.t) || 1;
+    const uw = host.w / total;
+    let best = -1, err = Infinity, acc = 0;
+    for (let k = 0; k <= chars.length; k++) {
+      const e = Math.abs(host.x + acc * uw - r.x);
+      if (e < err) { err = e; best = k; }
+      if (k < chars.length) acc += units(chars[k]);
+    }
+    if (best < 0 || err > uw) continue;
+    host.t = chars.slice(0, best).join("") + txt + chars.slice(best).join("");
+    host.w += r.w;
+    lines.splice(i, 1);
+  }
+}
+
+/*
+ * 同一列上「緊貼著」的 run 要接成一段。有些卷把一個選項畫成三段：
+ *   x=312 w=10 "Ⓒ"   x=323 w=10 "16"   x=334 w=37 ",000 Hz"
+ * 分開看的話標記那一段後面什麼都沒有，選項 C 就是空的（聽力師 104100
+ * 聽覺輔具 #12 的 C/D）。
+ * 只接「下一段的起點 ≤ 上一段的終點 ＋2」的 —— 視覺上真的連在一起。
+ * 雙欄排版的兩欄之間有幾十個單位的空隙，所以不會被接成一行
+ *（呼吸治療 103090 那種雙欄卷串成一行會比原本更糟，見 rebuild 的註解）。
+ * 重疊造成的重複字交給 joinRuns 處理（單一來源 lib/moex-run-overlap.js）。
+ */
+function mergeContiguousRuns(lines) {
+  const rows = new Map();
+  for (const l of lines) {
+    let key = null;
+    for (const k of rows.keys()) {
+      const [pg, y] = k.split(":");
+      if (+pg === l.pg && Math.abs(+y - l.y) <= 3) { key = k; break; }
+    }
+    if (!key) key = l.pg + ":" + l.y;
+    if (!rows.has(key)) rows.set(key, []);
+    rows.get(key).push(l);
+  }
+  const keep = new Set(lines);
+  const added = [];
+  for (const parts of rows.values()) {
+    if (parts.length < 2) continue;
+    parts.sort((a, b) => a.x - b.x);
+    let run = [parts[0]];
+    const flush = () => {
+      if (run.length < 2) { run = []; return; }
+      const first = run[0], last = run[run.length - 1];
+      for (const p of run) keep.delete(p);
+      added.push({ pg: first.pg, y: first.y, x: first.x, w: last.x + last.w - first.x, t: joinRuns(run) });
+      run = [];
+    };
+    for (let i = 1; i < parts.length; i++) {
+      const prev = parts[i - 1], cur = parts[i];
+      if (Number.isFinite(prev.w) && cur.x <= prev.x + prev.w + 2) run.push(cur);
+      else { flush(); run = [cur]; }
+    }
+    flush();
+  }
+  if (!added.length) return;
+  const out = lines.filter((l) => keep.has(l)).concat(added);
+  out.sort((a, b) => a.pg - b.pg || a.y - b.y || a.x - b.x);
+  lines.length = 0;
+  lines.push(...out);
+}
+
 function readPaperOptions(mupdf, buf) {
   const doc = mupdf.Document.openDocument(buf, 'application/pdf');
   const lines = [];
@@ -113,6 +208,8 @@ function readPaperOptions(mupdf, buf) {
   }
   try { doc.destroy(); } catch { }
   lines.sort((a, b) => a.pg - b.pg || a.y - b.y || a.x - b.x);
+  spliceOrphanRuns(lines);
+  mergeContiguousRuns(lines);
   const ok = lines.some(l => MARK[l.t[0]]);
   /*
    * 沒有 PUA 標記不代表這卷解析不了 —— 醫事類（醫師／牙醫／獸醫／放射師／

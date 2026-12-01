@@ -26,6 +26,26 @@ const { resolvePaper, fetchSheet } = require('./lib/moex-paper-resolve');
 // 「稽核報出來的筆數」跟「修復工具認得的筆數」一定會對不上。
 const { nz, readPaperOptions } = require('./lib/moex-paper-options');
 
+/*
+ * 組合題（選項是「①③」「僅②④」這種圈號清單）不能用文字比對。
+ * 考選部 PDF 的選項字型 ToUnicode 壞掉，②③④⑤ 會被解成別的圈號
+ *（見 project_circled_option_collapse），而題庫那一份是 decode-circled-options.js
+ * 用字形庫＋遞增約束解回來的。兩邊的數字不同不代表題庫錯，
+ * 2026-12-01 實測全站 915 題「選項文字與原卷不符」裡有 783 個格子是這一類。
+ * 判準：合法的組合題選項一定是嚴格遞增的；原卷解出來出現重複或遞減，
+ * 就是那一卷的圈號字型壞了 —— 整卷的組合題格子一律不比（只記筆數）。
+ */
+const COMBO = /^[0-9]+$/;
+const digitsOf = t => String(t == null ? '' : t).replace(/[僅只和與及,，、.．()（）\s]/g, '');
+// 「有圈號」才算組合題。只看 nz 之後是不是純數字會把數值題（選項就是「52」）也算進來，
+// 那樣真的錯誤會被靜默掉。圈號可能是 U+2460 系列，也可能還是 PUA（decode 前）。
+const CIRCLED = /[\u2460-\u2473\uE000-\uE009\uE0C6-\uE0CF]/;
+const isCombo = (raw, norm) => CIRCLED.test(String(raw == null ? "" : raw)) && COMBO.test(digitsOf(norm)) && digitsOf(norm).length >= 1;
+// 題庫那一邊不一定留著圈號（有些考試存的是半形數字「123」），所以只要求
+// **原卷**那一格帶圈號（字型壞在原卷），題庫那一格是純數字清單就算配對得上。
+const isComboNorm = (norm) => COMBO.test(digitsOf(norm)) && digitsOf(norm).length >= 1;
+const strictInc = (t) => { const d = digitsOf(t); for (let i = 1; i < d.length; i++) if (d[i] <= d[i - 1]) return false; return true; };
+
 const BK = path.join(__dirname, '..');
 const only = (process.argv.find(a => a.startsWith('--exam=')) || '').split('=')[1];
 const onlyCode = (process.argv.find(a => a.startsWith('--code=')) || '').split('=')[1];
@@ -69,6 +89,19 @@ const jsonOut = (process.argv.find(a => a.startsWith('--json=')) || '').split('=
       byMode[parsed.mode] = (byMode[parsed.mode] || 0) + 1;
       const pdf = parsed.opts, stems = parsed.stems;
 
+      // 預掃：這一卷的組合題格子有沒有「解出來不是遞增」的（＝圈號字型壞了）
+      let comboSick = false;
+      for (const q of items) {
+        const got = pdf[+q.number]; if (!got) continue;
+        for (const k of ['A', 'B', 'C', 'D']) {
+          const h = nz(got[k] && got[k].raw), m = nz((q.options || {})[k]);
+          const hr = got[k] && got[k].raw;
+          if (isCombo(hr, h) && isComboNorm(m) && !strictInc(h)) { comboSick = true; break; }
+        }
+        if (comboSick) break;
+      }
+      if (comboSick) bump('組合題圈號塌掉的卷');
+
       for (const q of items) {
         const got = pdf[+q.number]; if (!got) { bump('原卷找不到這一題'); continue; }
         const bank = q.options || {};
@@ -79,6 +112,11 @@ const jsonOut = (process.argv.find(a => a.startsWith('--json=')) || '').split('=
           const mine = nz(bank[k]);
           checked++;
           if (mine.startsWith(head)) continue;
+          // 圈號壞掉的卷：組合題那幾格的文字比對沒有意義
+          const rawH = got[k] && got[k].raw;
+          if (comboSick && isCombo(rawH, head) && isComboNorm(mine)) { bump('組合題圈號塌掉(無法比對)'); continue; }
+          // 原卷這一格自己就不遞增 → 這一格的圈號解錯了
+          if (isCombo(rawH, head) && isComboNorm(mine) && !strictInc(head)) { bump('組合題圈號塌掉(無法比對)'); continue; }
           // 輪轉／錯位：原卷這個字母的開頭其實是題庫別的字母
           const elsewhere = ['A', 'B', 'C', 'D'].find(o => o !== k && nz(bank[o]).startsWith(head));
           bad.push({ k, head, mine, elsewhere: elsewhere || null });
@@ -90,13 +128,19 @@ const jsonOut = (process.argv.find(a => a.startsWith('--json=')) || '').split('=
          * 對到別張卷」會混在一起 —— 前者可以照原卷修，後者照著修會把好題蓋掉。
          * 判準用題幹開頭 10 個字互為子字串（題幹被截斷、被加情境前綴都還對得上）。
          */
+        // 原卷與題庫的四格快照：離線分析（判位移／輪轉）要看沒壞的那幾格
+        const snapP = {}, snapB = {};
+        for (const k of ['A', 'B', 'C', 'D']) {
+          snapP[k] = String((got[k] && (got[k].fullRaw || got[k].raw)) || '');
+          snapB[k] = String(bank[k] == null ? '' : bank[k]);
+        }
         const bStem = nz(String(q.question || '').replace(/^【題組情境】/, '')).slice(0, 10);
         const pStem = nz(stems[+q.number] || '');
         const stemOk = bStem.length >= 6 && pStem.length >= 6
           && (pStem.includes(bStem) || nz(q.question).includes(pStem.slice(0, 10)));
         // 分類
         let kind = stemOk ? '選項文字與原卷不符' : '題號對不上(題幹也不符)';
-        if (!stemOk) { rows.push({ exam, code, subject, number: +q.number, incomplete: q.incomplete || null, kind, bad }); continue; }
+        if (!stemOk) { rows.push({ exam, code, subject, number: +q.number, incomplete: q.incomplete || null, kind, bad, paper: snapP, bankOpts: snapB }); continue; }
         // 四個都不一樣、而且彼此毫無包含關係 → 題庫這一題的選項整組是**別題的**
         //（聽語 100090 神經性溝通障礙學 #21 實測：四個選項跟原卷完全無關）。
         const alien = bad.length === 4 && bad.every(b =>
@@ -107,7 +151,7 @@ const jsonOut = (process.argv.find(a => a.startsWith('--json=')) || '').split('=
         else if (bad.every(b => /^[A-Da-d]/.test(b.mine) && b.mine.slice(1).startsWith(b.head))) kind = '選項字首多一個字母';
         else if (bad.every(b => b.head.startsWith(b.mine))) kind = '題庫選項被截斷';
         else if (bad.every(b => b.mine.includes(b.head))) kind = '選項前面多了一段';
-        rows.push({ exam, code, subject, number: +q.number, incomplete: q.incomplete || null, kind, bad });
+        rows.push({ exam, code, subject, number: +q.number, incomplete: q.incomplete || null, kind, bad, paper: snapP, bankOpts: snapB });
       }
     }
   }

@@ -34,7 +34,8 @@
  *      呼吸治療 103090 重症 #2 原卷 A「急性肺損傷：PaO2/FiO2 200 mm Hg 100 mm Hg；
  *        急性呼吸窘迫症候群：PaO2/FiO2」（雙欄排版被串成一行）／題庫那一份是通順的
  *      藥師一階 100030 卷二 #18 原卷題幹「下列何者不在紅外線的範圍之內？ 。A -1」
- *    所以改動不是「新四格 ＝ 舊四格的重排」、也不是「每一格都只是把舊的補長」的時候，
+ *    所以改動不是「新四格 ＝ 舊四格的重排」、「每一格都只是把舊的補長」、也不是
+ *    「題庫整組位移一格」（連續三格對得上，見閘 5）的時候，
  *    一律要 --reviewed（逐題看過）才寫入。別把原卷當 ground truth。
  *
  *   node scripts/rebuild-questions-from-paper.js --targets=customs:115040:英文:20,... [--reviewed] [--apply]
@@ -83,6 +84,21 @@ function fromAudit(file) {
 }
 
 const fileOf = (exam) => exam === 'doctor1' ? 'questions.json' : 'questions-' + exam + '.json';
+
+/*
+ * 組合題的圈號在原卷常常被字型壓壞（②③④ 全解成 ①，見 project_circled_option_collapse），
+ * 照著寫回去會把題庫原本解對的那一份蓋掉 —— counseling-psychology 106030
+ * 個案評估與心理衡鑑 #30 實測：題庫 ①②／②③／③④／④⑤ 被覆寫成 ①①／①②／②③／③④。
+ * 合法的組合題選項一定嚴格遞增，所以「有重複或遞減」就是解壞了，整題不要動。
+ */
+function circledBroken(vals) {
+  for (const v of vals) {
+    const d = String(v).replace(/[^①-⑳]/g, "");
+    if (d.length < 2) continue;
+    for (let i = 1; i < d.length; i++) if (d.codePointAt(i) <= d.codePointAt(i - 1)) return true;
+  }
+  return false;
+}
 
 /** 原卷那一格的完整文字；拿不到整行回 null（閘 3） */
 function wholeCell(cell) {
@@ -151,11 +167,25 @@ function wholeCell(cell) {
       }
       // 閘 2、3：四格要齊、整行、彼此不同、不帶標記、沒豆腐字
       const vals = KEYS.map((k) => wholeCell(cells[k]));
+      /*
+       * 原卷的最後一格會吞掉後面的東西：speech-therapist 100090 溝通障礙總論 #74 的 D
+       * 是「手語是自然手勢…的符號產出」＋下一個題組的情境整段（156 字 vs 另外三格 17/25/20）。
+       * next 標成 'text' 的續行是正常的多行選項，不能一律擋，所以改用長度失衡判。
+       */
+      const lens = vals.map((v) => nz(v).length);
+      const bloat = lens.findIndex((L, i) => L > 60 && L > Math.max(...lens.filter((_, j) => j !== i)) * 2.5);
+      // 反過來也要擋：原卷把一格切斷成殘段（audiologist 106110 行為聽力學 #30
+      // 的 D 只剩「ABR」，另外三格 50 幾字）。一組選項不會長短差這麼多。
+      const lo = Math.min(...lens), hi = Math.max(...lens);
+      const stub = lo < 12 && lo * 5 < hi ? lens.indexOf(lo) : -1;
       const why = vals.some((v) => !v || !v.length) ? '原卷有格子解不出整行'
         : new Set(vals.map(cmp)).size !== 4 ? '原卷這一題的選項有重複'
           : vals.some((v) => /^[A-D]\s*[.．、]/.test(v)) ? '原卷選項還帶著 A. 標記'
             : vals.some((v) => JUNK.test(v)) || JUNK.test(pStem) ? '原卷這一題有豆腐字'
-              : null;
+              : circledBroken(vals) ? '原卷這一題的組合題圈號解壞了（有重複或遞減）'
+                : stub >= 0 ? '原卷的 ' + KEYS[stub] + ' 格只剩殘段（' + lo + ' 字，最長 ' + hi + '）'
+                : bloat >= 0 ? '原卷的 ' + KEYS[bloat] + ' 格吞掉了後面的文字（' + lens[bloat] + ' 字，其餘最長 ' + Math.max(...lens.filter((_, j) => j !== bloat)) + '）'
+                : null;
       if (why) { console.log('   #' + n + ' ✗ ' + why + '，不動'); T.cells++; continue; }
       // 閘 4：新題幹不可以比舊題幹短太多
       const oldStem = String(q.question || '');
@@ -165,7 +195,21 @@ function wholeCell(cell) {
         T.stem++; continue;
       }
 
-      const newStem = keepCtx ? keepCtx + '\n\n' + pStem : pStem;
+      /*
+       * 選項位移的時候，原卷那個題號的「題幹區塊」常常連前一題的選項尾巴、
+       * 下一格的開頭一起收進來（counseling-psychology 108020 #4 的新題幹變成
+       * 「鼓勵情感表達…（when group members cry）。 關於團體緊張狀態的敘述，下列何者
+       * 最不適當？ 了爭奪團體的支配權…」）—— 選項重解對了、題幹反而變糟。
+       * 所以題幹只在兩種情況換掉：跟舊的一樣，或是**舊的是新的開頭**、多出來的不超過
+       * 24 個字、而且新題幹收在句末標點（？。.！」）上。其餘一律留舊題幹。
+       */
+      const oldBody = keepCtx ? oldStem.split(/\n\n/).slice(1).join('\n\n') : oldStem;
+      const grows = nz(pStem).startsWith(nz(oldBody)) && nz(pStem).length - nz(oldBody).length <= 24;
+      const endsClean = /[？?。.！!」）)]\s*$/.test(pStem);
+      const bodyOk = nz(pStem) === nz(oldBody) || (grows && endsClean);
+      if (!bodyOk) T.stemKept = (T.stemKept || 0) + 1;
+      const body = bodyOk ? pStem : oldBody;
+      const newStem = keepCtx ? keepCtx + '\n\n' + body : body;
       const newOpts = Object.fromEntries(KEYS.map((k, i) => [k, vals[i]]));
       const official = ansMap && ansMap.map ? ansMap.map.get(+n) || ansMap.map.get(String(n)) : null;
       const newAns = /^[ABCD]$/.test(String(official || '')) ? String(official) : null;
@@ -177,7 +221,33 @@ function wholeCell(cell) {
       const newC = KEYS.map((k) => cmp(newOpts[k]));
       const permuted = newC.every((v) => v) && [...oldC].sort().join('|') === [...newC].sort().join('|');
       const grown = newC.every((v, i) => !oldC[i] || v === oldC[i] || v.startsWith(oldC[i]));
-      if (!permuted && !grown && !REVIEWED) {
+      /*
+       * 第三種低風險樣態：**題庫整組位移一格**。
+       * 題幹的尾巴掉進選項 A，原卷的 A/B/C 被擠到題庫的 B/C/D，原卷的 D 整格不見
+       *   audiologist 102030 創健與復健 #20
+       *     原卷 A 平行對話 B 重組 C 追述 D 標記
+       *     題庫 A「用了下列何種溝通技巧？」(題幹的尾巴) B 平行對話 C 重組 D 追述＋標記
+       * 「題庫的第 i+1 格以原卷的第 i 格開頭」連續成立三次，機率上不可能是巧合，
+       * 所以這一類不必逐題 --reviewed（跟重排、補長同級）。反方向（題庫往前位移
+       * 一格、最後一格是題幹）也算：nursing 107030 產兒科 #11 的 D 就是整段題幹。
+       * 位移不一定整組：有時候只有後三格移位、第一格還是對的
+       *（audiologist 100090 行為聽力學 #56 的 A 對、B 是題幹的尾巴、C/D 是原卷的 B/C），
+       * 所以改成數「對得上幾格」：位移關係成立 ≥2 格而且多於原本就對的格數。
+       */
+      /*
+       * 位移關係用「開頭相同」判，但**組合題不能這樣判**：「①②③」的開頭就是「①②」，
+       * 於是不相干的兩格會被算成對得上。speech-therapist 106110 溝通障礙總論 #80
+       * 就是這樣過關的，結果答案從 D 被改成 B（原卷那一卷的圈號沒有旁證）。
+       * 圈號清單一律要求完全相同。
+       */
+      const pureCircled = (t) => /^[僅只]?[①-⑳]+$/.test(String(t || ""));
+      const rel = (a, b) => !!(a && b && b.length >= 2
+        && (pureCircled(a) || pureCircled(b) ? a === b : a.startsWith(b)));
+      const dn = [0, 1, 2].filter((i) => rel(oldC[i + 1], newC[i])).length;
+      const upn = [0, 1, 2].filter((i) => rel(oldC[i], newC[i + 1])).length;
+      const idn = [0, 1, 2, 3].filter((i) => oldC[i] && oldC[i] === newC[i]).length;
+      const shifted = (dn >= 2 && dn > idn) || (upn >= 2 && upn > idn);
+      if (!permuted && !grown && !shifted && !REVIEWED) {
         console.log('   #' + n + ' ⚠️ 不是重排也不是補長，要 --reviewed 才寫入');
         for (const k of KEYS) {
           if (cmp(before.options[k] || '') === cmp(newOpts[k])) continue;
@@ -191,12 +261,18 @@ function wholeCell(cell) {
         || (newAns && String(before.answer) !== newAns);
       if (!changed) { console.log('   #' + n + ' ＝ 本來就跟原卷一樣'); T.same++; continue; }
 
+      /*
+       * 考選部更正過的題不要改答案，也不要清掉 disputed：
+       * doctor2 103100 醫學(五) #3 的答案是「送分」（更正清冊：第3題 → 送分），
+       * 答案卷上印的還是更正前的 B。選項照原卷修，答案維持送分。
+       */
+      const corrected = !/^[A-E]$/.test(String(q.answer || '')) || !!q.correction_note;
       q.question = newStem;
       q.options = newOpts;
-      if (newAns) q.answer = newAns;
+      if (newAns && !corrected) q.answer = newAns;
       // explanation／disputed 是在描述舊的、錯的那一題
-      if ('explanation' in q) q.explanation = '';
-      delete q.disputed;
+      if ('explanation' in q) q.explanation = '';   // 解說是在描述舊的、錯的那一題
+      if (!corrected) delete q.disputed;
       T.fixed++; banks[f].dirty = true;
 
       console.log('   #' + n + ' ✓ 重解' + (newAns ? '（答案卷 ' + newAns + (String(before.answer) !== newAns ? '，原本 ' + before.answer : '') + '）' : '（答案卷沒給，答案不動 ' + before.answer + '）'));
@@ -214,7 +290,7 @@ function wholeCell(cell) {
   }
   console.log('\n重解 ' + T.fixed + ' 題｜本來就一樣 ' + T.same + '｜題幹對不上／太短而擋下 ' + T.stem
     + '｜原卷選項不合格 ' + T.cells + '｜取不到卷 ' + T.nopaper + '｜題庫找不到 ' + T.notfound
-    + '｜答案卷沒給（答案保留）' + T.noans + '｜要 --reviewed ' + T.needReview);
+    + '｜答案卷沒給（答案保留）' + T.noans + '｜要 --reviewed ' + T.needReview + '｜題幹留舊的 ' + (T.stemKept || 0));
   for (const [f, b] of Object.entries(banks)) {
     if (!b.dirty) continue;
     console.log('  · ' + f + (APPLY ? ' 已寫入' : ' 待寫入'));

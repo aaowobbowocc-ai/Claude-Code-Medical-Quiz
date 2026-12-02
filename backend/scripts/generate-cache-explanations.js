@@ -2,7 +2,7 @@
 /**
  * 批次生成參考解答到 Supabase ai_explanations cache (status=verified)。
  *
- * 使用 Vertex AI Gemini 2.5 Flash（免費 credit / 隨便花），所有醫學題 RAG
+ * 使用 Vertex AI Gemini 2.5 Flash（⚠️ 試用金 2026-05 已用完，每題約 NT$0.037），所有醫學題 RAG
  * 強化（從醫學百科撈相關段落餵 prompt）。已 cache 的題目直接 skip。
  *
  * 用法：
@@ -12,7 +12,8 @@
  *
  * Flags:
  *   --exam=ID       單一考試 (doctor1/doctor2/...) 或 'all'（預設 all）
- *   --limit=N       每個考試最多生 N 題（預設無上限）
+ *   --limit=N       每個考試最多生 N 題（預設無上限，但受 --budget 總量限制）
+ *   --budget=N      整場跑的台幣成本上限（預設 10，約 270 題）
  *   --concurrency=N 並發數（預設 3，避免 rate limit）
  *   --dry-run       只算數，不生成
  *   --status=verified | pending（預設 verified — 直接成為公共解答）
@@ -35,6 +36,18 @@ const args = process.argv.slice(2)
 const dryRun = args.includes('--dry-run')
 const examFilter = args.find(a => a.startsWith('--exam='))?.split('=')[1] || 'all'
 const limit = parseInt(args.find(a => a.startsWith('--limit='))?.split('=')[1]) || Infinity
+
+// ─── 成本天花板 ───────────────────────────────────────────────────────────────
+// 檔頭原本寫「免費 credit / 隨便花」——那是試用金還在的時候。試用金 2026-05 就
+// 用完了（六月之後帳單的 credit 欄位一直是 0），所以這支腳本現在是真的在花錢。
+// 2026-11-22 不帶 --limit 跑了一次，六小時生成 23,019 題、帳單 NT$852，
+// 讓當月雲端成本從平常的 NT$40 跳到 NT$931。
+// 實測單價 852/23,019 ≈ NT$0.037／題（含 RAG 的 embedding）。
+const COST_PER_Q = 0.037
+const budget = parseFloat(args.find(a => a.startsWith('--budget='))?.split('=')[1] ?? '10')
+const MAX_Q = Math.floor(budget / COST_PER_Q)
+let spentQ = 0
+const overBudget = () => spentQ >= MAX_Q
 const concurrency = parseInt(args.find(a => a.startsWith('--concurrency='))?.split('=')[1]) || 3
 const targetStatus = args.find(a => a.startsWith('--status='))?.split('=')[1] || 'verified'
 
@@ -241,6 +254,12 @@ async function processExam(examId) {
     while (queue.length > 0) {
       const q = queue.shift()
       if (!q) break
+      if (overBudget()) {
+        skipFail = queue.length + 1
+        queue.length = 0
+        break
+      }
+      spentQ++
       try {
         await generateOne(q, examId, examName)
         done++
@@ -268,11 +287,20 @@ async function main() {
   const exams = examFilter === 'all' ? Object.keys(EXAM_FILES) : examFilter.split(',')
   console.log(`[gen] mode=${dryRun ? 'DRY' : 'LIVE'} status=${targetStatus} concurrency=${concurrency} limit=${limit}/exam`)
   console.log(`[gen] exams: ${exams.join(', ')}`)
+  if (!dryRun) {
+    console.log(`[gen] 成本天花板 NT$${budget}（約 ${MAX_Q.toLocaleString()} 題，單價 NT$${COST_PER_Q}／題）`)
+    console.log(`[gen] 要生更多就加 --budget=<台幣>；先跑 --dry-run 看題數`)
+  }
   let total = 0
   for (const examId of exams) {
     total += await processExam(examId)
+    if (overBudget()) {
+      console.log(`\n⛔ 已達成本天花板 NT$${budget}（${spentQ.toLocaleString()} 題），剩下的考試沒跑`)
+      break
+    }
   }
   console.log(`\n=== TOTAL GENERATED: ${total} ===`)
+  if (!dryRun) console.log(`=== 預估花費 NT$${(spentQ * COST_PER_Q).toFixed(2)} ===`)
 }
 
 main().catch(e => { console.error(e); process.exit(1) })

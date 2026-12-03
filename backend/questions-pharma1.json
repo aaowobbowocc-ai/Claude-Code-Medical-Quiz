@@ -51430,10 +51430,10 @@
       "number": 36,
       "question": "以毛細管區帶電泳(CZE)分析Voriconazole、Naphthalene及Aspirin三個藥物,在正常電 極模式(normal polarity)下其遷移時間由短至長之順序為何(背景緩衝液pH=5.0)? Voriconazole Naphthalene Aspirin (pKa 1.8, 5.0, and 11.5) (pKa 3.5)",
       "options": {
-        "A": "A.Voriconazole<Naphthalene<Aspirin",
-        "B": "B.Voriconazole<Aspirin<Naphthalene",
-        "C": "C.Aspirin<Naphthalene<Voriconazole",
-        "D": "D.Aspirin<Voriconazole<Naphthalene"
+        "A": "Voriconazole<Naphthalene<Aspirin",
+        "B": "Voriconazole<Aspirin<Naphthalene",
+        "C": "Aspirin<Naphthalene<Voriconazole",
+        "D": "Aspirin<Voriconazole<Naphthalene"
       },
       "answer": "A",
       "explanation": "",
@@ -155373,8 +155373,8 @@
       "number": 32,
       "question": "下列有關大麻物質的敘述，何者錯誤？",
       "options": {
-        "A": "Dronabinol 具有降低化療病人噁心及嘔吐的作用9-Tetrahydrocannabinol 為大麻植物中主要具生物活性的物質",
-        "B": "△",
+        "A": "Dronabinol 具有降低化療病人噁心及嘔吐的作用",
+        "B": "△9-Tetrahydrocannabinol 為大麻植物中主要具生物活性的物質",
         "C": "生物體腦內具有內生性的大麻物質",
         "D": "大麻受體為一種離子型通道"
       },

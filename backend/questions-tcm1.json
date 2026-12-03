@@ -85471,9 +85471,9 @@
       },
       "answer": "B",
       "explanation": "",
-      "incomplete": "image_options",
-      "gap_reason": "missing_image_dep",
-      "image_url": "/question-images/tcm1_100140_q7_full.webp"
+      "images": [
+        "/question-images/tcm1_100140_s0502_q7_fig.webp"
+      ]
     },
     {
       "id": 4552,
@@ -85507,13 +85507,19 @@
       "number": 9,
       "question": "下列何藥物是普濟消毒飲的組成藥物之一？",
       "options": {
-        "A": "如圖所示(A)",
-        "B": "如圖所示(B)",
-        "C": "如圖所示(C)",
-        "D": "如圖所示(D)"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "D",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q9_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q9_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q9_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q9_opt_D.webp"
+      }
     },
     {
       "id": 4554,
@@ -85727,13 +85733,19 @@
       "number": 20,
       "question": "血府逐瘀湯、補中益氣湯、普濟消毒飲三方劑的共同組成藥物為何？",
       "options": {
-        "A": "如圖所示(A)",
-        "B": "如圖所示(B)",
-        "C": "如圖所示(C)",
-        "D": "如圖所示(D)"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "D",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q20_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q20_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q20_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q20_opt_D.webp"
+      }
     },
     {
       "id": 4565,
@@ -85994,9 +86006,8 @@
       },
       "answer": "B",
       "explanation": "",
-      "image_url": "/question-images/tcm1_100140_q33_full.webp",
       "images": [
-        "/question-images/tcm1_4577_0.webp"
+        "/question-images/tcm1_100140_s0502_q33_fig.webp"
       ]
     },
     {
@@ -86158,9 +86169,9 @@
       },
       "answer": "D",
       "explanation": "",
-      "incomplete": "image_options",
-      "gap_reason": "missing_image_dep",
-      "image_url": "/question-images/tcm1_100140_q41_full.webp"
+      "images": [
+        "/question-images/tcm1_100140_s0502_q41_fig.webp"
+      ]
     },
     {
       "id": 4586,
@@ -86281,7 +86292,12 @@
       },
       "answer": "D",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q47_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q47_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q47_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q47_opt_D.webp"
+      }
     },
     {
       "id": 4592,
@@ -86382,7 +86398,12 @@
       },
       "answer": "C",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q52_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q52_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q52_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q52_opt_D.webp"
+      }
     },
     {
       "id": 4597,
@@ -86416,13 +86437,19 @@
       "number": 54,
       "question": "若肺癰患者為情志所傷呈現忿怒憂鬱、虛煩不安及健忘失眠，下列何藥最適宜？",
       "options": {
-        "A": "如圖(A)所示",
-        "B": "如圖(B)所示",
-        "C": "如圖(C)所示",
-        "D": "如圖(D)所示"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "C",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q54_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q54_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q54_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q54_opt_D.webp"
+      }
     },
     {
       "id": 4599,
@@ -86496,13 +86523,19 @@
       "number": 58,
       "question": "風景區常見販售的藥材，具有補肝腎，強筋骨作用，藥材上的茸毛常用於貼金瘡及創口出血，為下列何者？",
       "options": {
-        "A": "如圖(A)所示",
-        "B": "如圖(B)所示",
-        "C": "如圖(C)所示",
-        "D": "如圖(D)所示"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "D",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q58_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q58_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q58_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q58_opt_D.webp"
+      }
     },
     {
       "id": 4603,
@@ -86523,7 +86556,12 @@
       },
       "answer": "B",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q59_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q59_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q59_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q59_opt_D.webp"
+      }
     },
     {
       "id": 4604,
@@ -86547,7 +86585,12 @@
       "images": [
         "/question-images/tcm1_4604_0.webp"
       ],
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q60_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q60_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q60_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q60_opt_D.webp"
+      }
     },
     {
       "id": 4605,
@@ -86748,9 +86791,9 @@
       },
       "answer": "D",
       "explanation": "",
-      "incomplete": "image_options",
-      "gap_reason": "missing_image_dep",
-      "image_url": "/question-images/tcm1_100140_q70_full.webp"
+      "images": [
+        "/question-images/tcm1_100140_s0502_q70_fig.webp"
+      ]
     },
     {
       "id": 4615,
@@ -86771,9 +86814,9 @@
       },
       "answer": "D",
       "explanation": "",
-      "incomplete": "image_options",
-      "gap_reason": "missing_image_dep",
-      "image_url": "/question-images/tcm1_100140_q71_full.webp"
+      "images": [
+        "/question-images/tcm1_100140_s0502_q71_fig.webp"
+      ]
     },
     {
       "id": 4616,
@@ -86787,13 +86830,19 @@
       "number": 72,
       "question": "依《本草備要》記載，一切病由於肺虛，不能肅清下行者，用下列何藥皆可治之？",
       "options": {
-        "A": "如圖(A)所示",
-        "B": "如圖(B)所示",
-        "C": "如圖(C)所示",
-        "D": "如圖(D)所示"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "B",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q72_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q72_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q72_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q72_opt_D.webp"
+      }
     },
     {
       "id": 4617,
@@ -86807,13 +86856,19 @@
       "number": 73,
       "question": "依《本草備要》記載，下列何種藥材能補脾肺之不足，清其虛熱？",
       "options": {
-        "A": "如圖(A)所示",
-        "B": "如圖(B)所示",
-        "C": "如圖(C)所示",
-        "D": "如圖(D)所示"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "B",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q73_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q73_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q73_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q73_opt_D.webp"
+      }
     },
     {
       "id": 4618,
@@ -86827,13 +86882,19 @@
       "number": 74,
       "question": "依《本草備要》，下列何種藥材能走能散能燥能潤，並能和胃健脾，除濕化痰？",
       "options": {
-        "A": "如圖(A)所示",
-        "B": "如圖(B)所示",
-        "C": "如圖(C)所示",
-        "D": "如圖(D)所示"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "D",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q74_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q74_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q74_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q74_opt_D.webp"
+      }
     },
     {
       "id": 4619,
@@ -86854,9 +86915,9 @@
       },
       "answer": "D",
       "explanation": "",
-      "incomplete": "image_options",
-      "gap_reason": "missing_image_dep",
-      "image_url": "/question-images/tcm1_100140_q75_full.webp"
+      "images": [
+        "/question-images/tcm1_100140_s0502_q75_fig.webp"
+      ]
     },
     {
       "id": 4620,
@@ -86930,16 +86991,22 @@
       "number": 79,
       "question": "服巴豆後如瀉下不止，宜用下列何藥煎湯冷服？",
       "options": {
-        "A": "如圖(A)所示",
-        "B": "如圖(B)所示",
-        "C": "如圖(C)所示",
-        "D": "如圖(D)所示"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "C",
       "explanation": "",
       "images": [
         "/question-images/tcm1_4623_0.webp"
-      ]
+      ],
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q79_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q79_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q79_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q79_opt_D.webp"
+      }
     },
     {
       "id": 4624,
@@ -86953,13 +87020,19 @@
       "number": 80,
       "question": "下列何種藥材具瀉火除煩，清熱利濕，利膽退黃的功效？",
       "options": {
-        "A": "如圖(A)所示",
-        "B": "如圖(B)所示",
-        "C": "如圖(C)所示",
-        "D": "如圖(D)所示"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "A",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_100140_s0502_q80_opt_A.webp",
+        "B": "/question-images/tcm1_100140_s0502_q80_opt_B.webp",
+        "C": "/question-images/tcm1_100140_s0502_q80_opt_C.webp",
+        "D": "/question-images/tcm1_100140_s0502_q80_opt_D.webp"
+      }
     },
     {
       "id": 4625,

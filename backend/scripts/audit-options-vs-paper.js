@@ -35,6 +35,23 @@ const { nz, readPaperOptions } = require('./lib/moex-paper-options');
  * 判準：合法的組合題選項一定是嚴格遞增的；原卷解出來出現重複或遞減，
  * 就是那一卷的圈號字型壞了 —— 整卷的組合題格子一律不比（只記筆數）。
  */
+/*
+ * 原卷自己把字解壞了：PDF 的字型沒有 Unicode 對應時，那個字會整個消失
+ * 或變成 U+FFFD／□。這種格子沒得比對，不該報成「選項文字與原卷不符」。
+ * 判準刻意很窄 —— 題庫刪掉 1~2 個字元之後要**剛好**等於原卷（前後綴都要對齊），
+ * 所以「題庫多了一段」「兩邊各有各的字」都不會被誤放過。
+ */
+function paperLostGlyph(bank, paper) {
+  if (/[�□]/.test(paper)) return true;
+  if (!paper || paper.length >= bank.length) return false;
+  if (bank.length - paper.length > 2) return false;
+  let a = 0;
+  while (a < paper.length && bank[a] === paper[a]) a++;
+  let z = 0;
+  while (z < paper.length - a && bank[bank.length - 1 - z] === paper[paper.length - 1 - z]) z++;
+  return a + z === paper.length;
+}
+
 const COMBO = /^[0-9]+$/;
 const digitsOf = t => String(t == null ? '' : t).replace(/[僅只和與及,，、.．()（）\s]/g, '');
 // 「有圈號」才算組合題。只看 nz 之後是不是純數字會把數值題（選項就是「52」）也算進來，
@@ -124,6 +141,12 @@ const jsonOut = (() => {
           const mine = nz(bank[k]);
           checked++;
           if (mine.startsWith(head)) continue;
+          // 原卷自己把字解壞了 → 這一格沒得比，報出來只會淹沒真問題。
+          // 兩種樣態（2026-12-03 實測，146 題「只差一兩個字」裡有 41 題是這個）：
+          //   · 掉字：ot 099020 #8 題庫「屈拇長肌」原卷「屈長肌」（拇 字型沒對應）
+          //           還有 殘嵴→殘、瘻管→管、不鏽鋼→不鋼、《外台祕要》→《外台要》
+          //   · 豆腐字：原卷那個位置是 U+FFFD 或 □
+          if (paperLostGlyph(mine, head)) { bump('原卷把字解壞了(無法比對)'); continue; }
           // 圈號壞掉的卷：組合題那幾格的文字比對沒有意義
           const rawH = got[k] && got[k].raw;
           if (comboSick && isCombo(rawH, head) && isComboNorm(mine)) { bump('組合題圈號塌掉(無法比對)'); continue; }

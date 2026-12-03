@@ -49,7 +49,19 @@ const strictInc = (t) => { const d = digitsOf(t); for (let i = 1; i < d.length; 
 const BK = path.join(__dirname, '..');
 const only = (process.argv.find(a => a.startsWith('--exam=')) || '').split('=')[1];
 const onlyCode = (process.argv.find(a => a.startsWith('--code=')) || '').split('=')[1];
-const jsonOut = (process.argv.find(a => a.startsWith('--json=')) || '').split('=')[1];
+// --json=out.json 與 --json out.json 都收。只認 '=' 的版本害這支腳本
+// 跑完一小時才發現沒產出檔案（用法註解寫的是空格版），而且完全沒有警告。
+const jsonOut = (() => {
+  const eq = process.argv.find(a => a.startsWith('--json='));
+  if (eq) return eq.split('=').slice(1).join('=');
+  const i = process.argv.indexOf('--json');
+  if (i >= 0) {
+    const next = process.argv[i + 1];
+    if (next && !next.startsWith('--')) return next;
+    console.error('⚠️  --json 後面要接檔名'); process.exit(1);
+  }
+  return undefined;
+})();
 
 (async () => {
   const mupdf = await import('mupdf');

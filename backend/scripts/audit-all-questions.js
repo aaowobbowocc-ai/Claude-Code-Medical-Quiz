@@ -37,10 +37,20 @@ function checkPollution(q) {
   if (!m) return false
   const trailing = m[1].trim()
   if (trailing.length < 20) return false
-  const optA = (q.options.A || '').slice(0, 30).replace(/\s+/g, '')
-  const trH = trailing.slice(0, 30).replace(/\s+/g, '')
-  if (optA.length < 10 || trH.length < 10) return false
-  return optA.slice(0, 10) === trH.slice(0, 10) || trH.includes(optA.slice(0, 10))
+  // 真正的「選項 A 漏進題幹」＝尾段裡**整段**都有選項 A，不是開頭幾個字碰巧一樣。
+  // 2026-12-03 把判準從「前 10 字」收緊到「完整包含且 ≥20 字」，因為前 10 字
+  // 在這四種情形下一定會中，而它們都不是污染：
+  //   · 圖例：dental1 115023653 尾段「線1：代表 Polysulfide…」選項A「Polysulfide 印模材」
+  //   · 圖說：pharma1 115023126 尾段「Voriconazole（pKa …）、…」選項A「Voriconazole<…」
+  //   · 攤平的表格：pharma2 115025281 尾段「商品名 學名 含量 用法 Adalat OROS…」
+  //     選項A「Adalat OROS」—— 表格裡本來就有這個藥名（這題的表格要改用切圖補）
+  //   · 題目問句被選項重述：teacher-kindergarten 65「…小奇對阿文的情緒理解？」
+  //     選項A「小奇對阿文的情緒理解未展現出同理能力」
+  // 收緊後仍抓得到真陽性 doctor2 115025896（選項 A 整段出現在題幹尾巴）。
+  const optA = (q.options.A || '').replace(/\s+/g, '')
+  const trH = trailing.replace(/\s+/g, '')
+  if (optA.length < 20) return false
+  return trH.includes(optA)
 }
 
 function audit(fp, prefix = '') {

@@ -4,7 +4,7 @@
     "label": "獸醫師",
     "scraped_at": "2026-04-16T07:06:47.940Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-11-14T07:55:24.252Z"
+    "last_updated": "2026-12-03T03:54:57.617Z"
   },
   "total": 13439,
   "questions": [
@@ -63058,7 +63058,13 @@
       "explanation": "",
       "disputed": true,
       "original_answer": "B",
-      "correction_note": "更正清冊：第48題 → 送分"
+      "correction_note": "更正清冊：第48題 → 送分",
+      "option_images": {
+        "A": "/question-images/vet_1051006780_optA.webp",
+        "B": "/question-images/vet_1051006780_optB.webp",
+        "C": "/question-images/vet_1051006780_optC.webp",
+        "D": "/question-images/vet_1051006780_optD.webp"
+      }
     },
     {
       "id": "103020_44_49",
@@ -172780,7 +172786,13 @@
         "D": "D."
       },
       "answer": "B",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/vet_2592_optA.webp",
+        "B": "/question-images/vet_2592_optB.webp",
+        "C": "/question-images/vet_2592_optC.webp",
+        "D": "/question-images/vet_2592_optD.webp"
+      }
     },
     {
       "id": 2593,
@@ -207299,7 +207311,13 @@
         "D": "D."
       },
       "answer": "B",
-      "explanation": ""
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/vet_4374_optA.webp",
+        "B": "/question-images/vet_4374_optB.webp",
+        "C": "/question-images/vet_4374_optC.webp",
+        "D": "/question-images/vet_4374_optD.webp"
+      }
     },
     {
       "id": 4375,

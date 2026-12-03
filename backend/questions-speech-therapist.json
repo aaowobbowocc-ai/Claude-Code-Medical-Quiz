@@ -16500,10 +16500,10 @@
     "number": 77,
     "question": "下圖中，下顎動作有關肌肉的標示名稱，何者錯誤？ 甲 丁 digastricus 丙 sternohyoid 乙lateral pterygoid",
     "options": {
-      "A": "temporalis 甲：temporalis muscle",
+      "A": "甲：temporalis muscle",
       "B": "乙：lateral pterygoid muscle",
       "C": "丙：sternohyoid muscle",
-      "D": "丁：digastricus 為橫軸，F 為縱軸，由四個母音的F"
+      "D": "丁：digastricus"
     },
     "answer": "C",
     "explanation": "",
@@ -22198,17 +22198,20 @@
     "paper_id": "paper3",
     "stage_id": 0,
     "number": 4,
-    "question": "以下表格是語言治療師為個案所設計的治療活動，此活動目的旨在幫助兒童發展與新習得詞彙有關 的概念和特徵。此類型的治療介入活動稱之為：",
+    "question": "以下表格是語言治療師為個案所設計的治療活動，此活動目的旨在幫助兒童發展與新習得詞彙有關的概念和特徵。此類型的治療介入活動稱之為：",
     "options": {
-      "A": "語意網路圖 多汁的 （橢）圓形的 長在樹上 有果皮的 口感脆的",
-      "B": "語意特徵分析 草莓 － － － ＋ －",
-      "C": "語意整合分析 香蕉 － ＋ ＋ －",
-      "D": "－ 詞彙屬性分析 西瓜 ＋ － ＋ ＋ － 葡萄 ＋ － ＋ ＋ － 水蜜桃 ＋ ＋ － ＋ － 番石榴 ＋ ＋ － － ＋"
+      "A": "語意網路圖",
+      "B": "語意特徵分析",
+      "C": "語意整合分析",
+      "D": "詞彙屬性分析"
     },
     "answer": "B",
     "explanation": "",
     "exam_type": "special_high",
-    "_legacy_id": 30001067
+    "_legacy_id": 30001067,
+    "images": [
+      "/question-images/speech_101070_s0501_q4_tbl.webp"
+    ]
   },
   {
     "id": "speech_101070_p1_5",

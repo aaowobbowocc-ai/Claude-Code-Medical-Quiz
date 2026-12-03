@@ -26,7 +26,11 @@ const APPLY = process.argv.includes('--apply');
 const only = (process.argv.find((a) => a.startsWith('--exam=')) || '').split('=')[1];
 const BK = path.join(__dirname, '..');
 const KEYS = ['A', 'B', 'C', 'D'];
-const MARK = (k) => new RegExp('^' + k + '[.、．:：]\s*');
+// 兩種寫法都收：「A.試驗目的」與「(A) ①④」。判準仍是「四格都帶自己的字母」，
+// 合成一條不會放寬。空白用明寫的字元類，不要寫 \s —— 這支當初是用 heredoc
+// 產生的，反斜線被吃掉後 '\s*' 變成 's*'（配零個字母 s），regex 靜默變質。
+const SPC = '[ \t　]*';
+const MARK = (k) => new RegExp('^(?:' + k + '[.、．:：]|[（(]' + SPC + k + SPC + '[）)])' + SPC);
 
 function candidates() {
   const out = [];

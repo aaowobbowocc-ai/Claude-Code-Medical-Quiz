@@ -40,13 +40,22 @@ async function appleMonth(ym) {
   const m = await apple.fetchReport({ kind: 'sales', reportDate: ym, frequency: 'MONTHLY' })
   let rows = m.ok ? m.rows : []
   let note = m.ok ? '' : '（整月報表還沒出，改用逐日）'
+  /*
+   * 一份報表都沒拿到，跟「報表說這個月是零」是兩回事，不可以混在一起。
+   * Apple 的逐日報表只保留約 30 天，所以查兩個月前時：整月報表若還沒出，
+   * 逐日也一份都抓不到 → rows 空 → units=0 → 以前會印成「無 App 內購」。
+   * 2026-12-06 實測：coin_orders 裡 2026-11 有一筆 Apple NT$290 成交，
+   * 這支卻說 10、11、12 月都「無 App 內購」，等於把抓不到講成沒賣出。
+   */
+  let gotAny = m.ok
+  const why = m.ok ? '' : String(m.error || ('HTTP ' + (m.status || '?'))).replace(/\s+/g, ' ').slice(0, 150)
   if (!m.ok) {
     const [y, mo] = ym.split('-').map(Number)
     const last = new Date(y, mo, 0).getDate()
     for (let d = 1; d <= last; d++) {
       const day = `${ym}-${String(d).padStart(2, '0')}`
       const r = await apple.fetchReport({ kind: 'sales', reportDate: day, frequency: 'DAILY' })
-      if (r.ok) rows = rows.concat(r.rows)
+      if (r.ok) { rows = rows.concat(r.rows); gotAny = true }
     }
   }
   let gross = 0, net = 0, units = 0, cur = ''
@@ -58,7 +67,7 @@ async function appleMonth(ym) {
     net += Number(r['Developer Proceeds'] || 0) * u
     cur = cur || r['Currency of Proceeds'] || r['Customer Currency'] || ''
   }
-  return { units, gross, net, cur, note }
+  return { units, gross, net, cur, note, gotAny, why }
 }
 
 async function playMonth(ym) {
@@ -88,7 +97,17 @@ async function playMonth(ym) {
   for (const ym of months) {
     try {
       const a = await appleMonth(ym)
-      if (!a.units) { console.log(`  ${ym}  無 App 內購`); continue }
+      if (!a.gotAny) {
+        console.log(`  ${ym}  ⚠️ 抓不到報表 ── 這**不等於**沒有銷售，請用 coin_orders 對照`)
+        console.log(`           Apple 回覆：${a.why}`)
+        if (/agreement/i.test(a.why)) {
+          console.log('           ↑ 這是「協議過期或未簽署」。到 App Store Connect →'
+            + ' 業務 → 合約、稅務和銀行業務，把待簽的協議（多半是付費應用程式協議）簽掉。'
+            + '協議失效期間 App 內購買會停賣，不只是報表抓不到。')
+        }
+        continue
+      }
+      if (!a.units) { console.log(`  ${ym}  報表有，但無 App 內購`); continue }
       const fee = a.gross - a.net
       console.log(`  ${ym}  ${a.units} 筆｜買家付 ${money(a.gross)}｜實收 ${money(a.net)} ${a.cur}｜Apple 抽 ${money(fee)}（${(fee / a.gross * 100).toFixed(1)}%）${a.note}`)
     } catch (e) { console.log(`  ${ym}  ✗ ${e.message}`) }

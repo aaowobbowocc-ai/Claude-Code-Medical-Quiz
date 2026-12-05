@@ -141,6 +141,10 @@ const jsonOut = (() => {
           const mine = nz(bank[k]);
           checked++;
           if (mine.startsWith(head)) continue;
+          // 只差大小寫（多半是句首字母）不是缺陷。這條刻意只在「忽略大小寫後相同」
+          // 時放行 —— 不是全部轉小寫，否則 HCI(大寫I) vs HCl(小寫L) 這種真缺陷
+          // 會被一起藏掉（它們忽略大小寫後是 hci vs hcl，仍然不同）。
+          if (mine.toLowerCase().startsWith(head.toLowerCase())) continue;
           // 原卷自己把字解壞了 → 這一格沒得比，報出來只會淹沒真問題。
           // 兩種樣態（2026-12-03 實測，146 題「只差一兩個字」裡有 41 題是這個）：
           //   · 掉字：ot 099020 #8 題庫「屈拇長肌」原卷「屈長肌」（拇 字型沒對應）

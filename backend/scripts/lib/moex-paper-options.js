@@ -84,6 +84,9 @@ const nz = s => decode(s).normalize('NFKC')
   .replace(/[爲]/g, '為').replace(/[衆]/g, '眾').replace(/[産]/g, '產')
   .replace(/[衞]/g, '衛').replace(/[麽]/g, '麼').replace(/[臺]/g, '台')
   .replace(/[裏]/g, '裡').replace(/[卽]/g, '即').replace(/[強]/g, '强')
+  // 内(U+5185)／內(U+5167)。2026-12-03 把題庫全站 33 處「内」正規化成「內」之後，
+  // 跟原卷的原始文字就對不上了，稽核開始報 16 格假不符 —— 折疊掉。
+  .replace(/[内]/g, '內')
   .replace(/\s+/g, '')
   .replace(/[\u0000-\u001f\u007f-\u009f­​-‍⁠﻿-�]/g, '');
 

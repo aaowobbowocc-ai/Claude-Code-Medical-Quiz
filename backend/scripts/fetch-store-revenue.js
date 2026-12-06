@@ -101,9 +101,18 @@ async function playMonth(ym) {
         console.log(`  ${ym}  ⚠️ 抓不到報表 ── 這**不等於**沒有銷售，請用 coin_orders 對照`)
         console.log(`           Apple 回覆：${a.why}`)
         if (/agreement/i.test(a.why)) {
-          console.log('           ↑ 這是「協議過期或未簽署」。到 App Store Connect →'
-            + ' 業務 → 合約、稅務和銀行業務，把待簽的協議（多半是付費應用程式協議）簽掉。'
-            + '協議失效期間 App 內購買會停賣，不只是報表抓不到。')
+          /*
+           * 2026-12-06 實測：這個 403 會擋住**整個** App Store Connect API，
+           * 連 /v1/apps 都打不通，不是只有財報端點。所以不要往「付費 App 協議」
+           * 或「財務角色權限」去找 —— 當時付費 App 協議明明是「有效」。
+           * 真正要簽的是《Apple Developer Program 許可協議》（免費 App 協議），
+           * 而且它**不在 App Store Connect 簽**，要到開發者帳號那邊。
+           */
+          console.log('           ↑ 整個 App Store Connect API 都被待簽協議擋住（連 /v1/apps 都 403）。')
+          console.log('             要簽的是《Apple Developer Program 許可協議》，到')
+          console.log('             https://developer.apple.com/account 以「帳號持有人」身分接受更新版。')
+          console.log('             App Store Connect → 商務 → 協議 裡的「免費 App 協議」若顯示')
+          console.log('             「有效（有新協議）」就是還沒簽完；簽完會變成「有效」。')
         }
         continue
       }

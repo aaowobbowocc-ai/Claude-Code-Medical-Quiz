@@ -7,7 +7,7 @@
     "last_updated": "2026-11-14T07:53:37.258Z",
     "total": 4955
   },
-  "total": 5417,
+  "total": 5422,
   "questions": [
     {
       "id": 1,
@@ -109871,6 +109871,116 @@
       },
       "answer": "B",
       "explanation": ""
+    },
+    {
+      "id": 102728,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(一)",
+      "subject_tag": "tcm_basic_1",
+      "subject_name": "中醫基礎醫學(一)",
+      "stage_id": 1,
+      "number": 2,
+      "question": "《太平惠民和劑局方》是下列何朝代的著作？",
+      "options": {
+        "A": "元代",
+        "B": "明代",
+        "C": "南宋",
+        "D": "北宋"
+      },
+      "answer": "C,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第2題 → C,D"
+    },
+    {
+      "id": 102729,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(一)",
+      "subject_tag": "tcm_basic_1",
+      "subject_name": "中醫基礎醫學(一)",
+      "stage_id": 1,
+      "number": 74,
+      "question": "醫師值班處理病患，甲病患出現咳血、尿血、消瘦，脈小而數，乙病患出現腹脹大嚴重，四肢冷，嗜睡，腹瀉，則下列敘述何者最正確？",
+      "options": {
+        "A": "醫師應該先處理乙病患，因為乙病患情況較危急",
+        "B": "乙病患為逆證，甲病患不為逆證",
+        "C": "兩病患只要醫師能力好，皆會有很好的預後",
+        "D": "治療甲病患要以清熱瀉火藥緊急救治"
+      },
+      "answer": "A,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第74題 → A,C"
+    },
+    {
+      "id": 102730,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 18,
+      "question": "下列敘述，正確的有幾項？①《傷寒論》當歸四逆湯主治血虛寒厥之證 ②《傷寒論》四逆湯與《校注婦人良方》參附湯皆用乾薑助陽通脈 ③《傷寒六書》回陽救急湯的組成藥物含人參、乾薑、五味子 ④《傷寒論》白通湯治療少陰病下利，四肢厥逆，脈微欲絕者",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第18題 → B"
+    },
+    {
+      "id": 102731,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 62,
+      "question": "下列何藥不具安胎功效？",
+      "options": {
+        "A": "紫蘇梗",
+        "B": "桑寄生",
+        "C": "白芍",
+        "D": "杜仲"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第62題 → 送分"
+    },
+    {
+      "id": 102732,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 68,
+      "question": "五倍子與烏梅在功效或性味上的最大不同點為：",
+      "options": {
+        "A": "用於崩漏下血",
+        "B": "性酸澀",
+        "C": "用於自汗盜汗",
+        "D": "用於遺尿、遺精"
+      },
+      "answer": "C,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第68題 → C,D"
     }
   ]
 }

@@ -142041,6 +142041,116 @@
       },
       "answer": "D",
       "explanation": ""
+    },
+    {
+      "id": 115025692,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "調劑與臨床",
+      "subject_tag": "dispensing",
+      "subject_name": "調劑學",
+      "stage_id": 1,
+      "number": 16,
+      "question": "行政院衛生署於91 年5 月8 日公告藥品包裝容器標示，包括必須標示項目13 項。下列那些屬於必須標示的項目？①藥品商品名 ②適應症 ③用法與用量 ④警語",
+      "options": {
+        "A": "①②③",
+        "B": "①③④",
+        "C": "②③④",
+        "D": "①②④"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第16題 → 送分"
+    },
+    {
+      "id": 115025693,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "調劑與臨床",
+      "subject_tag": "pharmacotherapy",
+      "subject_name": "治療學",
+      "stage_id": 3,
+      "number": 73,
+      "question": "64 歲女性換腎病人，目前免疫抑制劑使用cyclosporine 50 mg bid, prednisolone 5 mg qd 及azathioprine 100 mg qd 穩定控制中。最近一個月因痛風發作頻率增加，尿酸值10.4 mg/dL，經急性期控制後，醫師於7 天前處方allopurinol 100 mg qd，今天早上突然開始發燒，請問下列有關該案例之敘述，何者錯誤？",
+      "options": {
+        "A": "病患發燒有可能是因為azathioprine 過量引起骨髓抑制導致感染所致",
+        "B": "azathioprine 過量可能肇因於allopurinol 抑制了腸道的CYP2D6 酵素導致azathioprine 無法代謝",
+        "C": "臨床上遇到azathioprine 與allopurinol 併用時，azathioprine 劑量應降低為原來1/4，避免產生不良反應",
+        "D": "若mercaptopurine 取代azathioprine，則此交互作用不會發生"
+      },
+      "answer": "B,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第73題 → B,D"
+    },
+    {
+      "id": 115025694,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "藥物治療",
+      "subject_tag": "pharmacotherapy",
+      "subject_name": "藥物治療學",
+      "stage_id": 4,
+      "number": 7,
+      "question": "婦女懷孕初期罹患泌尿道感染必須使用抗生素時，下列何者為最適當之選擇？",
+      "options": {
+        "A": "Cephalexin",
+        "B": "Trimethoprim-Sulfamethoxazole",
+        "C": "Tetracycline",
+        "D": "Fluoroquinolones"
+      },
+      "answer": "A,B",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第7題 → A,B"
+    },
+    {
+      "id": 115025695,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "調劑與臨床",
+      "subject_tag": "dispensing",
+      "subject_name": "調劑學",
+      "stage_id": 1,
+      "number": 10,
+      "question": "對十二歲以下患有腦膜炎的幼童，每天使用劑量為75 mg/kg，分兩次給藥。患有腦膜炎的王小妹妹體重為20 公斤，應該如何給藥？",
+      "options": {
+        "A": "每次給予6 mL，靜脈注射",
+        "B": "每次給予6 mL，肌肉注射",
+        "C": "每次給予10 mL，靜脈注射",
+        "D": "每次給予10 mL，肌肉注射"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第10題 → 送分"
+    },
+    {
+      "id": 115025696,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "調劑與臨床",
+      "subject_tag": "pharmacotherapy",
+      "subject_name": "治療學",
+      "stage_id": 3,
+      "number": 55,
+      "question": "口服避孕藥造成靜脈血栓栓塞（venous thromboembolism）不良藥品反應，係以下列何種研究證明其相關性？",
+      "options": {
+        "A": "Cohort studies",
+        "B": "Case control studies",
+        "C": "Cross-sectional studies",
+        "D": "Case reports"
+      },
+      "answer": "A,B",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第55題 → A,B"
     }
   ],
   "stages": [
@@ -142069,7 +142179,7 @@
       "count": 500
     }
   ],
-  "total": 7130,
+  "total": 7135,
   "metadata": {
     "last_updated": "2026-09-17T17:06:31.029Z"
   }

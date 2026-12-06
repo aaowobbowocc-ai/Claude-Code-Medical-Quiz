@@ -330766,5 +330766,179 @@
     },
     "answer": "D",
     "explanation": ""
+  },
+  {
+    "id": 100141087,
+    "roc_year": "99",
+    "session": "第一次",
+    "exam_code": "099010",
+    "subject": "微生物學與臨床微生物學",
+    "subject_tag": "medical_microbiology",
+    "subject_name": "微生物學",
+    "stage_id": 7,
+    "number": 41,
+    "question": "下列那一株菌不具DNase？",
+    "options": {
+      "A": "Serratia marcescens",
+      "B": "Staphylococcus aureus",
+      "C": "Moraxella canis",
+      "D": "Streptococcus pyogenes"
+    },
+    "answer": "送分",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第41題 → 送分"
+  },
+  {
+    "id": 100141088,
+    "roc_year": "99",
+    "session": "第一次",
+    "exam_code": "099010",
+    "subject": "生物化學與臨床生化學",
+    "subject_tag": "biochemistry",
+    "subject_name": "生物化學",
+    "stage_id": 8,
+    "number": 1,
+    "question": "中度溶血之血清不會影響下列那一項測定？",
+    "options": {
+      "A": "K+",
+      "B": "LD（lactate dehydrogenase）",
+      "C": "Bilirubin",
+      "D": "CK"
+    },
+    "answer": "A,B,C,D",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第1題 → A,B,C,D"
+  },
+  {
+    "id": 100141089,
+    "roc_year": "99",
+    "session": "第一次",
+    "exam_code": "099010",
+    "subject": "生物化學與臨床生化學",
+    "subject_tag": "clinical_biochem",
+    "subject_name": "臨床生化學",
+    "stage_id": 9,
+    "number": 72,
+    "question": "下列何種酵素不具有Isoenzymes？",
+    "options": {
+      "A": "Alkaline phosphatase",
+      "B": "Creatine kinase",
+      "C": "Aldolase",
+      "D": "Lactate dehydrogenase"
+    },
+    "answer": "送分",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第72題 → 送分"
+  },
+  {
+    "id": 100141090,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "臨床生理學與病理學",
+    "subject_tag": "clinical_physiology",
+    "subject_name": "臨床生理學",
+    "stage_id": 1,
+    "number": 4,
+    "question": "以氣體稀釋法測量肺之功能殘餘量（functional residual capacity）時，下列何者為最適合之氣體？",
+    "options": {
+      "A": "氦氣",
+      "B": "氧氣",
+      "C": "二氧化碳",
+      "D": "水蒸氣"
+    },
+    "answer": "A,B",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第4題 → A,B"
+  },
+  {
+    "id": 100141091,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "臨床生理學與病理學",
+    "subject_tag": "clinical_physiology",
+    "subject_name": "臨床生理學",
+    "stage_id": 1,
+    "number": 39,
+    "question": "下列何種指標為代謝性鹼中毒？",
+    "options": {
+      "A": "HCO3-減少，且pH值下降",
+      "B": "HCO3-增加，且pH值升高",
+      "C": "PaCO2升高，且pH值下降",
+      "D": "PaCO2減少，且pH值升高"
+    },
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 100141092,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "醫學分子檢驗學與臨床鏡檢學",
+    "subject_tag": "clinical_micro",
+    "subject_name": "臨床鏡檢學",
+    "stage_id": 5,
+    "number": 36,
+    "question": "結核病造成的胸水中，那一種白血球會增加？",
+    "options": {
+      "A": "嗜中性白血球",
+      "B": "嗜酸性白血球",
+      "C": "淋巴球",
+      "D": "嗜鹼性白血球"
+    },
+    "answer": "A,C",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第36題 → A,C"
+  },
+  {
+    "id": 100141093,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "微生物學與臨床微生物學",
+    "subject_tag": "medical_microbiology",
+    "subject_name": "微生物學",
+    "stage_id": 7,
+    "number": 37,
+    "question": "Weil-Felix 試驗是以下列何者為抗原？",
+    "options": {
+      "A": "Proteus vulgaris",
+      "B": "Proteus mirabilis",
+      "C": "Pseudomonas putida",
+      "D": "Pseudomonas luteola"
+    },
+    "answer": "A,B",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第37題 → A,B"
+  },
+  {
+    "id": 100141094,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "微生物學與臨床微生物學",
+    "subject_tag": "medical_microbiology",
+    "subject_name": "微生物學",
+    "stage_id": 7,
+    "number": 75,
+    "question": "下列何者不適合做為血液檢體的培養基？",
+    "options": {
+      "A": "Brain-heart infusion",
+      "B": "Brucella broth",
+      "C": "Columbia CNA agar",
+      "D": "Sorbitol-MacConkey"
+    },
+    "answer": "C,D",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第75題 → C,D"
   }
 ]

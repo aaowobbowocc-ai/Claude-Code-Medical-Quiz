@@ -163764,6 +163764,222 @@
       },
       "answer": "C",
       "explanation": ""
+    },
+    {
+      "id": 1091003832,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "卷一",
+      "subject_tag": "pharmacology",
+      "subject_name": "藥理學",
+      "stage_id": 1,
+      "number": 8,
+      "question": "下列抗生素中，何者臨床上常用於疱疹、HIV 及巨細胞病毒（cytomegalovirus）之治療，尤其患者已對acyclovir 或ganciclovir 產生抗藥性時？",
+      "options": {
+        "A": "Foscarnet",
+        "B": "Bacitracin",
+        "C": "Zidovudine",
+        "D": "Griseofulvin"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第8題 → 送分"
+    },
+    {
+      "id": 1091003833,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "卷一",
+      "subject_tag": "pharmacology",
+      "subject_name": "藥理學",
+      "stage_id": 1,
+      "number": 9,
+      "question": "下列何抗生素不會影響細菌細胞壁之合成？",
+      "options": {
+        "A": "Cycloserine",
+        "B": "Bacitracin",
+        "C": "Fluconazole",
+        "D": "Nystatin"
+      },
+      "answer": "C,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第9題 → C,D"
+    },
+    {
+      "id": 1091003834,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "卷一",
+      "subject_tag": "medicinal_chemistry",
+      "subject_name": "藥物化學",
+      "stage_id": 2,
+      "number": 44,
+      "question": "下列化學結構中，何者最會影響傳送局部麻醉劑至細胞膜之因素？",
+      "options": {
+        "A": "Lipophilic center",
+        "B": "Ester",
+        "C": "Bridging unit",
+        "D": "Hydrophilic center"
+      },
+      "answer": "A,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第44題 → A,D"
+    },
+    {
+      "id": 1091003835,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "卷一",
+      "subject_tag": "medicinal_chemistry",
+      "subject_name": "藥物化學",
+      "stage_id": 2,
+      "number": 74,
+      "question": "下列何種抗癌藥物在體內會產生superoxide radical anion？",
+      "options": {
+        "A": "Doxorubicin",
+        "B": "Dactinomycin",
+        "C": "Mitomycin C",
+        "D": "Mitoxantrone"
+      },
+      "answer": "A,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第74題 → A,C"
+    },
+    {
+      "id": 1091003836,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "卷二",
+      "subject_tag": "pharmacognosy",
+      "subject_name": "生藥學",
+      "stage_id": 4,
+      "number": 77,
+      "question": "下列有關評估層析管效率指標之敘述，何者錯誤？",
+      "options": {
+        "A": "波峰滯留時間的再現性高，則效率佳",
+        "B": "波峰不對稱因子之理想值應大於1.15",
+        "C": "兩個相近波峰間完全分離的分離度為1.2",
+        "D": "單位理論板數高度愈小，層析效率愈大"
+      },
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第77題 → B,C"
+    },
+    {
+      "id": 1091003837,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "卷一",
+      "subject_tag": "medicinal_chemistry",
+      "subject_name": "藥物化學",
+      "stage_id": 2,
+      "number": 66,
+      "question": "下列何者容易造成體重增加之副作用？",
+      "options": {
+        "A": "Chlorpropamide",
+        "B": "Muraglitazar",
+        "C": "Rosiglitazone",
+        "D": "Tolbutamide"
+      },
+      "answer": "A,C,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第66題 → A,C,D"
+    },
+    {
+      "id": 1091003838,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "卷二",
+      "subject_tag": "pharmaceutical_analysis",
+      "subject_name": "藥物分析",
+      "stage_id": 3,
+      "number": 7,
+      "question": "下列有關折射率測定法之敘述，何者錯誤？",
+      "options": {
+        "A": "藥典所載各藥品其折射率測定之值，均係以鈉光之330 nm 波長為光源",
+        "B": "一般以蒸餾水校正，蒸餾水之折射率在20°C 時為1.3330",
+        "C": "阿培氏折射計可測的折射率範圍為1.3000～1.7000",
+        "D": "n25指25°C 下所測得之折射率D"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": 1091003839,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "卷二",
+      "subject_tag": "pharmaceutical_analysis",
+      "subject_name": "藥物分析",
+      "stage_id": 3,
+      "number": 25,
+      "question": "以紅外線光譜分析下列何種官能基團的靈敏度最佳？",
+      "options": {
+        "A": "C-H",
+        "B": "C-C",
+        "C": "O-H",
+        "D": "O-O"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": 1091003840,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "卷三",
+      "subject_tag": "pharmaceutics",
+      "subject_name": "藥劑學",
+      "stage_id": 5,
+      "number": 7,
+      "question": "下列各界面活性劑HLB 值大小的敘述，何者正確？",
+      "options": {
+        "A": "Span 20>Span 60",
+        "B": "Tween 80>Tween 40",
+        "C": "Tween 20>Span 80",
+        "D": "Span 20>Tween 80"
+      },
+      "answer": "A,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第7題 → A,C"
+    },
+    {
+      "id": 1091003841,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "卷三",
+      "subject_tag": "pharmaceutics",
+      "subject_name": "藥劑學",
+      "stage_id": 5,
+      "number": 37,
+      "question": "如果以20 號篩造粒，下列何種篩網適於整粒？",
+      "options": {
+        "A": "16 號篩",
+        "B": "20 號篩",
+        "C": "24 號篩",
+        "D": "30 號篩"
+      },
+      "answer": "A,C,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第37題 → A,C,D"
     }
   ],
   "stages": [
@@ -163804,7 +164020,7 @@
       "count": 400
     }
   ],
-  "total": 8121,
+  "total": 8131,
   "metadata": {
     "last_updated": "2026-11-09T19:40:18.671Z"
   }

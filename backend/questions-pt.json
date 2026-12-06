@@ -6,7 +6,7 @@
     "source": "wwwq.moex.gov.tw",
     "last_updated": "2026-11-14T07:53:34.000Z"
   },
-  "total": 16311,
+  "total": 16319,
   "questions": [
     {
       "id": 9520,
@@ -329774,6 +329774,182 @@
       },
       "answer": "D",
       "explanation": ""
+    },
+    {
+      "id": 15832,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "骨科疾病物理治療學",
+      "subject_tag": "pt_ortho",
+      "subject_name": "骨科疾病物理治療",
+      "stage_id": 5,
+      "number": 28,
+      "question": "肩關節前向不穩定（anterior instability）重建手術後，何時才可開始進行肩旋轉肌群之離心收縮訓練？",
+      "options": {
+        "A": "4 週",
+        "B": "8 週",
+        "C": "12 週",
+        "D": "16 週"
+      },
+      "answer": "A,B,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第28題 → A,B,C"
+    },
+    {
+      "id": 15833,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "物理治療學概論",
+      "subject_tag": "pt_intro",
+      "subject_name": "物理治療學概論",
+      "stage_id": 2,
+      "number": 6,
+      "question": "下列關於實用論（Utilitarianism）的敘述，何者不正確？",
+      "options": {
+        "A": "主張較小惡原則因仍屬惡行，並不符合倫理原則",
+        "B": "主張為大多數人謀取最大福利",
+        "C": "反對以行為結果作為道德判斷依據",
+        "D": "認為是與非需由行為動機決定"
+      },
+      "answer": "A,C,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第6題 → A,C,D"
+    },
+    {
+      "id": 15834,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "骨科疾病物理治療學",
+      "subject_tag": "pt_ortho",
+      "subject_name": "骨科疾病物理治療",
+      "stage_id": 5,
+      "number": 9,
+      "question": "評估病人時，發現右臀有萎縮現象；站立重心移向右側時，髖關節呈現過度伸直的狀態。若懷疑神經根受損時，下列何者最有可能？",
+      "options": {
+        "A": "L5-S2",
+        "B": "L4-S1",
+        "C": "S1-S4",
+        "D": "L1-L3"
+      },
+      "answer": "A,B",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第9題 → A,B"
+    },
+    {
+      "id": 15835,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "骨科疾病物理治療學",
+      "subject_tag": "pt_ortho",
+      "subject_name": "骨科疾病物理治療",
+      "stage_id": 5,
+      "number": 59,
+      "question": "黃先生首次因骨性關節炎接受全人工膝關節置換手術，歷經3 個月物理治療，恢復情況良好，目前欲積極參與生理性活動以維持其體能。下列活動何者適合他目前的情況？",
+      "options": {
+        "A": "高衝擊式有氧運動",
+        "B": "國際標準舞",
+        "C": "慢跑",
+        "D": "籃球運動"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第59題 → 送分"
+    },
+    {
+      "id": 15836,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "骨科疾病物理治療學",
+      "subject_tag": "pt_ortho",
+      "subject_name": "骨科疾病物理治療",
+      "stage_id": 5,
+      "number": 60,
+      "question": "關於後十字韌帶的敘述，下列何者錯誤？",
+      "options": {
+        "A": "由脛骨髁間突（intercondylar tubercles）後方的部位向上、向後、向外連接到股骨外髁內側",
+        "B": "主要功能為防止脛骨向後滑移（posterior translation）",
+        "C": "包括前內束和後外束，會在膝關節彎曲或伸直時拉緊",
+        "D": "在膝屈曲60-90 度之間最為鬆弛"
+      },
+      "answer": "A,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第60題 → A,D"
+    },
+    {
+      "id": 15837,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "骨科疾病物理治療學",
+      "subject_tag": "pt_ortho",
+      "subject_name": "骨科疾病物理治療",
+      "stage_id": 5,
+      "number": 67,
+      "question": "下列何病因和跟腱肌柔軟度不足最沒有關聯？",
+      "options": {
+        "A": "跟腱炎（Achilles tendinitis）",
+        "B": "足底筋膜炎（plantar fasciitis）",
+        "C": "後內側脛骨疼痛（posteromedial shin splints）",
+        "D": "前外側脛骨疼痛（anterolateral shin splints）"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第67題 → 送分"
+    },
+    {
+      "id": 15838,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "心肺疾病與小兒疾病物理治療學",
+      "subject_tag": "pt_cardio_peds",
+      "subject_name": "心肺與小兒物理治療",
+      "stage_id": 6,
+      "number": 36,
+      "question": "下列有關心臟移植之敘述，何者正確？",
+      "options": {
+        "A": "由於心臟移植屬於重大手術，物理治療約於手術後1 星期開始介入",
+        "B": "移植的心臟初期沒有神經支配，所以運動時不會有心絞痛的現象",
+        "C": "患者之運動限制主要為其心率無法正常因應運動所需",
+        "D": "術後初期，患者運動時之最高心率會較正常人高"
+      },
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第36題 → B,C"
+    },
+    {
+      "id": 15839,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "心肺疾病與小兒疾病物理治療學",
+      "subject_tag": "pt_cardio_peds",
+      "subject_name": "心肺與小兒物理治療",
+      "stage_id": 6,
+      "number": 70,
+      "question": "美國國家衛生院（National Institute of Health）將氣喘之嚴重度分為4 期，下列有關此分期之敘述何者錯誤？",
+      "options": {
+        "A": "間歇（intermittent）期為第2 期",
+        "B": "間歇（intermittent）期氣喘1 週少於1 次",
+        "C": "嚴重持續（severe persistent）期為第4 期",
+        "D": "嚴重持續（severe persistent）期氣喘會影響身體活動功能"
+      },
+      "answer": "A,B",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第70題 → A,B"
     }
   ]
 }

@@ -31,6 +31,8 @@ const fs = require('fs');
 const path = require('path');
 const { fetchSheet } = require('./lib/moex-paper-resolve');
 const { parseAnswerSheet } = require('./lib/moex-answer-sheet');
+const { pdfText } = require('./lib/moex-pdf-parse');
+const { parseRemark } = require('./fetch-session-corrections');
 const { readPaperOptions, nz } = require('./lib/moex-paper-options');
 const { needsImage } = require('./lib/image-ref');
 
@@ -88,6 +90,7 @@ function tagPlan(arr, subject) {
 
       // ── 答案 ──
       const answers = {};
+      const remarks = {};              // 備註解出來的答案（「#」的真正去處）
       let src = '';
       for (const n of nums) {
         const hit = KEYS.find(k => /<\s*正確答案\s*>/.test(paper.opts[n][k].fullRaw));
@@ -103,6 +106,20 @@ function tagPlan(arr, subject) {
             if (Object.keys(m).length >= nums.length * 0.9) {
               for (const n of nums) if (m[n]) answers[n] = String(m[n]).trim();
               src = kind === 'S' ? '答案卷' : '更正答案卷';
+              /*
+               * 答案欄的「#」**不是**送分，是「請看備註」的佔位符號。
+               * 同一張卷的備註可以同時出現三種完全不同的裁決：
+               *   第18題答Ｂ給分            → 答案就是 B，是正常單選題
+               *   第62題一律給分            → 這個才是送分
+               *   第68題答Ｃ或Ｄ者均給分     → 雙答案，存 "C,D"
+               * 把「#」一律當送分，會把本來有正解的題標成送分（tcm1 99-2
+               * 基礎(二) #18 就是）；一律丟掉則整批 101 題進不來。
+               * 備註照 feedback_official_corrections 的慣例解，
+               * 用既有的 parseRemark，不要再自己寫一套正則。
+               */
+              try {
+                Object.assign(remarks, parseRemark(await pdfText(b)));
+              } catch { /* 備註讀不到就讓後面的閘門擋掉 */ }
               break;
             }
           } catch { /* 沒有這張 */ }
@@ -138,8 +155,15 @@ function tagPlan(arr, subject) {
       const add = [];
       let skipped = 0;
       for (const n of nums) {
-        const ans = answers[n];
-        if (!ans || !/^[A-D]$/.test(ans)) { skipped++; continue; }   // 「#」送分等
+        let ans = answers[n];
+        let note = '';
+        /*
+         * 「#」要去備註查裁決。查得到才收，查不到照舊丟掉
+         * ——寧可少一題，也不要給一個猜的答案。
+         */
+        if (ans === '#' && remarks[n]) { ans = remarks[n]; note = `更正答案卷：第${n}題 → ${ans}`; }
+        // 合法形式：單一字母 A-D、逗號分隔的多字母（A,C）、或送分
+        if (!ans || !/^(?:[A-D](?:,[A-D])*|送分)$/.test(ans)) { skipped++; continue; }
         const key = `${t.code}_${subject}_${n}`;
         if (seen.has(key)) continue;
         const stem = String(paper.stems[n] || '').replace(/\s+/g, ' ').trim();
@@ -164,6 +188,19 @@ function tagPlan(arr, subject) {
           subject, subject_tag: tg.tag, subject_name: tg.name, stage_id: tg.stage,
           number: n, question: stem, options, answer: ans, explanation: '',
         };
+        /*
+         * 經備註裁決的題照既有慣例標記（全站已有 642 題這樣存）：
+         * disputed 讓前端顯示琥珀色的「考選部官方爭議題」，
+         * correction_note 留下憑據，日後稽核才對得回原卷。
+         *
+         * 刻意**不**加 isMultiAnswer：全站 1,514 題逗號多答案裡只有 136 題帶它，
+         * 而且前端兩個複選旗標都沒在讀（見 [[project_multi_select_flags]]）。
+         * 跟多數慣例一致，將來要統一處理才不用分兩種。
+         */
+        if (note) {
+          rec.disputed = true;
+          rec.correction_note = note;
+        }
         /*
          * 題幹提到圖、但圖還沒補 → 先標 incomplete，前端會藏起來。
          * 不標的話一口氣上線就會多出幾百題「提到圖但沒有圖」給使用者看到。

@@ -128437,9 +128437,53 @@
       },
       "answer": "B",
       "explanation": ""
+    },
+    {
+      "id": 2035,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "心理健康與變態心理學",
+      "subject_tag": "paper4",
+      "subject_name": "心理健康與變態心理學",
+      "stage_id": 0,
+      "number": 16,
+      "question": "若要使用大腦造影技術（brain imaging techniques）定位視覺幻覺的部位，應該是在腦的那個部位？",
+      "options": {
+        "A": "威尼克區（Wernicke’s area）",
+        "B": "布洛克區（Broca’s area）",
+        "C": "枕葉（The occipital lobe）",
+        "D": "邊緣系統（The limbic system）"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第16題 → 送分"
+    },
+    {
+      "id": 2036,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "心理健康與變態心理學",
+      "subject_tag": "paper4",
+      "subject_name": "心理健康與變態心理學",
+      "stage_id": 0,
+      "number": 12,
+      "question": "MDMA 屬於那一類？",
+      "options": {
+        "A": "鎮靜劑",
+        "B": "興奮劑",
+        "C": "迷幻劑",
+        "D": "麻醉劑"
+      },
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第12題 → B,C"
     }
   ],
-  "total": 6422,
+  "total": 6424,
   "metadata": {
     "last_updated": "2026-09-26T14:34:17.696Z"
   }

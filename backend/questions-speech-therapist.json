@@ -184023,5 +184023,127 @@
     },
     "answer": "C",
     "explanation": ""
+  },
+  {
+    "id": 953,
+    "roc_year": "99",
+    "session": "第一次",
+    "exam_code": "099010",
+    "subject": "構音與語暢障礙",
+    "subject_tag": "paper5",
+    "subject_name": "構音與語暢障礙",
+    "stage_id": 0,
+    "number": 46,
+    "question": "不論採用何種構音／音韻的介入方法，下列何者為其最終的目標？",
+    "options": {
+      "A": "目標音的學習",
+      "B": "目標音的維持",
+      "C": "目標音的類化",
+      "D": "目標音的察覺"
+    },
+    "answer": "B,C",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第46題 → B,C"
+  },
+  {
+    "id": 954,
+    "roc_year": "99",
+    "session": "第一次",
+    "exam_code": "099010",
+    "subject": "溝通障礙總論",
+    "subject_tag": "paper6",
+    "subject_name": "溝通障礙總論",
+    "stage_id": 0,
+    "number": 40,
+    "question": "教導兒童以輔助溝通系統（AAC）表達明確性拒絕的步驟為何？①創造出需要明確拒絕的情境 ②選擇適當的AAC 形式 ③提供提示，以表達出預設的拒絕反應 ④確認不喜歡的項目或活動 ⑤在表達適當的拒絕行為後，移除不喜歡的項目或活動",
+    "options": {
+      "A": "①→②→④→③→⑤",
+      "B": "②→④→①→③→⑤",
+      "C": "②→①→③→④→⑤",
+      "D": "②→③→④→①→⑤"
+    },
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 955,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "基礎言語科學",
+    "subject_tag": "paper1",
+    "subject_name": "基礎言語科學",
+    "stage_id": 0,
+    "number": 3,
+    "question": "根據Peterson & Lehiste 的理論，下列何者是最短的雙母音？",
+    "options": {
+      "A": "∕aI∕",
+      "B": "∕Ia∕",
+      "C": "∕aU∕",
+      "D": "∕eI∕"
+    },
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 956,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "基礎言語科學",
+    "subject_tag": "paper1",
+    "subject_name": "基礎言語科學",
+    "stage_id": 0,
+    "number": 6,
+    "question": "若僅由聲道（vocal tract）提供聲源並做為共鳴腔，所發出的非週期波音（aperiodic sound）最可能是那個音？",
+    "options": {
+      "A": "∕b∕",
+      "B": "∕m∕",
+      "C": "∕z∕",
+      "D": "∕k∕"
+    },
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 957,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "基礎言語科學",
+    "subject_tag": "paper1",
+    "subject_name": "基礎言語科學",
+    "stage_id": 0,
+    "number": 25,
+    "question": "若聲源來自聲帶（vocal folds）以聲道（vocal tract）做為共鳴腔，所發出的週期波音（periodic sound）不會是那個音？",
+    "options": {
+      "A": "∕i∕",
+      "B": "∕m∕",
+      "C": "∕oU∕",
+      "D": "∕k∕"
+    },
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": 958,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "基礎言語科學",
+    "subject_tag": "paper1",
+    "subject_name": "基礎言語科學",
+    "stage_id": 0,
+    "number": 54,
+    "question": "臨床上常會測量病人∕s∕和∕z∕的最長發聲時間，並計算兩者的比率值作為音聲評估的參考。對於聲帶結節（nodules）的病人，這兩個數值會出現什麼變化？",
+    "options": {
+      "A": "∕s∕的最長發聲時間減少",
+      "B": "∕z∕的最長發聲時間減少",
+      "C": "∕s∕和∕z∕的最長發聲時間不變",
+      "D": "∕s∕和∕z∕的最長發聲時間均增加"
+    },
+    "answer": "B",
+    "explanation": ""
   }
 ]

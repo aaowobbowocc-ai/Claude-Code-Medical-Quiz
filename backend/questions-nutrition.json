@@ -7,7 +7,7 @@
     "last_updated": "2026-10-27T02:36:18.137Z",
     "total": 1111
   },
-  "total": 8371,
+  "total": 8381,
   "questions": [
     {
       "id": "100030_0705_1",
@@ -169368,6 +169368,226 @@
       },
       "answer": "C",
       "explanation": ""
+    },
+    {
+      "id": 114100011160,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "生理學與生物化學",
+      "subject_tag": "physio_biochem",
+      "subject_name": "生理生化",
+      "stage_id": 3,
+      "number": 19,
+      "question": "有關酵素之敘述，下列何者正確？",
+      "options": {
+        "A": "可穩定反應物與產物中間的過渡狀態",
+        "B": "可改變一反應之平衡常數",
+        "C": "可降低反應物之自由能",
+        "D": "可降低一反應之活化能"
+      },
+      "answer": "A,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第19題 → A,D"
+    },
+    {
+      "id": 114100011161,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "營養學",
+      "subject_tag": "nutrition_science",
+      "subject_name": "營養學",
+      "stage_id": 4,
+      "number": 16,
+      "question": "下列何種酵素不參與酒精的代謝？",
+      "options": {
+        "A": "Alcohol dehydrogenase",
+        "B": "Xanthine oxidase",
+        "C": "Microsomal ethanol oxidizing system",
+        "D": "Catalase"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第16題 → 送分"
+    },
+    {
+      "id": 114100011162,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "食品衛生與安全",
+      "subject_tag": "food_safety",
+      "subject_name": "食品衛生安全",
+      "stage_id": 6,
+      "number": 36,
+      "question": "為顧及食品衛生與安全，廚房內各作業區須作嚴格區分，因此清洗作業應屬於：",
+      "options": {
+        "A": "清潔區",
+        "B": "準清潔區",
+        "C": "污染區",
+        "D": "準清潔區與污染區之間"
+      },
+      "answer": "C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第36題 → C"
+    },
+    {
+      "id": 114100011163,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "生理學與生物化學",
+      "subject_tag": "physio_biochem",
+      "subject_name": "生理生化",
+      "stage_id": 3,
+      "number": 30,
+      "question": "下列何者不屬於芳香族胺基酸中間代謝產物的功能？",
+      "options": {
+        "A": "生合成酪胺酸（tyrosine）",
+        "B": "提供單碳單元",
+        "C": "生合成甲狀腺素",
+        "D": "生合成神經傳導物質"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第30題 → 送分"
+    },
+    {
+      "id": 114100011164,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "營養學",
+      "subject_tag": "nutrition_science",
+      "subject_name": "營養學",
+      "stage_id": 4,
+      "number": 13,
+      "question": "下列有關DASH 的飲食敘述，何者正確？",
+      "options": {
+        "A": "高鈉",
+        "B": "高鉀",
+        "C": "低普林",
+        "D": "低脂"
+      },
+      "answer": "B,D",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第13題 → B,D"
+    },
+    {
+      "id": 114100011165,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "團體膳食設計與管理",
+      "subject_tag": "group_meal",
+      "subject_name": "團體膳食設計",
+      "stage_id": 2,
+      "number": 21,
+      "question": "下列敘述何者錯誤？",
+      "options": {
+        "A": "國內現行標準正常水質之pH 值為6.0～8.5 或9",
+        "B": "國內現行標準正常水質之自由有效餘氯為0.2～1.0 或1.5（mg/L）",
+        "C": "洗菜、洗肉水槽之水龍頭若接有橡皮管，則橡皮管應避免浸沒於水中",
+        "D": "室外之蓄水池須距離化糞池、污水管3 公尺以上"
+      },
+      "answer": "A,B",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第21題 → A,B"
+    },
+    {
+      "id": 114100011166,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "公共衛生營養學",
+      "subject_tag": "public_nutrition",
+      "subject_name": "公共衛生營養",
+      "stage_id": 5,
+      "number": 13,
+      "question": "下列有關社區健康營造計畫的敘述，何者錯誤？",
+      "options": {
+        "A": "台灣自1999 年開始推動",
+        "B": "國內負責推動單位為國家衛生研究院",
+        "C": "自2008 年開始規劃健康社區認證計畫",
+        "D": "民眾健康素養會影響其成效"
+      },
+      "answer": "B",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第13題 → B"
+    },
+    {
+      "id": 114100011167,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "公共衛生營養學",
+      "subject_tag": "public_nutrition",
+      "subject_name": "公共衛生營養",
+      "stage_id": 5,
+      "number": 35,
+      "question": "我國自民國69 年迄93 年已完成幾次全國性營養調查？",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第35題 → B,C"
+    },
+    {
+      "id": 114100011168,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "食品衛生與安全",
+      "subject_tag": "food_safety",
+      "subject_name": "食品衛生安全",
+      "stage_id": 6,
+      "number": 14,
+      "question": "體內具有何種酵素可以化解蔬菜、水果中的類黃酮，及其在微量金屬存在下會產生的過氧化氫（Hydrogen peroxide）？",
+      "options": {
+        "A": "Glutathione reductase",
+        "B": "Catalase",
+        "C": "Glucose oxidase",
+        "D": "Amylase"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第14題 → 送分"
+    },
+    {
+      "id": 114100011169,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "食品衛生與安全",
+      "subject_tag": "food_safety",
+      "subject_name": "食品衛生安全",
+      "stage_id": 6,
+      "number": 40,
+      "question": "魷魚富含二甲基胺、三甲基胺及三甲基胺氧化物，與含亞硝酸鹽的食物混合食用容易致癌。應如何烹調以避免其危害？",
+      "options": {
+        "A": "芹菜炒魷魚",
+        "B": "乾炒",
+        "C": "泡水4 小時再烹調",
+        "D": "菠菜炒魷魚"
+      },
+      "answer": "送分",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第40題 → 送分"
     }
   ]
 }

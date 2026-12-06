@@ -173281,5 +173281,89 @@
     },
     "answer": "B",
     "explanation": ""
+  },
+  {
+    "id": 475,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "聽覺輔具原理與實務學",
+    "subject_tag": "paper4",
+    "subject_name": "聽覺輔具原理與實務學",
+    "stage_id": 0,
+    "number": 9,
+    "question": "假設音源在後方，依照方向性麥克風的敏感度，何者是將4 種極性圖（polar diagram）由小到大排列？①8 字型（figure of 8） ②心型（cardioid） ③高心型（hypercardioid） ④超心型（supercardioid）",
+    "options": {
+      "A": "②→③→④→①",
+      "B": "②→④→③→①",
+      "C": "①→②→③→④",
+      "D": "①→③→②→④"
+    },
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": 476,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "聽覺輔具原理與實務學",
+    "subject_tag": "paper4",
+    "subject_name": "聽覺輔具原理與實務學",
+    "stage_id": 0,
+    "number": 39,
+    "question": "下列何者為人工中耳植入系統（Vibriant）之良好適應對象？",
+    "options": {
+      "A": "低頻中重度感音性聽損",
+      "B": "先天性小耳症及外耳道閉鎖之傳導性聽損",
+      "C": "腦瘤術後之重度神經性聽損",
+      "D": "腦膜炎後耳蝸鈣化之感音性聽損"
+    },
+    "answer": "A,B,D",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第39題 → A,B,D"
+  },
+  {
+    "id": 477,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "聽覺輔具原理與實務學",
+    "subject_tag": "paper4",
+    "subject_name": "聽覺輔具原理與實務學",
+    "stage_id": 0,
+    "number": 44,
+    "question": "人工中耳植入系統之浮置轉換器（FMT），一般固定於何處？",
+    "options": {
+      "A": "砧骨豆狀突",
+      "B": "槌骨柄",
+      "C": "卵圓窗膜上",
+      "D": "鐙骨足板"
+    },
+    "answer": "A",
+    "explanation": "",
+    "disputed": true,
+    "correction_note": "更正答案卷：第44題 → A"
+  },
+  {
+    "id": 478,
+    "roc_year": "99",
+    "session": "第二次",
+    "exam_code": "099130",
+    "subject": "聽覺與平衡系統之創健與復健學",
+    "subject_tag": "paper5",
+    "subject_name": "聽覺與平衡系統之創健與復健學",
+    "stage_id": 0,
+    "number": 4,
+    "question": "聽障兒童聽能復健的步驟與聽常兒童的聽覺發展常是一致地由簡單而困難，請將下列聽能發展由簡單到困難進行排列：①察覺（awareness） ②辨識（identification） ③區辨（discrimination） ④理解（comprehension）",
+    "options": {
+      "A": "→①",
+      "B": "④→③→②→①",
+      "C": "①→③→②→④",
+      "D": "①→④→②→③"
+    },
+    "answer": "C",
+    "explanation": ""
   }
 ]

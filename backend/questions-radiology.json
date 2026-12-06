@@ -6,7 +6,7 @@
     "source": "wwwq.moex.gov.tw",
     "last_updated": "2026-11-14T07:55:21.964Z"
   },
-  "total": 16291,
+  "total": 16293,
   "questions": [
     {
       "id": 114406,
@@ -331226,6 +331226,48 @@
         "D": "胰"
       },
       "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": 114090011429,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "基礎醫學（包括解剖學、生理學與病理學）",
+      "subject_tag": "rad_basic",
+      "subject_name": "基礎醫學",
+      "stage_id": 1,
+      "number": 63,
+      "question": "地中海型貧血（thalassemia）的遺傳方式是：",
+      "options": {
+        "A": "自體顯性遺傳異常",
+        "B": "自體隱性遺傳異常",
+        "C": "自體共顯性遺傳異常（autosomal codominant）",
+        "D": "X-聯結異常（X-linked disorders）"
+      },
+      "answer": "B,C",
+      "explanation": "",
+      "disputed": true,
+      "correction_note": "更正答案卷：第63題 → B,C"
+    },
+    {
+      "id": 114090011430,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "放射線治療原理與技術學",
+      "subject_tag": "rad_therapy",
+      "subject_name": "放射治療",
+      "stage_id": 5,
+      "number": 80,
+      "question": "使用兩個射束各經過相同角度的楔型濾器，其中兩射束夾角為ψ，楔型濾器角度為θ，請問兩者的關係為何？",
+      "options": {
+        "A": "θ= 90° +ψ/ 2",
+        "B": "ψ= 90° +θ/ 2",
+        "C": "θ= 90° -ψ/ 2",
+        "D": "ψ= 90° -θ/ 2"
+      },
+      "answer": "C",
       "explanation": ""
     }
   ]

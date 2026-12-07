@@ -3758,18 +3758,17 @@
     "paper_id": "paper3",
     "stage_id": 0,
     "number": 4,
-    "question": "1 為auditory middle latency response(AMLR)",
+    "question": "下列那項聽覺誘發電位檢查需要受試者專心聆聽？",
     "options": {
-      "A": "2 為auditory brainstem response(ABR)",
-      "B": "3 為auditory late response(ALR)",
-      "C": "4 為electrocochleography(ECochG)",
-      "D": ""
+      "A": "ABR",
+      "B": "ECochG（Electrocochleography）",
+      "C": "P300",
+      "D": "Cochlear microphonic"
     },
     "answer": "C",
     "explanation": "",
     "exam_type": "special_high",
-    "_legacy_id": 30002056,
-    "incomplete": "image_options"
+    "_legacy_id": 30002056
   },
   {
     "id": "audiologist_100090_p3_5",

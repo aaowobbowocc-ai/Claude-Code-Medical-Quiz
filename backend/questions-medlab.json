@@ -65965,7 +65965,12 @@
       "/question-images/medlab_10957_0.webp"
     ],
     "incomplete_reason": "選項在原卷是圖，待補 option_images",
-    "incomplete": "image_options"
+    "option_images": {
+      "A": "/question-images/medlab_10957_voptA.webp",
+      "B": "/question-images/medlab_10957_voptB.webp",
+      "C": "/question-images/medlab_10957_voptC.webp",
+      "D": "/question-images/medlab_10957_voptD.webp"
+    }
   },
   {
     "id": 10958,
@@ -106039,7 +106044,12 @@
       "/question-images/medlab_12424_0.webp"
     ],
     "incomplete_reason": "選項在原卷是圖，待補 option_images",
-    "incomplete": "image_options"
+    "option_images": {
+      "A": "/question-images/medlab_12424_voptA.webp",
+      "B": "/question-images/medlab_12424_voptB.webp",
+      "C": "/question-images/medlab_12424_voptC.webp",
+      "D": "/question-images/medlab_12424_voptD.webp"
+    }
   },
   {
     "id": 12425,
@@ -242674,7 +242684,12 @@
       "/question-images/medlab_112020_immuno_q71_2.webp",
       "/question-images/medlab_112020_immuno_q71_3.webp"
     ],
-    "incomplete": "image_options"
+    "option_images": {
+      "A": "/question-images/medlab_3830_voptA.webp",
+      "B": "/question-images/medlab_3830_voptB.webp",
+      "C": "/question-images/medlab_3830_voptC.webp",
+      "D": "/question-images/medlab_3830_voptD.webp"
+    }
   },
   {
     "id": 3831,

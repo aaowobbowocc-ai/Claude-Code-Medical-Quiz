@@ -1185,7 +1185,12 @@
       },
       "answer": "A",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/railway-admin_59_voptA.webp",
+        "B": "/question-images/railway-admin_59_voptB.webp",
+        "C": "/question-images/railway-admin_59_voptC.webp",
+        "D": "/question-images/railway-admin_59_voptD.webp"
+      }
     },
     {
       "id": 60,

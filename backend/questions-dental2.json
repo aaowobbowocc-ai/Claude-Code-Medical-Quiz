@@ -114401,7 +114401,12 @@
       },
       "answer": "B",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/dental2_115022444_voptA.webp",
+        "B": "/question-images/dental2_115022444_voptB.webp",
+        "C": "/question-images/dental2_115022444_voptC.webp",
+        "D": "/question-images/dental2_115022444_voptD.webp"
+      }
     },
     {
       "id": 115022445,
@@ -127394,7 +127399,12 @@
       },
       "answer": "B",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/dental2_115023082_voptA.webp",
+        "B": "/question-images/dental2_115023082_voptB.webp",
+        "C": "/question-images/dental2_115023082_voptC.webp",
+        "D": "/question-images/dental2_115023082_voptD.webp"
+      }
     },
     {
       "id": 115023083,
@@ -127415,7 +127425,12 @@
       },
       "answer": "B",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/dental2_115023083_voptA.webp",
+        "B": "/question-images/dental2_115023083_voptB.webp",
+        "C": "/question-images/dental2_115023083_voptC.webp",
+        "D": "/question-images/dental2_115023083_voptD.webp"
+      }
     },
     {
       "id": 115023084,
@@ -218355,6 +218370,6 @@
   ],
   "total": 10877,
   "metadata": {
-    "last_updated": "2026-11-14T07:55:20.367Z"
+    "last_updated": "2026-12-07T13:31:58.187Z"
   }
 }

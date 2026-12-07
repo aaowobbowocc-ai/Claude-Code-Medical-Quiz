@@ -39,7 +39,14 @@ const OPT_MARK = /^(?:[-]|\(([A-D])\)|([A-D])\s*[.．、])/;
 function leadNumber(line) {
   if (line.x >= NUM_MAX_X) return null;
   const m = LEAD.exec(line.t);
-  return m ? Number(m[1]) : null;
+  if (!m) return null;
+  const n = Number(m[1]);
+  /*
+   * ⚠️ 0 不是題號。供需曲線圖左下角的原點「0」就印在左邊界附近
+   *   （鐵路 100110 公民與英文 #9），被當成下一題的話，選項圖會從原點切斷，
+   *   X 軸的「0 Q* 數量」整排不見 —— 圖看起來還是完整的，很難發現。
+   */
+  return n >= 1 ? n : null;
 }
 
 /**

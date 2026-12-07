@@ -4,7 +4,7 @@
     "label": "職能治療師",
     "scraped_at": "2026-04-10T01:53:48.896Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-11-14T07:55:27.779Z"
+    "last_updated": "2026-12-07T13:32:04.158Z"
   },
   "total": 13440,
   "questions": [
@@ -139146,7 +139146,12 @@
       },
       "answer": "A",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/ot_6937_voptA.webp",
+        "B": "/question-images/ot_6937_voptB.webp",
+        "C": "/question-images/ot_6937_voptC.webp",
+        "D": "/question-images/ot_6937_voptD.webp"
+      }
     },
     {
       "id": 6938,

@@ -3,7 +3,7 @@
     "exam": "rt",
     "name": "呼吸治療師",
     "scraped_at": null,
-    "last_updated": "2026-11-14T07:55:29.420Z"
+    "last_updated": "2026-12-07T13:35:44.981Z"
   },
   "total": 13440,
   "questions": [
@@ -146406,7 +146406,12 @@
       },
       "answer": "D",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/rt_107100_33_52_voptA.webp",
+        "B": "/question-images/rt_107100_33_52_voptB.webp",
+        "C": "/question-images/rt_107100_33_52_voptC.webp",
+        "D": "/question-images/rt_107100_33_52_voptD.webp"
+      }
     },
     {
       "id": "107100_33_53",
@@ -167393,7 +167398,9 @@
       },
       "answer": "B",
       "explanation": "",
-      "incomplete": "image_options"
+      "images": [
+        "/question-images/rt_108100_44_6_0.webp"
+      ]
     },
     {
       "id": "108100_44_7",

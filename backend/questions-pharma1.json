@@ -53719,8 +53719,13 @@
       },
       "answer": "C",
       "explanation": "",
-      "incomplete": "image_options",
-      "incomplete_reason": "選項在原卷是圖，待補 option_images"
+      "incomplete_reason": "選項在原卷是圖，待補 option_images",
+      "option_images": {
+        "A": "/question-images/pharma1_115023239_voptA.webp",
+        "B": "/question-images/pharma1_115023239_voptB.webp",
+        "C": "/question-images/pharma1_115023239_voptC.webp",
+        "D": "/question-images/pharma1_115023239_voptD.webp"
+      }
     },
     {
       "id": 115023240,
@@ -68555,8 +68560,13 @@
       },
       "answer": "A",
       "explanation": "",
-      "incomplete": "image_options",
-      "incomplete_reason": "選項在原卷是圖，待補 option_images"
+      "incomplete_reason": "選項在原卷是圖，待補 option_images",
+      "option_images": {
+        "A": "/question-images/pharma1_106100_s33_74_voptA.webp",
+        "B": "/question-images/pharma1_106100_s33_74_voptB.webp",
+        "C": "/question-images/pharma1_106100_s33_74_voptC.webp",
+        "D": "/question-images/pharma1_106100_s33_74_voptD.webp"
+      }
     },
     {
       "id": "106100_s33_75",
@@ -90002,7 +90012,12 @@
       "answer": "A",
       "explanation": "",
       "vision_uncertain": false,
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/pharma1_115021068_voptA.webp",
+        "B": "/question-images/pharma1_115021068_voptB.webp",
+        "C": "/question-images/pharma1_115021068_voptC.webp",
+        "D": "/question-images/pharma1_115021068_voptD.webp"
+      }
     },
     {
       "id": 115021069,
@@ -91298,7 +91313,12 @@
       },
       "answer": "A",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/pharma1_109020_s22_57_voptA.webp",
+        "B": "/question-images/pharma1_109020_s22_57_voptB.webp",
+        "C": "/question-images/pharma1_109020_s22_57_voptC.webp",
+        "D": "/question-images/pharma1_109020_s22_57_voptD.webp"
+      }
     },
     {
       "id": "109020_s22_58",
@@ -94944,7 +94964,12 @@
         "/question-images/pharma1_115021144_3.webp",
         "/question-images/pharma1_115021144_4.webp"
       ],
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/pharma1_115021144_voptA.webp",
+        "B": "/question-images/pharma1_115021144_voptB.webp",
+        "C": "/question-images/pharma1_115021144_voptC.webp",
+        "D": "/question-images/pharma1_115021144_voptD.webp"
+      }
     },
     {
       "id": 115021145,
@@ -105177,7 +105202,12 @@
       },
       "answer": "D",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/pharma1_115020382_voptA.webp",
+        "B": "/question-images/pharma1_115020382_voptB.webp",
+        "C": "/question-images/pharma1_115020382_voptC.webp",
+        "D": "/question-images/pharma1_115020382_voptD.webp"
+      }
     },
     {
       "id": 115020383,
@@ -105191,14 +105221,19 @@
       "number": 23,
       "question": "如在achiral D-solvent中測氫核磁共振譜，則下列標記的氫訊號何者為雙重峰（doublet）？",
       "options": {
-        "A": "(圖)",
-        "B": "(圖)",
-        "C": "(圖)",
-        "D": "(圖)"
+        "A": "CH2FOCH3",
+        "B": "CH2ClOCH3",
+        "C": "CHCl2OCH3",
+        "D": "CHF2OCH3"
       },
       "answer": "A",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/pharma1_115020383_voptA.webp",
+        "B": "/question-images/pharma1_115020383_voptB.webp",
+        "C": "/question-images/pharma1_115020383_voptC.webp",
+        "D": "/question-images/pharma1_115020383_voptD.webp"
+      }
     },
     {
       "id": 115020384,
@@ -164438,6 +164473,6 @@
   ],
   "total": 8147,
   "metadata": {
-    "last_updated": "2026-12-07T03:31:05.882Z"
+    "last_updated": "2026-12-07T13:35:44.849Z"
   }
 }

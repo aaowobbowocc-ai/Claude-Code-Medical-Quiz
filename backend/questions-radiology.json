@@ -4,7 +4,7 @@
     "label": "醫事放射師",
     "scraped_at": "2026-04-15T14:34:05.454Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-11-14T07:55:21.964Z"
+    "last_updated": "2026-12-07T13:35:44.899Z"
   },
   "total": 16295,
   "questions": [
@@ -4792,7 +4792,12 @@
         "/question-images/radiology_118081_3.webp"
       ],
       "incomplete_reason": "選項在原卷是圖，待補 option_images",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/radiology_118081_voptA.webp",
+        "B": "/question-images/radiology_118081_voptB.webp",
+        "C": "/question-images/radiology_118081_voptC.webp",
+        "D": "/question-images/radiology_118081_voptD.webp"
+      }
     },
     {
       "id": 118082,
@@ -59907,7 +59912,6 @@
       "images": [
         "/question-images/radiology_116868_0.webp"
       ],
-      "incomplete": "image_options",
       "gap_reason": "empty_options"
     },
     {
@@ -201926,7 +201930,12 @@
       },
       "answer": "A",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/radiology_1804_voptA.webp",
+        "B": "/question-images/radiology_1804_voptB.webp",
+        "C": "/question-images/radiology_1804_voptC.webp",
+        "D": "/question-images/radiology_1804_voptD.webp"
+      }
     },
     {
       "id": 1805,

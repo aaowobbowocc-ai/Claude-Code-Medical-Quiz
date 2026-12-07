@@ -31964,7 +31964,12 @@
       },
       "answer": "B",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/pharma2_115023244_voptA.webp",
+        "B": "/question-images/pharma2_115023244_voptB.webp",
+        "C": "/question-images/pharma2_115023244_voptC.webp",
+        "D": "/question-images/pharma2_115023244_voptD.webp"
+      }
     },
     {
       "id": 115023245,
@@ -142181,6 +142186,6 @@
   ],
   "total": 7135,
   "metadata": {
-    "last_updated": "2026-09-17T17:06:31.029Z"
+    "last_updated": "2026-12-07T13:32:08.157Z"
   }
 }

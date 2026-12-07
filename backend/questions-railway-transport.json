@@ -1185,7 +1185,12 @@
       },
       "answer": "A",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/railway-transport_59_voptA.webp",
+        "B": "/question-images/railway-transport_59_voptB.webp",
+        "C": "/question-images/railway-transport_59_voptC.webp",
+        "D": "/question-images/railway-transport_59_voptD.webp"
+      }
     },
     {
       "id": 60,
@@ -15973,7 +15978,12 @@
       },
       "answer": "A",
       "explanation": "",
-      "incomplete": "image_options"
+      "option_images": {
+        "A": "/question-images/railway-transport_798_voptA.webp",
+        "B": "/question-images/railway-transport_798_voptB.webp",
+        "C": "/question-images/railway-transport_798_voptC.webp",
+        "D": "/question-images/railway-transport_798_voptD.webp"
+      }
     },
     {
       "id": 799,

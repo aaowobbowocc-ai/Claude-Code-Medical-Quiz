@@ -4,9 +4,9 @@
     "label": "中醫師(二)",
     "scraped_at": "2026-04-14T11:34:53.579Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-11-14T07:53:37.528Z"
+    "last_updated": "2026-12-07T03:27:40.236Z"
   },
-  "total": 10878,
+  "total": 10880,
   "questions": [
     {
       "id": 6040,
@@ -220756,6 +220756,58 @@
       "explanation": "",
       "disputed": true,
       "correction_note": "更正答案卷：第73題 → C,D"
+    },
+    {
+      "id": 102110021963,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫臨床醫學(三)",
+      "subject_tag": "tcm_clinical_3",
+      "subject_name": "中醫臨床醫學(三)",
+      "stage_id": 3,
+      "number": 41,
+      "question": "下列何種試驗常用來檢查肱二頭肌肌腱損傷？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "B",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm2_102110021963_optA.webp",
+        "B": "/question-images/tcm2_102110021963_optB.webp",
+        "C": "/question-images/tcm2_102110021963_optC.webp",
+        "D": "/question-images/tcm2_102110021963_optD.webp"
+      }
+    },
+    {
+      "id": 102110021964,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫臨床醫學(三)",
+      "subject_tag": "tcm_clinical_3",
+      "subject_name": "中醫臨床醫學(三)",
+      "stage_id": 3,
+      "number": 62,
+      "question": "下列何種眼證最可能起因於肝膽濕熱上攻？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "B",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm2_102110021964_optA.webp",
+        "B": "/question-images/tcm2_102110021964_optB.webp",
+        "C": "/question-images/tcm2_102110021964_optC.webp",
+        "D": "/question-images/tcm2_102110021964_optD.webp"
+      }
     }
   ]
 }

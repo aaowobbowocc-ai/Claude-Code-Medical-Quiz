@@ -6,7 +6,7 @@
     "source": "wwwq.moex.gov.tw",
     "last_updated": "2026-11-14T07:55:21.964Z"
   },
-  "total": 16293,
+  "total": 16295,
   "questions": [
     {
       "id": 114406,
@@ -331268,6 +331268,46 @@
         "D": "ψ= 90° -θ/ 2"
       },
       "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": 114090011431,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "核子醫學診療原理與技術學",
+      "subject_tag": "rad_nuclear",
+      "subject_name": "核子醫學",
+      "stage_id": 6,
+      "number": 73,
+      "question": "下列有關製備99mTc-HMPAO時，99mTcO4-之品質限制的敘述，何者錯誤？",
+      "options": {
+        "A": "99mTcO4-從發生器洗出後不得超過2 小時才配製99mTc-HMPAO",
+        "B": "99mTcO4-需要在上一次發生器沖洗過後24 小時內洗出",
+        "C": "99mTcO4-在配製99mTc-HMPAO之後應在30 分鐘內使用",
+        "D": "99mTc-HMPAO須加入穩定劑亞甲基紅磷酸鹽緩衝液以增加使用效期"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": 114090011432,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "放射線器材學（包括磁振學與超音波學）",
+      "subject_tag": "rad_equipment",
+      "subject_name": "放射器材",
+      "stage_id": 3,
+      "number": 4,
+      "question": "若X 光管陽極的傾角分別為20°、15°、12°及6°，在此四種不同情況下射出X 光，則何種傾角產生「足跟效應（heel effect）」最嚴重？",
+      "options": {
+        "A": "20°",
+        "B": "15°",
+        "C": "12°",
+        "D": "6°"
+      },
+      "answer": "D",
       "explanation": ""
     }
   ]

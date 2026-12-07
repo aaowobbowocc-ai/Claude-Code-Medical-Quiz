@@ -34,6 +34,7 @@ const { parseAnswerSheet } = require('./lib/moex-answer-sheet');
 const { pdfText } = require('./lib/moex-pdf-parse');
 const { parseRemark } = require('./fetch-session-corrections');
 const { readPaperOptions, nz } = require('./lib/moex-paper-options');
+const { detectImageOptions } = require('./lib/moex-image-options');
 const { needsImage } = require('./lib/image-ref');
 
 const BK = path.join(__dirname, '..');
@@ -76,11 +77,12 @@ function tagPlan(arr, subject) {
 
     for (const [s, subject] of Object.entries(t.papers)) {
       const label = `${t.exam} ${t.code} ${subject}`;
-      let paper;
+      let paper, imgOpt = {};
       try {
         const buf = await fetchSheet('Q', t.code, t.c, s);
         if (!buf) { summary.push(`✗ ${label} 抓不到試題卷`); continue; }
         paper = readPaperOptions(mupdf, buf);
+        imgOpt = detectImageOptions(mupdf, buf);
       } catch (e) { summary.push(`✗ ${label} 解析失敗 ${e.message}`); continue; }
       if (!paper.ok) { summary.push(`✗ ${label} 認不得選項標記`); continue; }
 
@@ -175,9 +177,19 @@ function tagPlan(arr, subject) {
          * 四格要互異**而且都不是空的**。只看「互異」擋不住空格
          * ——空字串本身就是一個相異值，於是「A/B/空/D」會過關
          * （核醫 099010 #73 的上標、構音 #78 的 IPA 被字型丟掉，整格變空）。
+         *
+         * 但「有空格」有兩種完全不同的原因，不能一律丟掉：
+         *   選項本身就是圖（中藥材照片、化學結構式）→ 存 (圖)×4，之後切圖補
+         *   字型沒有 Unicode 對應，畫得出來抽不出來 → 真的只能丟，等人工轉錄
+         * 所以只在**解析出來有空格**時才去問 detectImageOptions。
+         * 反過來問會誤判：中醫一階 099010 #44 的四張圖是**題幹**的「下圖」，
+         * 選項是文字 (A)1 (B)2 (C)3 (D)4，而它的四格本來就都有字。
          */
-        if (KEYS.some(k => !options[k])) { skipped++; continue; }
-        if (new Set(Object.values(options).map(nz)).size < 4) { skipped++; continue; }
+        const blank = KEYS.some(k => !options[k]);
+        const asImages = blank && imgOpt[n];
+        if (blank && !asImages) { skipped++; continue; }
+        if (asImages) for (const k of KEYS) options[k] = '(圖)';
+        else if (new Set(Object.values(options).map(nz)).size < 4) { skipped++; continue; }
         // 參照年剛好缺這個題號時，往前找最近一題的分段
         let tg = tp.plan[n];
         for (let d = 1; !tg && d <= 4; d++) tg = tp.plan[n - d] || tp.plan[n + d];
@@ -206,7 +218,13 @@ function tagPlan(arr, subject) {
          * 不標的話一口氣上線就會多出幾百題「提到圖但沒有圖」給使用者看到。
          * 圖之後用 extract-missing-figures.js 補，補到了再把標記拿掉。
          */
-        if (needsImage(rec)) rec.incomplete = 'missing_image';
+        /*
+         * 選項是圖的，標 image_options（前端先藏起來），
+         * 之後 crop-option-images-geometric/vector 切出圖就會自動解除。
+         * 這個標記要蓋過 missing_image —— 切圖工具只認 image_options。
+         */
+        if (asImages) rec.incomplete = 'image_options';
+        else if (needsImage(rec)) rec.incomplete = 'missing_image';
         add.push(rec);
       }
       summary.push(`${add.length ? "✓" : "·"} ${label} ${add.length} 題（答案來源 ${src}，略過 ${skipped}，含圖待補 ${add.filter(x => x.incomplete).length}）`);

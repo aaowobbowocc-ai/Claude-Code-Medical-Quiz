@@ -4,10 +4,10 @@
     "label": "中醫師(一)",
     "scraped_at": "2026-04-14T11:34:33.968Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-11-14T07:53:37.258Z",
+    "last_updated": "2026-12-07T03:27:39.568Z",
     "total": 4955
   },
-  "total": 5422,
+  "total": 5440,
   "questions": [
     {
       "id": 1,
@@ -109981,6 +109981,474 @@
       "explanation": "",
       "disputed": true,
       "correction_note": "更正答案卷：第68題 → C,D"
+    },
+    {
+      "id": 102733,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 3,
+      "question": "下列何種藥材發汗力較強，故表虛自汗及陰虛盜汗者均應忌用？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "A",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102733_optA.webp",
+        "B": "/question-images/tcm1_102733_optB.webp",
+        "C": "/question-images/tcm1_102733_optC.webp",
+        "D": "/question-images/tcm1_102733_optD.webp"
+      }
+    },
+    {
+      "id": 102734,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 4,
+      "question": "依《本草備要》記載，下列何種藥材能散結氣，通血滯、消腫定痛、生肌？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "A",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102734_optA.webp",
+        "B": "/question-images/tcm1_102734_optB.webp",
+        "C": "/question-images/tcm1_102734_optC.webp",
+        "D": "/question-images/tcm1_102734_optD.webp"
+      }
+    },
+    {
+      "id": 102735,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 17,
+      "question": "下列何種藥材用於胸腹及肢體諸痛、經痛、疝痛、跌打損傷？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "B",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102735_optA.webp",
+        "B": "/question-images/tcm1_102735_optB.webp",
+        "C": "/question-images/tcm1_102735_optC.webp",
+        "D": "/question-images/tcm1_102735_optD.webp"
+      }
+    },
+    {
+      "id": 102736,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 19,
+      "question": "下列何種藥材用於腎虛陽萎，遺精早泄、腰膝冷痛，筋骨痿弱？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "C",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102736_optA.webp",
+        "B": "/question-images/tcm1_102736_optB.webp",
+        "C": "/question-images/tcm1_102736_optC.webp",
+        "D": "/question-images/tcm1_102736_optD.webp"
+      }
+    },
+    {
+      "id": 102737,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 26,
+      "question": "依《本草備要》記載，下列何種藥材能祛風伸筋、托裏護心、生肌止痛？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "C",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102737_optA.webp",
+        "B": "/question-images/tcm1_102737_optB.webp",
+        "C": "/question-images/tcm1_102737_optC.webp",
+        "D": "/question-images/tcm1_102737_optD.webp"
+      }
+    },
+    {
+      "id": 102738,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 30,
+      "question": "依《本草備要》記載，下列何種藥材能潤肝燥、補肝虛，兼補腎？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "A",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102738_optA.webp",
+        "B": "/question-images/tcm1_102738_optB.webp",
+        "C": "/question-images/tcm1_102738_optC.webp",
+        "D": "/question-images/tcm1_102738_optD.webp"
+      }
+    },
+    {
+      "id": 102739,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 34,
+      "question": "依《本草備要》，下列何種藥材能補中益元氣，溫三焦，壯脾胃？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "B",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102739_optA.webp",
+        "B": "/question-images/tcm1_102739_optB.webp",
+        "C": "/question-images/tcm1_102739_optC.webp",
+        "D": "/question-images/tcm1_102739_optD.webp"
+      }
+    },
+    {
+      "id": 102740,
+      "roc_year": "99",
+      "session": "第一次",
+      "exam_code": "099010",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 46,
+      "question": "下列何藥物可使熱從二便出，是黃連解毒湯之組成藥物？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "A",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102740_optA.webp",
+        "B": "/question-images/tcm1_102740_optB.webp",
+        "C": "/question-images/tcm1_102740_optC.webp",
+        "D": "/question-images/tcm1_102740_optD.webp"
+      }
+    },
+    {
+      "id": 102741,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 16,
+      "question": "下列選項中何者是牡蠣散與玉屏風散的共有藥物？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "B",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102741_optA.webp",
+        "B": "/question-images/tcm1_102741_optB.webp",
+        "C": "/question-images/tcm1_102741_optC.webp",
+        "D": "/question-images/tcm1_102741_optD.webp"
+      }
+    },
+    {
+      "id": 102742,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 42,
+      "question": "下列何種藥材有宣散表邪作用，但單用則力薄，故多配伍其他藥物解表用？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "B",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102742_optA.webp",
+        "B": "/question-images/tcm1_102742_optB.webp",
+        "C": "/question-images/tcm1_102742_optC.webp",
+        "D": "/question-images/tcm1_102742_optD.webp"
+      }
+    },
+    {
+      "id": 102743,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 49,
+      "question": "病人患風濕痹證，近日出現小便混濁如米泔，最宜選用下列何藥治療？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "C",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102743_optA.webp",
+        "B": "/question-images/tcm1_102743_optB.webp",
+        "C": "/question-images/tcm1_102743_optC.webp",
+        "D": "/question-images/tcm1_102743_optD.webp"
+      }
+    },
+    {
+      "id": 102744,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 50,
+      "question": "下列何者利小便不走氣，還能強陰益精，令人有子？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "D",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102744_optA.webp",
+        "B": "/question-images/tcm1_102744_optB.webp",
+        "C": "/question-images/tcm1_102744_optC.webp",
+        "D": "/question-images/tcm1_102744_optD.webp"
+      }
+    },
+    {
+      "id": 102745,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 59,
+      "question": "下列何藥最宜用於濕溫病濁邪蒙蔽清竅，神志不清？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "B",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102745_optA.webp",
+        "B": "/question-images/tcm1_102745_optB.webp",
+        "C": "/question-images/tcm1_102745_optC.webp",
+        "D": "/question-images/tcm1_102745_optD.webp"
+      }
+    },
+    {
+      "id": 102746,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 63,
+      "question": "下列藥物中，何者和肉蓯蓉均為肉質莖，且作用最相似：",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "A",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102746_optA.webp",
+        "B": "/question-images/tcm1_102746_optB.webp",
+        "C": "/question-images/tcm1_102746_optC.webp",
+        "D": "/question-images/tcm1_102746_optD.webp"
+      }
+    },
+    {
+      "id": 102747,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 64,
+      "question": "下列何種藥材能補腎壯陽？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "A",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102747_optA.webp",
+        "B": "/question-images/tcm1_102747_optB.webp",
+        "C": "/question-images/tcm1_102747_optC.webp",
+        "D": "/question-images/tcm1_102747_optD.webp"
+      }
+    },
+    {
+      "id": 102748,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 75,
+      "question": "依《本草備要》記載，下列何種藥材以脂入土而成寶，能通心塞以寧心？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "A",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102748_optA.webp",
+        "B": "/question-images/tcm1_102748_optB.webp",
+        "C": "/question-images/tcm1_102748_optC.webp",
+        "D": "/question-images/tcm1_102748_optD.webp"
+      }
+    },
+    {
+      "id": 102749,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 77,
+      "question": "依《本草備要》記載，下列何種藥材能固齒長髮，止崩漏，散瘡瘍，追風濕？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "A",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102749_optA.webp",
+        "B": "/question-images/tcm1_102749_optB.webp",
+        "C": "/question-images/tcm1_102749_optC.webp",
+        "D": "/question-images/tcm1_102749_optD.webp"
+      }
+    },
+    {
+      "id": 102750,
+      "roc_year": "99",
+      "session": "第二次",
+      "exam_code": "099130",
+      "subject": "中醫基礎醫學(二)",
+      "subject_tag": "tcm_basic_2",
+      "subject_name": "中醫基礎醫學(二)",
+      "stage_id": 2,
+      "number": 79,
+      "question": "依《本草備要》記載，下列何種藥材歸經是手少陰心經？",
+      "options": {
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
+      },
+      "answer": "C",
+      "explanation": "",
+      "option_images": {
+        "A": "/question-images/tcm1_102750_optA.webp",
+        "B": "/question-images/tcm1_102750_optB.webp",
+        "C": "/question-images/tcm1_102750_optC.webp",
+        "D": "/question-images/tcm1_102750_optD.webp"
+      }
     }
   ]
 }

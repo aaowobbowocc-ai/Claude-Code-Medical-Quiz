@@ -30,6 +30,7 @@ const sharp = require('sharp')
 // —— 同樣的參數拿到獨立 process 跑卻成功，就是這個原因。
 sharp.cache(false)
 const { resolvePaper, fetchSheet } = require('./lib/moex-paper-resolve')
+const { leadNumber, OPT_MARK, LETTER_OF } = require('./lib/moex-image-options')
 const { warnZero, summary } = require('./lib/coverage-guard')
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d }
@@ -84,7 +85,9 @@ const TOP_PAD = 14
         const t = (l.text || '').trim()
         if (t) lines.push({ y: l.bbox.y, h: l.bbox.h, x: Math.round(l.bbox.x), t })
       }
-      lines.sort((a, b) => a.y - b.y)
+      // 同一列要再依 x 排。2×2 排版時 A 與 B 的 y 相同，PDF 內容順序卻可能是
+      // B 先 A 後，按字母順序收標記就只收得到 3 個，整題靜默跳過（藥師 099010 卷三 #57）。
+      lines.sort((a, b) => a.y - b.y || a.x - b.x)
       pages.push({ lines, png: null, w: 0, h: 0 })
     }
     // 用到時才 loadPage 並算 pixmap。先前把 11 頁的 page 物件全握在手上，
@@ -100,54 +103,114 @@ const TOP_PAD = 14
     }
 
     for (const q of list) {
-      // 找題號行
+      // 找題號行。99 年醫事類的題號沒有點（「47 」而不是「47.」），
+      // 所以用共用的 leadNumber，別再自己寫一條只認點的 regex。
       let at = null
       for (let pi = 0; pi < pages.length && !at; pi++) {
-        const i = pages[pi].lines.findIndex(l => new RegExp(`^${q.number}\s*[.．、]`).test(l.t) && l.x < 70)
+        const i = pages[pi].lines.findIndex(l => leadNumber(l) === Number(q.number))
         if (i >= 0) at = { pi, i }
       }
-      if (!at) { skipped++; continue }
+      if (!at) { if (SHOW) console.log(`      ✖ #${q.number}: 卷上找不到題號`); skipped++; continue }
 
-      // 從題號往後找四個選項標記（A. B. C. D.），可能跨頁
+      // 從題號往後找四個選項標記（A. B. C. D. 或私用區的 ⒶⒷⒸⒹ），可能跨頁
       const marks = []
       let pi = at.pi, i = at.i + 1
       while (pi < pages.length && marks.length < 4) {
         const lines = pages[pi].lines
         if (i >= lines.length) { pi++; i = 0; continue }
         const l = lines[i]
-        const m = l.t.match(/^([A-D])\s*[.．、]\s*(.*)$/)
+        const m = OPT_MARK.exec(l.t)
         // 下一題的題號 → 停
-        if (/^\d{1,3}\s*[.．、]/.test(l.t) && l.x < 70 && marks.length) break
-        if (m && m[1] === 'ABCD'[marks.length]) marks.push({ pi, y: l.y, h: l.h, tail: m[2].trim() })
+        // 只有左邊界（x<70）的數字才算下一題。放寬到 110 會把座標軸刻度
+        // 「100」「10」當成題號，收到第二個標記就中斷（藥師 099010 卷三 #57）。
+        if (l.x < 70 && leadNumber(l) !== null && marks.length) break
+        const letter = m && (m[1] || m[2] || LETTER_OF[m[0][0]])
+        if (letter === 'ABCD'[marks.length]) {
+          marks.push({ pi, y: l.y, h: l.h, x: l.x, tail: l.t.slice(m[0].length).trim() })
+        }
         i++
       }
-      if (marks.length !== 4) { skipped++; continue }
+      if (marks.length !== 4) { if (SHOW) console.log(`      ✖ #${q.number}: 只找到 ${marks.length} 個選項標記`); skipped++; continue }
       // 標記後面若已經有文字內容，那是一般文字選項，不該走這支
-      if (marks.some(m => m.tail.length > 3)) { skipped++; continue }
+      if (marks.some(m => m.tail.length > 3)) { if (SHOW) console.log(`      ✖ #${q.number}: 標記後面有文字，是文字選項`); skipped++; continue }
+
+      /*
+       * 選項不一定是上下疊成一欄。99 年醫事類是**格狀**的：
+       *   2×2（藥師一階 099010 卷一 #47 的結構式）或 1×4（同卷二 #5）。
+       * 照「上一個標記到下一個標記」切，2×2 會切出高度 0 的框，1×4 更是四張
+       * 一模一樣的整列。所以先把四個標記依 y 分列，同列的再依 x 給欄界。
+       * ⚠️ 單欄（一列只有一個標記）維持原本的整頁寬裁切，不要改——
+       *    既有年份的圖都是那樣切出來的，動了等於全部要重切重驗。
+       */
+      const rows = []
+      for (const m of [...marks].sort((a, b) => a.pi - b.pi || a.y - b.y || a.x - b.x)) {
+        const last = rows[rows.length - 1]
+        if (last && last.pi === m.pi && Math.abs(last.y - m.y) <= 6) last.items.push(m)
+        else rows.push({ pi: m.pi, y: m.y, items: [m] })
+      }
+      for (const r of rows) r.items.sort((a, b) => a.x - b.x)
+      const rowOf = new Map(), colOf = new Map()
+      for (let ri = 0; ri < rows.length; ri++) {
+        for (let ci = 0; ci < rows[ri].items.length; ci++) {
+          rowOf.set(rows[ri].items[ci], ri)
+          colOf.set(rows[ri].items[ci], ci)
+        }
+      }
 
       const paths = {}
+      /*
+       * ⚠️ 不要邊切邊寫檔。四個選項只要有一個失敗，整題就會跳過，
+       * 但前面幾張已經落地了 —— 那些是**別題年份**的孤兒檔，
+       * 而且會覆蓋掉已經入庫的圖（藥師 115021068 的 A 就被蓋過一次）。
+       * 先收在手上，四張都成功才一起寫。
+       */
+      const pending = []
       let bad = false
       for (let oi = 0; oi < 4 && !bad; oi++) {
-        const cur = marks[oi], nxt = marks[oi + 1]
+        const cur = marks[oi]
         // ⚠️ 不能從標記那一行的下緣直接切。化學結構式會畫到標記基線**之上**
         //    （苯環頂端、F₃C 這種上標），切出來會把頂端削掉——
         //    藥師一階 101100 卷一 #76 的 flutamide 就被削掉「F₃C」的上半。
         //    往上留一點邊距；上一個選項的下界同步讓開，免得互相吃到。
         const top = Math.max(0, cur.y + cur.h - TOP_PAD)
+        const ri = rowOf.get(cur), ci = colOf.get(cur)
+        const row = rows[ri], nextRow = rows[ri + 1]
         let bottom
         // ⚠️ 下界**不要**也減 TOP_PAD。本來的 nxt.y - 2 已經在下一個標記之上，
         //    不會跟下一張重疊；再減只會把這一張的底部內容切掉
         //    （flutamide 的下方 CH₃ 下標就被削掉過）。
-        if (nxt && nxt.pi === cur.pi) bottom = nxt.y - 2
+        //    格狀排版時下界是**下一列**的標記，不是下一個字母
+        //    （2×2 的 A 下面是 C 不是 B）。
+        if (nextRow && nextRow.pi === cur.pi) bottom = nextRow.y - 2
         else {
-          // 該頁最後一個選項：切到下一題題號或頁尾
-          const after = pages[cur.pi].lines.find(l => l.y > top + MIN_H && /^\d{1,3}\s*[.．、]/.test(l.t) && l.x < 70)
+          // 本頁最後一列：切到下一題題號或頁尾
+          // x < 70 是原本就有的限制，不要放寬：放寬只會讓圖說裡的數字被當成下一題。
+          const after = pages[cur.pi].lines.find(l => l.y > top + MIN_H && l.x < 70 && leadNumber(l) !== null)
           bottom = after ? after.y - 2 : null
         }
         const p = pixmapOf(cur.pi)
         const y0 = Math.max(0, Math.floor(top * SCALE))
         const y1 = bottom ? Math.min(p.h, Math.ceil(bottom * SCALE)) : p.h
         if (y1 - y0 < MIN_H * SCALE) { bad = true; break }
+        /*
+         * 欄界。一列只有一個標記時維持原本的整頁寬——既有年份的圖全是那樣
+         * 切出來的，改了就要整批重切重驗（見 project_option_images 的 41 張事故）。
+         * 同一列有兩個以上標記時才切欄：左界是標記本身（往左讓 4pt，
+         * 結構式偶爾會畫到標記左邊），右界是同列下一個標記。
+         */
+        let x0 = 0, x1 = p.w
+        if (row.items.length > 1) {
+          const right = row.items[ci + 1]
+          /*
+           * 最後一欄不能切到頁寬為止：原卷右邊界印著一塊黑色裁切標記，
+           * 收進來 trim 就收不掉，結構式會被擠成小小一團（藥師 099010 卷一 #56）。
+           * 用同列的欄距當寬度，右邊自然讓開。
+           */
+          const pitch = row.items[1].x - row.items[0].x
+          x0 = Math.max(0, Math.floor((cur.x - 4) * SCALE))
+          x1 = Math.min(p.w, Math.ceil(((right ? right.x : cur.x + pitch) - 2) * SCALE))
+          if (x1 - x0 < MIN_H * SCALE) { bad = true; break }
+        }
         const name = `${EXAM}_${q.id}_vopt${'ABCD'[oi]}.webp`
         try {
           // 注意：sharp 的 pipeline 用過就不能再用，每次都要從 buffer 重建，
@@ -158,7 +221,7 @@ const TOP_PAD = 14
           //    sharp 內部丟出來的是 "extract_area: bad extract area"——
           //    看起來像是裁切座標錯，實際上座標完全正確，害我追錯方向很久。
           //    先裁固定區域、用像素統計判斷是不是空白，確定有內容才 trim。
-          const box = { left: 0, top: y0, width: p.w, height: Math.max(1, y1 - y0) }
+          const box = { left: x0, top: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0) }
           /*
            * ⚠️ sharp 的 .stats() **不吃 pipeline 前面的 extract()** —— 它量的是
            * 輸入影像本身。所以 sharp(p.png).extract(box).stats() 回來的一直是
@@ -191,7 +254,7 @@ const TOP_PAD = 14
             bad = true; break
           }
           const underBuf = await sharp(p.png)
-            .extract({ left: 0, top: underY, width: p.w, height: y1 - underY }).png().toBuffer()
+            .extract({ left: x0, top: underY, width: Math.max(1, x1 - x0), height: y1 - underY }).png().toBuffer()
           const under = await sharp(underBuf).stats()
           if (under.channels.every(c => c.stdev < 3)) {
             console.log(`      ✖ #${q.number} ${'ABCD'[oi]}: 標記底下是空白（原卷這一格沒畫東西）`)
@@ -202,7 +265,7 @@ const TOP_PAD = 14
           //    錯誤訊息長得像座標錯，其實座標是對的。分兩段做才會真的裁到。
           let cut = await sharp(p.png).extract(box).webp({ quality: 85 }).toBuffer()
           try { cut = await sharp(cut).trim().webp({ quality: 85 }).toBuffer() } catch { /* 全白才會失敗，上面已擋掉 */ }
-          if (APPLY) fs.writeFileSync(path.join(OUT, name), cut)
+          pending.push({ name, cut })
         } catch (e) {
           console.log(`      ✖ #${q.number} ${'ABCD'[oi]}: ${e.message} (top=${y0} bottom=${y1} pixmap=${p.w}x${p.h})`)
           bad = true; break
@@ -210,6 +273,7 @@ const TOP_PAD = 14
         paths['ABCD'[oi]] = '/question-images/' + name
       }
       if (bad) { skipped++; continue }
+      if (APPLY) for (const w of pending) fs.writeFileSync(path.join(OUT, w.name), w.cut)
       console.log(`  ✔ ${code} ${subject} #${q.number} → 4 張結構式選項圖`)
       if (SHOW) console.log(`      ${String(q.question).slice(0, 50)}`)
       if (APPLY) { q.option_images = paths; delete q.incomplete }

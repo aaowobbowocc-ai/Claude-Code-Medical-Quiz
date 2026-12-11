@@ -640,4 +640,15 @@ async function main() {
   console.log(`Wrote ${carPath} (${car.length} questions)`);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+/*
+ * ⚠️ 只有「直接執行」才重建題庫。
+ * 這支的 main() 會整檔覆寫 questions-driver-{car,moto}.json，而題庫在那之後
+ * 還合併過危險感知題（merge-hazard-into-moto.js）、也人工修補過
+ * （patrol-fix-driver.js）—— 被 require 一下就重跑等於把那些改動全部洗掉。
+ * 匯出解析函式供稽核重用（audit-driver-answers.js）。
+ */
+if (require.main === module) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}
+
+module.exports = { parseMoto, parseCarChoice, parseCarTF, parseCarSignsTF };

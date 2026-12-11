@@ -62135,7 +62135,7 @@
       "subject_name": "微生物與免疫",
       "stage_id": 5,
       "number": 13,
-      "question": "下列何種病毒會在宿主細胞內造成內格里小體（Negri bodies）的產生？ ①宋內志賀氏菌 ③土拉弗朗西斯菌（Francisella tularensis）",
+      "question": "下列何種病毒會在宿主細胞內造成內格里小體（Negri bodies）的產生？",
       "options": {
         "A": "狂犬病病毒（Rabies virus）",
         "B": "單純疱疹病毒（Herpes-simplex virus, HSV）",
@@ -71258,7 +71258,7 @@
         "C": "Ketamine",
         "D": "Nitrous oxide"
       },
-      "answer": "B",
+      "answer": "A",
       "explanation": "",
       "incomplete": false
     },
@@ -71651,12 +71651,12 @@
       "number": 82,
       "question": "一名25 歲女性，抱怨最近進行性行為時會有疼痛的情形發生。檢查發現右側小陰唇的後側方有局部紅腫的現象，且在觸診時有明顯壓痛情形。手術切除了一個3 公分大小、內部充滿膿液的囊腫。下列何者是最可能的診斷？",
       "options": {
-        "A": "表皮囊腫",
-        "B": "Bartholin's gland cyst",
-        "C": "乳頭狀汗腺腺瘤 (Papillary hidradenoma)",
-        "D": "Gartner duct cyst"
+        "A": "Bartholin’s gland cyst",
+        "B": "Gartner duct cyst",
+        "C": "Papillary hidradenoma",
+        "D": "Urachal cyst"
       },
-      "answer": "B",
+      "answer": "A",
       "explanation": "",
       "incomplete": false,
       "disputed": true
@@ -71783,7 +71783,7 @@
         "C": "副神經節瘤（paraganglioma）",
         "D": "Warthin tumor"
       },
-      "answer": "B",
+      "answer": "C",
       "explanation": "",
       "incomplete": false,
       "disputed": true
@@ -89138,7 +89138,7 @@
         "C": "與大腦前額葉區（prefrontal area）有密切聯繫",
         "D": "在臨床或生理功能上，杏仁體是基底核的一部分"
       },
-      "answer": "B,C,D",
+      "answer": "D",
       "explanation": "",
       "_original_number": 2,
       "disputed": true
@@ -90762,7 +90762,7 @@
         "C": "僅②③",
         "D": "①②③"
       },
-      "answer": "A",
+      "answer": "B",
       "explanation": "",
       "_original_number": 77,
       "disputed": true
@@ -91339,12 +91339,12 @@
       "number": 4,
       "question": "聽覺毛細胞（auditory hair cells）去極化時，最初始的離子流動現象為何？",
       "options": {
-        "A": "K+ entry from endolymph",
-        "B": "influx of K+",
+        "A": "influx of K+",
+        "B": "outflux of K+",
         "C": "influx of Na+",
-        "D": "outflux of K+"
+        "D": "outflux of Ca2+"
       },
-      "answer": "B",
+      "answer": "A",
       "explanation": "",
       "_original_number": 4,
       "disputed": true
@@ -92775,12 +92775,12 @@
       "number": 70,
       "question": "【題組情境】Terfenadine 若合併下列何種藥物使用，最容易產生心室性心律不整（ventricular arrhythmias）？\n\n承上題，引起心律不整的原因，主要是由於阻斷下列何種通道？",
       "options": {
-        "A": "Ca2+",
-        "B": "Na",
-        "C": "+",
-        "D": "K+"
+        "A": "Na+",
+        "B": "K+",
+        "C": "Ca2+",
+        "D": "Mg2+"
       },
-      "answer": "D",
+      "answer": "B",
       "explanation": "",
       "case_context": "第 69 題：Terfenadine 若合併下列何種藥物使用，最容易產生心室性心律不整（ventricular arrhythmias）？",
       "grouped": true,
@@ -92820,12 +92820,12 @@
       "number": 72,
       "question": "下列那一種藥物可以用來當作海洛因（heroin）成癮者的替代式治療（substitution therapy）藥物？",
       "options": {
-        "A": "naltrexone",
-        "B": "naloxone",
-        "C": "morphine",
-        "D": "methadone"
+        "A": "naloxone",
+        "B": "methadone",
+        "C": "acamprosate",
+        "D": "rimonabant"
       },
-      "answer": "D",
+      "answer": "B",
       "explanation": "",
       "disputed": true,
       "_original_number": 72
@@ -106412,12 +106412,12 @@
       "number": 19,
       "question": "在亨利氏彎管上行枝粗管細胞的管腔膜（Apical membrane）上，下列何種同向運輸（Symport）可造成鈉的再吸收？",
       "options": {
-        "A": " Na+-glucose",
-        "B": "Na+-Cl",
-        "C": "－",
-        "D": "Na+-phosphate"
+        "A": "Na+-glucose",
+        "B": "Na+-Cl－",
+        "C": "Na+-phosphate",
+        "D": "Na+-K+-2Cl－"
       },
-      "answer": "B",
+      "answer": "D",
       "explanation": "",
       "disputed": true
     },

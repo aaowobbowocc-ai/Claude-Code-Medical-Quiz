@@ -417,4 +417,4 @@ async function main() {
 // 去拿同一份 PDF（別再抄一份 ASP.NET postback 流程）。
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1) })
 
-module.exports = { fetchListing, request, EXAMS, SUBJECTS, PAGE }
+module.exports = { fetchListing, request, parseAnswers, parseQuestions, EXAMS, SUBJECTS, PAGE, YEARS }

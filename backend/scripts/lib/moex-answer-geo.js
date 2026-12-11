@@ -21,11 +21,12 @@ const { sameName } = require('./moex-normalize');
  * （見 reference_moex_scraper）。所以這支目前只在「要的科目剛好在樣本裡」時有用，
  * 拿不到就回 null，由 answerMap 判定為無法驗證——不要誤以為它能涵蓋所有舊年度。
  */
-async function rosterMap(code, subjectName) {
+async function rosterMap(code, subjectName, expected) {
   const buf = await fetchSheet('A', code, '', '');
   if (!buf) return null;
   const mupdf = await import('mupdf');
   const doc = mupdf.Document.openDocument(buf, 'application/pdf');
+  const hits = [];
   for (let p = 0; p < doc.countPages(); p++) {
     const st = JSON.parse(doc.loadPage(p).toStructuredText('preserve-whitespace').asJSON());
     const toks = [];
@@ -33,25 +34,68 @@ async function rosterMap(code, subjectName) {
       const t = (l.text || '').trim().normalize('NFC');
       if (t) toks.push({ x: l.bbox.x, y: l.bbox.y, t });
     }
-    const subj = toks.find(t => /^科目名稱[：:]/.test(t.t));
-    if (!subj) continue;
-    const name = subj.t.replace(/^科目名稱[：:]\s*/, '');
-    if (!sameName(name, subjectName) && name !== subjectName) continue;
+    /*
+     * ⚠️ 一頁**不只一個科目**（實測 100030 的清冊每頁放 4 科）。
+     * 原本這裡只讀該頁第一個「科目名稱：」，卻拿**整頁**的題號區間與答案字串去配對，
+     * map.set 互相覆蓋，結果永遠是該頁最後一科的答案勝出 —— 2026-12-07 的全站稽核
+     * 有 6 卷（醫師一階/二階、藥師、護理師、中醫師、營養師 100030）因此報 13-30%
+     * 對齊率，看起來像整卷答案壞掉，其實是比到隔壁科目的答案。
+     * 所以要以「科目名稱：」切段，一段一科，只在段內配對。
+     */
+    const heads = toks.filter(t => /^科目名稱[：:]/.test(t.t)).sort((a, b) => a.y - b.y);
+    for (let i = 0; i < heads.length; i++) {
+      const y0 = heads[i].y;
+      const y1 = i + 1 < heads.length ? heads[i + 1].y : Infinity;
+      const name = heads[i].t.replace(/^科目名稱[：:]\s*/, '');
+      const exact = name === subjectName;
+      if (!sameName(name, subjectName) && !exact) continue;
+      const seg = toks.filter(t => t.y >= y0 && t.y < y1);
+      // 類科名稱印在科目名稱**上面**，往上找最近的一個
+      const ct = toks.filter(t => /^類科名稱[：:]/.test(t.t) && t.y <= y0).sort((a, b) => b.y - a.y)[0];
+      const cls = ct ? ct.t.replace(/^類科名稱[：:]\s*/, '') : null;
+      // 「題數：40題」是清冊自己印的硬檢查，拿來擋配錯科目
+      const nt = seg.find(t => /^題數[：:]\s*\d+\s*題/.test(t.t));
+      const nQ = nt ? +(/(\d+)/.exec(nt.t)[1]) : null;
 
-    const ranges = toks.filter(t => /^(\d{1,3})\s*[-－–]\s*(\d{1,3})$/.test(t.t));
-    const runs = toks.filter(t => /^[A-E]{2,10}$/.test(t.t));
-    const map = new Map();
-    for (const r of ranges) {
-      const m = /^(\d{1,3})\s*[-－–]\s*(\d{1,3})$/.exec(r.t);
-      const from = +m[1];
-      // 答案字串在題號區間的下一列、x 座標相近
-      const run = runs.find(u => u.y > r.y && u.y - r.y < 40 && Math.abs(u.x - r.x) < 30);
-      if (!run) continue;
-      run.t.split('').forEach((ch, i) => map.set(from + i, ch));
+      const ranges = seg.filter(t => /^(\d{1,3})\s*[-－–]\s*(\d{1,3})$/.test(t.t));
+      const runs = seg.filter(t => /^[A-E]{2,10}$/.test(t.t));
+      const map = new Map();
+      for (const r of ranges) {
+        const m = /^(\d{1,3})\s*[-－–]\s*(\d{1,3})$/.exec(r.t);
+        const from = +m[1];
+        // 答案字串在題號區間的下一列、x 座標相近
+        const run = runs.find(u => u.y > r.y && u.y - r.y < 40 && Math.abs(u.x - r.x) < 30);
+        if (!run) continue;
+        run.t.split('').forEach((ch, k) => map.set(from + k, ch));
+      }
+      if (map.size) hits.push({ map, subject: name, cls, nQ, exact });
     }
-    if (map.size) return { map, mode: 'roster', subject: name };
   }
-  return null;
+  if (!hits.length) return null;
+  /*
+   * 同一個科目名稱在不同類科底下各有一卷是常態（「國文」最典型），
+   * 清冊又不帶我們這邊的 exam 代號，分辨不出是哪一卷時**寧可不給**
+   * —— 錯位的答案比沒有答案糟糕得多。題數是唯一可用的硬檢查。
+   */
+  /*
+   * sameName 會把「內外科護理學」與護士的「內外科護理學概要」視為同名（概要後綴被放寬掉），
+   * 兩卷題數又都是 80，題數檢查分不出來。完全同名的那一個才是我們要的。
+   */
+  let usable = hits.some(h => h.exact) ? hits.filter(h => h.exact) : hits;
+  if (usable.length > 1 && expected) {
+    const byN = usable.filter(h => h.nQ === expected);
+    if (byN.length) usable = byN;
+    else usable = usable.filter(h => h.nQ == null);
+  }
+  if (usable.length !== 1) return null;
+  const pick = usable[0];
+  /*
+   * 最後一道閘：清冊印的題數跟我們要驗的卷不一樣就不給。
+   * 「國文」在 100030 的清冊裡只有中醫師那一卷（20 題），完全同名所以會被挑中，
+   * 但拿去驗 80 題的國文卷就是比到別人的卷了。
+   */
+  if (expected && pick.nQ != null && pick.nQ !== expected) return null;
+  return { map: pick.map, mode: 'roster', subject: pick.subject, cls: pick.cls, nQ: pick.nQ };
 }
 
 function tokens(st, p, out) {
@@ -116,6 +160,26 @@ async function sheetMap(code, c, s, expected) {
   return { map, mode, nums: nums.length, lets: lets.length };
 }
 
+/**
+ * 第三層：99 年沒有獨立答案卷，正確選項後面直接印著「<正確答案>」
+ * （見 reference_moex_answer_marked_paper）。readPaperOptions 已經把它解出來放在 marked 裡。
+ *
+ * ⚠️ require 放在函式內部：moex-paper-options 會 require 回本模組的同層模組，
+ * 放在檔首會形成循環 require。
+ */
+async function markedPaperMap(code, c, s) {
+  const { readPaperOptions } = require('./moex-paper-options');
+  const buf = await fetchSheet('Q', code, c, s);
+  if (!buf) return null;
+  const mupdf = await import('mupdf');
+  let r;
+  try { r = readPaperOptions(mupdf, buf); } catch { return null; }
+  const marked = (r && r.marked) || {};
+  const map = new Map();
+  for (const n of Object.keys(marked)) map.set(+n, marked[n]);
+  return map.size ? { map, mode: 'marked-paper' } : null;
+}
+
 /** t=S 拿不到或配對不足時，改用 t=A 清冊。舊年度（100 年）只有清冊。 */
 async function answerMap(code, c, s, expected, subjectName) {
   try {
@@ -123,10 +187,13 @@ async function answerMap(code, c, s, expected, subjectName) {
     if (r.map.size >= (expected || 1) * 0.9) return r;
   } catch (_) { /* t=S 不存在，往下走清冊 */ }
   if (subjectName) {
-    const r = await rosterMap(code, subjectName);
+    const r = await rosterMap(code, subjectName, expected);
     if (r && r.map.size) return { ...r, nums: r.map.size, lets: r.map.size };
   }
+  // 99 年：答案印在試題卷上
+  const mp = await markedPaperMap(code, c, s);
+  if (mp) return { ...mp, nums: mp.map.size, lets: mp.map.size };
   return { map: new Map(), mode: 'none', nums: 0, lets: 0 };
 }
 
-module.exports = { sheetMap, rosterMap, answerMap };
+module.exports = { sheetMap, rosterMap, markedPaperMap, answerMap };

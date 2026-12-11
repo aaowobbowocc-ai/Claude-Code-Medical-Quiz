@@ -19,12 +19,12 @@
  *   node scripts/fix-answers-by-option-text.js --exam=audiologist --apply
  *   node scripts/fix-answers-by-option-text.js --apply                 # 全站
  */
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'
 const fs = require('fs')
 const path = require('path')
-const { resolvePaper } = require('./lib/moex-paper-resolve')
+const { resolvePaper, fetchSheet } = require('./lib/moex-paper-resolve')
 const { paperQuestions } = require('./fill-civil-gaps')
-const { sheetMap } = require('./lib/moex-answer-geo')
+const { answerMap } = require('./lib/moex-answer-geo')
+const { parseAnswerSheet } = require('./lib/moex-answer-sheet')
 const { atomicWriteJson } = require('./lib/atomic-write')
 
 const BK = path.join(__dirname, '..')
@@ -44,7 +44,7 @@ const norm = t => String(t || '').normalize('NFKC').replace(/[\s　（）()，,�
   const files = fs.readdirSync(BK).filter(f => /^questions(-[a-z0-9-]*)?\.json$/.test(f))
   const report = []
   const mismatched = []
-  let fixed = 0, skipped = 0, papers = 0, failed = 0
+  let fixed = 0, skipped = 0, papers = 0, failed = 0, corrSkip = 0
   for (const f of files) {
     const exam = EXAM(f)
     if (SKIP.has(exam) || (only && exam !== only)) continue
@@ -66,10 +66,32 @@ const norm = t => String(t || '').normalize('NFKC').replace(/[\s　（）()，,�
       let p = null
       try { p = await resolvePaper({ exam, code: String(code), subject, year: String(items[0].roc_year), items }) } catch {}
       if (!p) { failed++; continue }
-      let parsed, ans
+      let parsed, ans, srcMode = null, second = null
       try {
         parsed = await paperQuestions(String(code), p.c, p.s)
-        ans = (await sheetMap(String(code), p.c, p.s, Math.max(80, items.length))).map
+        const am = await answerMap(String(code), p.c, p.s, items.length, subject)
+        ans = am.map
+        srcMode = am.mode
+        /*
+         * ⚠️ 清冊（roster）不能自己佐證自己 —— 它就是 answerMap 的後備來源。
+         * 走到清冊時一律再抓 t=M「測驗式試題標準答案」當**獨立第二來源**
+         * （另一份 PDF、另一支解析器），拿不到或兩邊不一致的題一律不動。
+         */
+        /*
+         * t=M「測驗式試題標準答案」一律當閘門（不只 roster）。
+         * 實測 710 題裡 S 與 M 一致 695 題，15 題差異**全部是 M 標記「#」的更正題**
+         * —— 也就是說 S 卷在更正題上停在更正前的答案。照 S 覆寫會把題庫裡
+         * 已經是更正後的正確答案改回錯的。
+         * 「#」的意思是「看備註」而不是送分（備註同卷可有三種裁決，
+         * 見 project_answer_sheet_hash），所以這裡一律跳過、不自己猜。
+         * 另外清冊（roster）是 answerMap 自己的後備來源，不能自己佐證自己，
+         * 所以走清冊時 M 從「閘門」升級為「必要條件」。
+         */
+        try {
+          const mbuf = await fetchSheet('M', String(code), p.c, p.s)
+          second = mbuf ? await parseAnswerSheet(mbuf) : null
+        } catch { second = null }
+        if (srcMode === 'roster' && !second) { failed++; continue }
       } catch { failed++; continue }
       papers++
       for (const q of items) {
@@ -77,6 +99,12 @@ const norm = t => String(t || '').normalize('NFKC').replace(/[\s　（）()，,�
         const off = ans.get(+q.number)
         if (!o || !off || !/^[ABCD]$/.test(String(off))) continue
         if (String(q.answer) === String(off)) continue
+        if (second) {
+          const k2 = String(q.number).padStart(2, '0')
+          const s2 = second[k2] != null ? second[k2] : second[q.number]
+          // 標準答案卷缺這題、標「#」（更正題，要看備註）、或兩邊不一樣，一律不動
+          if (!s2 || String(s2) !== String(off)) { corrSkip++; continue }
+        }
         const ours = ['A', 'B', 'C', 'D'].map(x => norm(q.options[x]))
         const offs = ['A', 'B', 'C', 'D'].map(x => norm(o.options[x]))
         if (!ours.every(Boolean) || ours.join('|') !== offs.join('|')) {
@@ -102,7 +130,8 @@ const norm = t => String(t || '').normalize('NFKC').replace(/[\s　（）()，,�
   }
 
   console.log(`\n掃過 ${papers} 卷（${failed} 卷對不到或解析失敗）`)
-  console.log(`可安全更正 ${fixed} 題；選項對不起來、不動 ${skipped} 題${APPLY ? '' : '（dry-run）'}`)
+  console.log(`可安全更正 ${fixed} 題；選項對不起來、不動 ${skipped} 題；`
+    + `標準答案卷標「#」更正題或兩來源不一致、不動 ${corrSkip} 題${APPLY ? '' : '（dry-run）'}`)
   const out = path.join(BK, '_tmp', 'answer-fix-by-option-text.json')
   fs.mkdirSync(path.dirname(out), { recursive: true })
   fs.writeFileSync(out, JSON.stringify(report, null, 2))

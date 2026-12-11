@@ -13,11 +13,34 @@ const fs = require('fs');
 const path = require('path');
 const { resolvePaper, fetchSheet } = require('./lib/moex-paper-resolve');
 const { pdfText, parseCorrections } = require('./lib/moex-pdf-parse');
-const { sheetMap } = require('./lib/moex-answer-geo');
+const { parseAnswerSheet } = require('./lib/moex-answer-sheet');
+const { answerMap } = require('./lib/moex-answer-geo');
+
+/**
+ * 答案來源有三層，缺一層就會有整批卷**靜默跳過**：
+ *   1. t=S 標準答案卷 —— 絕大多數卷走這條
+ *   2. t=A 全類科標準答案清冊 —— 舊年度（實測 100 年）部分科目的 S 卷是 404
+ *   3. 99 年的**含答案版試卷** —— 99 年根本沒有獨立答案卷，正確選項後面直接
+ *      印著「<正確答案>」（見 reference_moex_answer_marked_paper）
+ * 前兩層 answerMap 已經包好了；第三層在這裡補上。
+ *
+ * 2026-12-07 之前這支直接呼叫底層的 sheetMap，等於繞過第 2 層、也沒有第 3 層，
+ * 結果 138 卷（10,549 題，99 與 100 年）以 'not a Buffer or Stream' 收場 ——
+ * 報告裡看起來是個錯誤訊息，實際上是「這批卷的答案從來沒驗過」。
+ */
 
 const BK = path.join(__dirname, '..');
 const OUT = path.join(BK, '_tmp', 'answer-audit.json');
-// 這些考試不是考選部來源（或用不同的 code 體系），resolvePaper 對不到
+/*
+ * 這些考試這一支驗不到，但**不代表沒有答案來源**。別再照字面當成「沒辦法驗」：
+ *   · railway-*            → 跟警察特考同場次合辦，走 audit-session-answers.js（整場清冊）
+ *   · state-*（國營聯招）   → 台電官網試題解答，走 audit-taipower-answers.js
+ *   · teacher-*（教檢）     → 官網另發參考答案 PDF，走 audit-teacher-answers.js
+ *   · post-*（郵政）        → 答案印在試題上，走 audit-post-answers.js（重新解析比對）
+ *   · driver-*（駕照）      → 答案印在公路局題庫上，走 audit-driver-answers.js
+ *   · gsat / ast（學測分科）→ 大考中心答案卷，走 fix-ceec-answers.js
+ * 2026-12-09 全部補完，合計 14,479 題。
+ */
 const SKIP = new Set(['gsat', 'ast', 'driver-car', 'driver-moto', 'post-indoor', 'post-outdoor',
   'railway-admin', 'railway-transport', 'state-finance', 'state-hr', 'state-it', 'state-mgmt',
   'teacher-elementary', 'teacher-kindergarten', 'teacher-secondary', 'teacher-special', 'teacher-special-gifted']);
@@ -57,13 +80,34 @@ const EXAM = f => f.replace('questions-', '').replace('questions.json', 'doctor1
       if (!p) { rec.err = '對不到官方卷'; }
       else {
         rec.c = p.c; rec.s = p.s; rec.stemHit = p.hitRate != null ? p.hitRate : 1;
-        const sm = await sheetMap(job.code, p.c, p.s, job.items.length);
-        let hit = 0, tot = 0; const diff = [];
+        const sm = await answerMap(job.code, p.c, p.s, job.items.length, job.subject);
+        /*
+         * t=M 的「#」是**更正題**（要看備註），而 t=S 在這些題上停在更正前的答案。
+         * 題庫存的是更正後的「送分」或「B,D」，所以這些題必然「不符」——
+         * 把它們算進對齊率會讓更正題多的卷整卷看起來壞掉：
+         * 2026-12-07 的 5 卷可疑卷裡有 4 卷（ot 102100、doctor1 101110 兩卷、
+         * doctor1 103100）就是這樣，逐題查下來真錯答案是 0。
+         * 所以對齊率要把「#」的題排除在分母外，另外記成 corrected。
+         */
+        let mm = null;
+        try {
+          const mbuf = await fetchSheet('M', job.code, p.c, p.s);
+          if (mbuf) mm = await parseAnswerSheet(mbuf);
+        } catch (_) { mm = null; }
+        const isCorrected = (num) => {
+          if (!mm) return false;
+          const k = String(num).padStart(2, '0');
+          const v = mm[k] != null ? mm[k] : mm[num];
+          return v != null && !/^[A-E]$/.test(String(v));
+        };
+        let hit = 0, tot = 0, corrected = 0; const diff = [];
         for (const it of job.items) {
           const v = sm.map.get(+it.number); if (!v) continue;
+          if (v !== it.answer && isCorrected(it.number)) { corrected++; continue; }
           tot++; if (v === it.answer) hit++; else diff.push({ n: it.number, ours: it.answer, off: v });
         }
         rec.matched = tot; rec.hit = hit; rec.rate = tot ? +(hit / tot).toFixed(3) : null; rec.mode = sm.mode;
+        rec.corrected = corrected;
         rec.diff = diff.slice(0, 100);
         if (rec.rate != null && rec.rate < 0.9) {
           try { rec.corr = parseCorrections(await pdfText(await fetchSheet('M', job.code, p.c, p.s))); } catch (_) { rec.corr = null; }

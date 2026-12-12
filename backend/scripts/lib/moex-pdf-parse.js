@@ -184,6 +184,45 @@ async function pdfOptions(buf) {
   return out;
 }
 
+/** 整行（整段）只有一個光禿禿的圈號，後面什麼字都沒有。 */
+const BARE_MARK = /^[①-⑳]$/;
+
+/**
+ * 標出「插圖的標籤列」—— 四張小圖各自在下方印一個 ①②③④ 的那一列。
+ *
+ *   tcm2 099010 卷三 #24 ── 題幹收在 y=331，標記全在 y≈466：
+ *   x=87「①」x=192「②」x=298「③」x=415「④」，正好是四張圖的正下方。
+ * 不濾掉的話這一列會被當成題幹換行接上去，題庫就多出一截「①②③④」
+ * （而且 ③④ 的 y 只差 2px，排序時還會對調成「①②④③」）。
+ *
+ * 判準是「整列只有裸圈號，沒有別的字」，而且要用**原始 y**分群，
+ * 不能用排序用的 y 分桶：
+ *   營養師 106030 膳食療養學 #21 的項目清單是
+ *     y=320 x=401「ask」 y=321 x=390「①」 y=320 x=438「assess」…
+ *   文字與標記差 1px，分桶（YB=6）剛好把它們切成兩桶，標記就變成
+ *   「①②③④」連續四段 —— 長得跟插圖標籤列一模一樣。用原始 y ±3px
+ *   分群就看得出那一列裡還有 ask/assess/assist/assign，不是標籤列。
+ *
+ * 只能拿去濾題幹。選項本身就是 ①②③④ 的卷是存在的
+ * （medlab 099010 臨床生理學與病理學 #12），拿去濾選項會整題清空。
+ */
+const ROW_TOL = 3;
+function markFigureLabels(lines) {
+  let i = 0;
+  while (i < lines.length) {
+    let j = i;
+    // 同一列：同一頁、y 差在 ±ROW_TOL 內（lines 此時仍是 PDF 原始順序）
+    while (j + 1 < lines.length && lines[j + 1].p === lines[i].p
+      && Math.abs(lines[j + 1].y - lines[i].y) <= ROW_TOL) j++;
+    const row = lines.slice(i, j + 1);
+    if (row.length >= 2 && row.every((l) => BARE_MARK.test(l.t))) {
+      for (const l of row) l.fig = true;
+    }
+    i = j + 1;
+  }
+  return lines;
+}
+
 /**
  * 題號 → { stem, options }，題幹與選項都保留原文（只做 NFC）。
  * 補卷／重建題目時用這個，不要用 skeleton 過的 pdfStems（那是比對用的）。
@@ -222,6 +261,8 @@ async function pdfQuestions(buf) {
   // 右側的選項排到左側之前 → 選項整組被轉一格。（102030 基礎言語科學 #22/#23 實測）
   // 先把 y 分桶成列，再依 x 排，才是真正的閱讀順序。
   const YB = 6;
+  // 插圖標籤列要在分桶**之前**用原始 y 認出來（理由見 markFigureLabels）。
+  markFigureLabels([...lines].sort((a, b) => a.p - b.p || a.y - b.y || a.x - b.x));
   lines.sort((a, b) => a.p - b.p || Math.round(a.y / YB) - Math.round(b.y / YB) || a.x - b.x);
 
   const out = new Map();
@@ -237,6 +278,7 @@ async function pdfQuestions(buf) {
     if (mq && !mo) { flush(); cur = { num: +mq[1], stem: mq[2], opts: [] }; continue; }
     if (!cur) continue;
     if (mo) { cur.opts.push(mo[2]); continue; }
+    if (!cur.opts.length && l.fig) continue;                     // 插圖標籤列，不是題幹
     if (cur.opts.length) cur.opts[cur.opts.length - 1] += l.t;   // 選項換行接續
     else cur.stem += l.t;                                        // 題幹換行接續
   }
@@ -271,7 +313,10 @@ async function pdfQuestions(buf) {
   for (let k = 0; k < marks.length; k++) {
     const from = marks[k].i + 1;
     const to = k + 1 < marks.length ? marks[k + 1].i : lines.length;
-    const block = lines.slice(from, to).map(l => l.t.trim()).filter(Boolean);
+    // 保留原始的 line 物件：題幹那一段要靠 l.fig 濾掉插圖標籤列。
+    const blockL = lines.slice(from, to).filter(l => l.t.trim());
+    const block = blockL.map(l => l.t.trim());
+    const stemOf = (n) => blockL.slice(0, n).filter(l => !l.fig).map(l => l.t.trim()).join('');
     if (block.length < 5) continue;                    // 至少 1 行題幹 + 4 行選項
 
     // 這些卷其實有選項標記,只是印成 PUA 造字（U+E18C~U+E18F 就是 ⒶⒷⒸⒹ,
@@ -286,7 +331,7 @@ async function pdfQuestions(buf) {
     const markIdx = block.map((t, i) => (isMark(t) ? i : -1)).filter(i => i >= 0);
     let stem, opts;
     if (markIdx.length === 4 && markIdx[0] > 0) {
-      stem = block.slice(0, markIdx[0]).join('');
+      stem = stemOf(markIdx[0]);
       opts = markIdx.map((mi, oi) => {
         const end = oi + 1 < markIdx.length ? markIdx[oi + 1] : block.length;
         return block.slice(mi, end).join('').replace(/^[-Ⓐ-ⓩ]\s*/, '');
@@ -295,7 +340,7 @@ async function pdfQuestions(buf) {
       // 沒有標記可用,只能假設最後四行是選項。這個假設在選項跨行時會破,
       // 所以下面用長度一致性把切不乾淨的整題擋掉。
       opts = block.slice(-4);
-      stem = block.slice(0, -4).join('');
+      stem = stemOf(block.length - 4);
       const lens = opts.map(o => o.length).sort((a, b) => a - b);
       if (lens[3] > lens[0] * 4 || lens[3] - lens[0] > 60) continue;
       if (opts.some(o => /^[，、。；：）」]/.test(o))) continue;

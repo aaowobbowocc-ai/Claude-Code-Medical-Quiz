@@ -62,10 +62,41 @@ const LEDGER = [
   { exam: 'speech-therapist', code: '104100', subject: '構音與語暢障礙', n: 28,
     was: 'D', to: 'A', mark: '24', keepOptions: true,
     why: '①語音庫存表僅列出可發出的音、④可誘發性主要用於選治療標的與預後，較無法鑑別構音／音韻異常；②音素對比與③一致性才是鑑別依據' },
-  // 不處理：nursing 105090 基本護理學與護理行政 #51（庫 C → 官 B）。
-  // 原卷圈號在 PDF 文字層已被字型壓扁成 ①①／①②，無法還原選項順序；
-  // 官方 B 在題庫現行順序下指向含「心尖搏動比四肢脈搏更早消失」的 ①③④（與事實相反），
-  // 研判是題庫 B/C 順序錯位而非答案錯，改字母會讓畫面顯示錯的內容。待圈號字形還原後再處理。
+  /*
+   * nursing 105090 #51：選項整組是錯的。原卷 PDF 文字層的圈號被字型
+   * 壓成 ①①／①②（project_circled_option_collapse），所以解析器與前一輪
+   * 都讀不出來；將該區塊渲染成圖目視後讀出
+   *   (A)②③ (B)①④ (C)①⑤ (D)③④
+   * 官方答案 B＝①④（①循環減弱、肊膚發紺、肢端變冷；④臉部肌肉鬆弛、希氏面容），
+   * 與內容判斷一致（②臉部潮紅體溫上升、③心尖搏動較早消失、⑤聽覺最先消失皆誤）。
+   */
+  { exam: 'nursing', code: '105090', subject: '基本護理學與護理行政', n: 51,
+    was: 'C', to: 'B', mark: '③④⑤',
+    options: { A: '②③', B: '①④', C: '①⑤', D: '③④' },
+    why: '原卷渲染目視讀出 (A)②③ (B)①④ (C)①⑤ (D)③④；官方 B＝①④ 與內容判斷相符' },
+  /*
+   * speech-therapist 105090 #5：選項整組被同卷 #6 的選項覆蓋（兩題答案都是 A，
+   * 所以答案稽核看不見）。原卷第一個選項格被拆成兩個 run
+   * （x=83「②①③」＋ x=116「④」），解析器把前半併進題幹、後半當成獨立格，
+   * 整列右移，所以 rebuildOne 也修不回來 —— 依原卷版面座標人工判讀後給定。
+   * ②cooing ①marginal babbling ③canonical babbling ④jargon 正是 SAEVD-R 的順序，
+   * 與官方答案 A 相符。
+   */
+  { exam: 'speech-therapist', code: '105090', subject: '兒童語言障礙', n: 5,
+    was: 'A', to: 'A', mark: '語域（register）',
+    stem: '根據Stark Assessment of Early Vocal Development－Revised（SAEVD-R; Naathani, Ertmer, & Stark,2006），嬰兒的發聲發展順序為何？①marginal babbling ②cooing ③canonical babbling ④jargon',
+    options: { A: '②①③④', B: '①②③④', C: '②③①④', D: '②④③①' },
+    why: '選項被同卷 #6 覆蓋；依原卷版面座標還原，官方 A＝②①③④ 符合 SAEVD-R' },
+  /*
+   * tcm2 103030 中醫臨床醫學(四) #7：圖題，選項是圖上的 ①②③④ 標籤。
+   * 原卷四格分別是單獨的 ① ② ③ ④（x=72 四行），題庫 D 却黏成「④①②③④」。
+   * 通則的 fix-combo-option-tail-noise.js 截不出正確結果（會得到 ④①②③），故在此人工指定。
+   * 答案 B 不變。
+   */
+  { exam: 'tcm2', code: '103030', subject: '中醫臨床醫學(四)', n: 7,
+    was: 'B', to: 'B', mark: '④①②③④',
+    options: { A: '①', B: '②', C: '③', D: '④' },
+    why: '原卷四格是單獨的 ①②③④ 圖標籤，D 黏到其他三個' },
 ]
 
 const nz = s => String(s == null ? '' : s).normalize('NFKC')
@@ -94,7 +125,10 @@ const nz = s => String(s == null ? '' : s).normalize('NFKC')
     }
 
     let newOpts = null
-    if (!L.keepOptions) {
+    if (L.options) {
+      // 原卷解析器也修不回來、但原卷版面座標已人工判讀過的題，直接給定選項
+      newOpts = L.options
+    } else if (!L.keepOptions) {
       const ck = L.exam + L.code + L.subject
       if (!parsedCache.has(ck)) {
         const p = await resolvePaper({ exam: L.exam, code: L.code, subject: L.subject, year: String(items[0].roc_year), items })

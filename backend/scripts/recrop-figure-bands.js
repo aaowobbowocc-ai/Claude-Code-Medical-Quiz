@@ -35,6 +35,8 @@ const DIR = path.join(__dirname, '..');
 const IMG_DIR = path.join(DIR, '..', 'frontend', 'public', 'question-images');
 const OUT_DIR = path.join(DIR, '_tmp', 'recrop');
 const APPLY = process.argv.includes('--apply');
+// 只跑某幾個 job（tag 的子字串）。全部重跑是冪等的，但一次要重抓二十幾份原卷。
+const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').split('=')[1];
 const ZOOM = 4;          // 300dpi 等級，標籤的圈號才不會糊掉
 const PAD = 1;           // 上下各留一點，免得標籤的邊被削掉
 
@@ -59,6 +61,93 @@ const JOBS = [
     page: 2, y0: 260, y1: 398, x0: 40, x1: 572 },
   { tag: 'public-health_115100_q29', file: 'questions-public-health.json', exam: 'public-health', code: '115100', subject: '環境與職業衛生', number: 29,
     page: 2, y0: 642, y1: 744, x0: 25, x1: 572 },
+
+  /*
+   * 第二批（2026-12-14）。把判準從「尾端、連續 >=2 個、限 ①-⑳」放寬之後
+   * 掃出來的同類題：圖上的標籤用的是**甲乙丙丁**或**圖①圖②**，既有的
+   * 補圖工具同樣沒帶到。最慘的三張（tcm2 106030/106110/107030）是四個
+   * 標籤全被切掉，引線指向空白，題目根本答不了。
+   *
+   * tcm2 中醫臨床醫學(四) 的耳穴／頭皮針／經穴圖：標籤在圖的左右兩側。
+   */
+  { tag: 'tcm2_100140_q46', file: 'questions-tcm2.json', exam: 'tcm2', code: '100140', subject: '中醫臨床醫學(四)', number: 46,
+    page: 4, y0: 330, y1: 512, x0: 25, x1: 572 },
+  { tag: 'tcm2_103100_q17', file: 'questions-tcm2.json', exam: 'tcm2', code: '103100', subject: '中醫臨床醫學(四)', number: 17,
+    page: 1, y0: 98, y1: 297, x0: 25, x1: 572 },
+  { tag: 'tcm2_103100_q20', file: 'questions-tcm2.json', exam: 'tcm2', code: '103100', subject: '中醫臨床醫學(四)', number: 20,
+    page: 1, y0: 427, y1: 626, x0: 25, x1: 572 },
+  { tag: 'tcm2_103100_q46', file: 'questions-tcm2.json', exam: 'tcm2', code: '103100', subject: '中醫臨床醫學(四)', number: 46,
+    page: 3, y0: 606, y1: 778, x0: 25, x1: 572 },
+  { tag: 'tcm2_106030_q48', file: 'questions-tcm2.json', exam: 'tcm2', code: '106030', subject: '中醫臨床醫學(四)', number: 48,
+    page: 4, y0: 408, y1: 598, x0: 25, x1: 572 },
+  { tag: 'tcm2_106110_q48', file: 'questions-tcm2.json', exam: 'tcm2', code: '106110', subject: '中醫臨床醫學(四)', number: 48,
+    page: 3, y0: 189, y1: 350, x0: 25, x1: 572 },
+  { tag: 'tcm2_107030_q47', file: 'questions-tcm2.json', exam: 'tcm2', code: '107030', subject: '中醫臨床醫學(四)', number: 47,
+    page: 3, y0: 264, y1: 429, x0: 25, x1: 572 },
+  { tag: 'tcm2_108020_q46', file: 'questions-tcm2.json', exam: 'tcm2', code: '108020', subject: '中醫臨床醫學(四)', number: 46,
+    page: 3, y0: 250, y1: 413, x0: 25, x1: 572 },
+  { tag: 'tcm2_099010_q42', file: 'questions-tcm2.json', exam: 'tcm2', code: '099010', subject: '中醫臨床醫學(四)', number: 42,
+    page: 3, y0: 283, y1: 542, x0: 25, x1: 572 },
+
+  // medlab 臨床血液學：標籤是「圖①」「圖②」，印在每張抹片的左側。
+  { tag: 'medlab_103020_q34', file: 'questions-medlab.json', exam: 'medlab', code: '103020', subject: '臨床血液學與血庫學', number: 34,
+    page: 3, y0: 288, y1: 402, x0: 25, x1: 572 },
+  { tag: 'medlab_106020_q25', file: 'questions-medlab.json', exam: 'medlab', code: '106020', subject: '臨床血液學與血庫學', number: 25,
+    page: 2, y0: 253, y1: 361, x0: 25, x1: 572 },
+  // 這題的圖整組在下一頁的頁頂（p5 底只剩題幹最後一行），所以 y0 從 0 起算。
+  { tag: 'medlab_107020_q41', file: 'questions-medlab.json', exam: 'medlab', code: '107020', subject: '臨床血液學與血庫學', number: 41,
+    page: 6, y0: 0, y1: 100, x0: 20, x1: 578 },
+  { tag: 'medlab_110100_q14', file: 'questions-medlab.json', exam: 'medlab', code: '110100', subject: '臨床血液學與血庫學', number: 14,
+    page: 2, y0: 93, y1: 202, x0: 25, x1: 572 },
+
+  // 三張散布圖的**下半部**整個被切掉（X 軸、迴歸線、甲乙丙標籤都在 y>700）。
+  { tag: 'public-health_110180_q32', file: 'questions-public-health.json', exam: 'public-health', code: '110180', subject: '生物統計學', number: 32,
+    page: 6, y0: 576, y1: 741, x0: 25, x1: 572 },
+  { tag: 'pharma1_104090_q46', file: 'questions-pharma1.json', exam: 'pharma1', code: '104090', subject: '卷二', number: 46,
+    page: 5, y0: 112, y1: 248, x0: 25, x1: 572 },
+  // 099130 的 #35/#36/#37 是題組共用這張圖，檔名不變所以三題一起受益。
+  { tag: 'doctor2_099130_q35', file: 'questions-doctor2.json', exam: 'doctor2', code: '099130', subject: '醫學(五)', number: 35,
+    page: 4, y0: 147, y1: 346, x0: 25, x1: 572 },
+  // 大考中心的卷：原本反過來切太大，整頁（題幹＋選項＋頁碼）都進去了。
+  { tag: 'gsat_106_social_q49', file: 'questions-gsat.json', code: 'gsat_106', subject: '社會', number: 49,
+    pdf: '_tmp/ceec-pdf/gsat_106_social.pdf', page: 10, y0: 500, y1: 769, x0: 60, x1: 560 },
+
+  /*
+   * 不是切壞，是**整組掛錯圖**：這題問「小腦萎縮用頭皮針針刺下圖中何穴位」，
+   * 掛的卻是四張藥材照片（tcm2_102255_0..3），跟題目毫不相干。
+   * 原卷 p5 y=100~296 才是那張後頭部穴區圖，甲乙丙丁標籤齊全。
+   */
+  { tag: 'tcm2_102110_q50', file: 'questions-tcm2.json', exam: 'tcm2', code: '102110', subject: '中醫臨床醫學(四)', number: 50,
+    page: 5, y0: 100, y1: 296, x0: 25, x1: 572 },
+
+  /*
+   * 郵局外勤 114 年臺灣自然及人文地理。卷是**橫式 A3 雙欄**（頁寬 1190），
+   * 圖是向量畫的（文字層與 image block 都是空的），所以 extract-post-figures.js
+   * 回報「選項右邊沒有圖也沒有表」，兩題就這樣一直缺著：
+   *   #53 四張氣候圖 —— 題幹寫「下列甲~丁的氣候圖」，但題庫一張圖都沒有
+   *   #31 四張氣溫/雨量散布圖 —— 只切到其中一張，另外三張與標籤都不見了
+   * 標籤「甲 乙 丙 丁」排在圖的**上方**，所以 y0 要往上含到標籤那一列。
+   *
+   * PDF 走 extract-post-figures.js 那套快取（_tmp/_post-official-index.json 的
+   * url 取 md5）。快取不在就先跑那支把卷抓下來。
+   */
+  { tag: 'post-outdoor_post-114_q31', file: 'questions-post-outdoor.json', code: 'post-114', subject: '臺灣自然及人文地理', number: 31,
+    pdf: '_tmp/post-official-cache/292b5b8dd99123d9b3c19caee11312ab.pdf', page: 1, y0: 56, y1: 161, x0: 18, x1: 592 },
+  { tag: 'post-outdoor_post-114_q53', file: 'questions-post-outdoor.json', code: 'post-114', subject: '臺灣自然及人文地理', number: 53,
+    pdf: '_tmp/post-official-cache/292b5b8dd99123d9b3c19caee11312ab.pdf', page: 1, y0: 270, y1: 437, x0: 600, x1: 1185 },
+
+  /*
+   * 使用者回報（reports #973）：「題目異常」。治療球尺寸表被攤平塞進題幹，
+   * 變成「身高（公分）<153153-170171-191>191 球直徑（公分）45556575」——
+   * 數字全黏在一起（其實是 45／55／65／75），根本看不出哪個身高對哪顆球。
+   *
+   * crop-inline-tables.js 在這一卷認不出表格列：它用「x > 全卷眾數 + 18」當
+   * 判準，而這卷題幹續行在 x=54、表格在 x=55，只差 1pt，分不開。
+   * 答案 C 經官方答案卷核對無誤（全髖置換後髖屈曲不得超過 90 度，所以要選
+   * 大一號的球，不是照身高直接查表的 55）。
+   */
+  { tag: 'pt_114020_q12', file: 'questions-pt.json', exam: 'pt', code: '114020', subject: '神經疾病物理治療學', number: 12,
+    page: 2, y0: 437, y1: 490, x0: 45, x1: 310 },
 ];
 
 async function renderBand(buf, job) {
@@ -79,7 +168,22 @@ async function renderBand(buf, job) {
   // ⚠️ extract 之後一定要 toBuffer 再接下一步：sharp 的 stats()/trim() 不吃
   //    同一條 pipeline 上的 extract（見 reference_sharp_stats_trap）。
   const cropped = await sharp(png).extract(box).png().toBuffer();
-  return sharp(cropped).trim({ threshold: 12 }).png().toBuffer();
+  /*
+   * trim 只拿來**量邊界**，不直接拿它的輸出。
+   *
+   * trim 會把細筆畫連同背景一起削掉：tcm2 103100 #17 的標籤「甲乙丙丁」
+   * 是淡色細線，直接用 trim 的結果，左緣剛好少半個字 —— 那正是這批圖
+   * 本來就壞在「標籤被切掉」，再削一次等於白修。
+   * 所以量完邊界往外放 MARGIN，寧可多留白也不要碰到標籤。
+   */
+  const MARGIN = 4 * ZOOM;
+  const t = await sharp(cropped).trim({ threshold: 12 }).png().toBuffer({ resolveWithObject: true });
+  const ci = await sharp(cropped).metadata();
+  const left = Math.max(0, (t.info.trimOffsetLeft ? -t.info.trimOffsetLeft : 0) - MARGIN);
+  const top = Math.max(0, (t.info.trimOffsetTop ? -t.info.trimOffsetTop : 0) - MARGIN);
+  const width = Math.min(ci.width - left, t.info.width + MARGIN * 2);
+  const height = Math.min(ci.height - top, t.info.height + MARGIN * 2);
+  return sharp(cropped).extract({ left, top, width, height }).png().toBuffer();
 }
 
 (async () => {
@@ -98,19 +202,34 @@ async function renderBand(buf, job) {
   };
 
   for (const job of JOBS) {
+    if (ONLY && !job.tag.includes(ONLY)) continue;
     const raw = loadBank(job.file);
     const arr = Array.isArray(raw) ? raw : raw.questions;
     const sibs = arr.filter((q) => String(q.exam_code) === job.code && q.subject === job.subject);
     const q = sibs.find((x) => Number(x.number) === job.number);
     if (!q) { console.log(`SKIP ${job.tag} 題庫找不到這題`); continue; }
 
-    const paper = await identifyPaper({ exam: job.exam, code: job.code, subject: job.subject, siblings: sibs, broken: [q] });
-    if (!paper) { console.log(`SKIP ${job.tag} 認不出原卷`); continue; }
+    /*
+     * 不是考選部的卷（大考中心、郵局）就不經過 identifyPaper —— 那是考選部的
+     * postback 流程。這些 job 直接帶 pdf 路徑，走各自爬蟲的快取。
+     */
+    let buf, hitTxt = '';
+    if (job.pdf) {
+      const pp = path.join(DIR, job.pdf);
+      if (!fs.existsSync(pp)) { console.log(`SKIP ${job.tag} 找不到 ${job.pdf}，先跑 scrape-ceec.js 把卷抓下來`); continue; }
+      buf = fs.readFileSync(pp);
+      hitTxt = '（直接給卷）';
+    } else {
+      const paper = await identifyPaper({ exam: job.exam, code: job.code, subject: job.subject, siblings: sibs, broken: [q] });
+      if (!paper) { console.log(`SKIP ${job.tag} 認不出原卷`); continue; }
+      buf = paper.buf;
+      hitTxt = `命中率 ${(paper.hit * 100).toFixed(0)}%`;
+    }
 
-    const png = await renderBand(paper.buf, job);
+    const png = await renderBand(buf, job);
     const m = await sharp(png).metadata();
     fs.writeFileSync(path.join(OUT_DIR, job.tag + '.png'), png);
-    console.log(`CROP ${job.tag}  命中率 ${(paper.hit * 100).toFixed(0)}%  ${m.width}×${m.height}  舊圖 ${(q.images || []).length} 張`);
+    console.log(`CROP ${job.tag}  ${hitTxt}  ${m.width}×${m.height}  舊圖 ${(q.images || []).length} 張`);
     edits.push({ job, q, raw, png });
   }
 

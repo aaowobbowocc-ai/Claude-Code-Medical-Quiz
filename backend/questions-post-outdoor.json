@@ -11199,7 +11199,7 @@
       "subject_name": "臺灣自然及人文地理",
       "stage_id": 0,
       "number": 31,
-      "question": "【圖31】為宜蘭、玉山、澎湖、恆春四個氣象站的逐月觀測資料（非依序），下列哪一個氣象站所在縣市特徵為三面背山、一面向海且具有廣大沖積扇？ 甲 乙 丙 丁【圖31】",
+      "question": "【圖31】為宜蘭、玉山、澎湖、恆春四個氣象站的逐月觀測資料（非依序），下列哪一個氣象站所在縣市特徵為三面背山、一面向海且具有廣大沖積扇？",
       "options": {
         "A": "甲",
         "B": "乙",
@@ -11210,7 +11210,7 @@
       "explanation": "",
       "source": "svc.tabf.org.tw",
       "images": [
-        "/question-images/post-outdoor_114_geo_q31_fig.webp"
+        "/question-images/post-outdoor_post-114_q31_fig.webp"
       ]
     },
     {
@@ -11664,7 +11664,7 @@
       "subject_name": "臺灣自然及人文地理",
       "stage_id": 0,
       "number": 53,
-      "question": "下列甲~丁的氣候圖，請依臺中、高雄、基隆與澎湖的順序排列？甲 乙 丙 丁",
+      "question": "下列甲~丁的氣候圖，請依臺中、高雄、基隆與澎湖的順序排列？",
       "options": {
         "A": "甲丙乙丁",
         "B": "甲丁乙丙",
@@ -11673,7 +11673,10 @@
       },
       "answer": "C",
       "explanation": "",
-      "source": "svc.tabf.org.tw"
+      "source": "svc.tabf.org.tw",
+      "images": [
+        "/question-images/post-outdoor_post-114_q53_fig.webp"
+      ]
     },
     {
       "id": "post-outdoor-114-geo-54",

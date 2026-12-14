@@ -1,0 +1,195 @@
+#!/usr/bin/env node
+/**
+ * 圖上的文字黏在題幹尾端。
+ *
+ * 跟 rebuild-options-from-paper-geometry.js 同一個病根（圖上的小字與題目的
+ * 正文在 y 上交錯，解析器按 y 排序就串在一起），只是這次落在題幹不是選項：
+ *
+ *   tcm2 099010 卷四 #70
+ *     題庫：「圖中何者為小腸之募穴？ 中脘Zhongwan－ˇ甲氣海Qìhaiˇ乙丙丁」
+ *     原卷：「圖中何者為小腸之募穴？」  後面那整串是圖上標的穴位名與甲乙丙丁
+ *   tcm2 100140 卷四 #8
+ *     題庫：「下圖中何者為下脘穴？甲乙中脘丙氣海丁戊」
+ *
+ * 光看文字分不出來 —— 「①紗布固定 ②外敷如意金黃散」這種正常的項目清單
+ * 長得像，標籤佔比也差不多。**唯一乾淨的訊號是原卷的字高**：圖上的標注
+ * 比正文小一截。所以一律回原卷量。
+ *
+ * 守門：重建出來的題幹必須是題庫題幹的**前綴**（忽略空白）。也就是這支
+ * 只會把題幹**截短**，一個字都不會改寫；對不上前綴就不動，留給人看。
+ *
+ *   node scripts/strip-figure-text-from-stem.js [--exam=tcm2] [--apply]
+ */
+const fs = require('fs');
+const path = require('path');
+const { identifyPaper } = require('./lib/moex-one-question-rebuild');
+const { atomicWriteJson } = require('./lib/atomic-write');
+
+const DIR = path.join(__dirname, '..');
+const APPLY = process.argv.includes('--apply');
+const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').split('=')[1];
+const onlyExam = arg('exam');
+/*
+ * 「攤平表格」那一型（尾段是黏成一串的數字）**不自動修**，要用 --allow 指名。
+ *
+ * 理由：光看文字分不出能不能截。
+ *   pt 114020 #12   「身高（公分）<153153-170171-191>191 球直徑（公分）45556575」
+ *   pharma1 104020 #53「solubility（mg/mL） f u（%） P app… buffer 1 - 5 serum 1.5 10 5」
+ * 兩者結構一模一樣，但前者的表已經裁成圖（recrop-figure-bands.js）、後者的圖
+ * 只是抑制區示意圖 A/B，那張數據表**只存在題幹文字裡** —— 截掉就沒人答得出來。
+ * 「有圖」不等於「那段文字在圖裡」，所以這一型一律要先看過圖再指名。
+ * dental2 113090 #25 更明顯：1~5 是五個臨床狀況的編號（選項寫「僅134」「僅245」），
+ * 而那題的圖是**五張分開存的照片**，截掉標籤就分不出哪張是哪個狀況。
+ */
+const ALLOW = new Set(((arg('allow') || '').split(',').map((x) => x.trim()).filter(Boolean)));
+
+const MARK_CHARS = '①-⑳甲乙丙丁戊己庚辛壬癸';
+const nz = (s) => String(s == null ? '' : s).replace(/[\s\uE000-\uF8FF]/g, '');
+const norm = (s) => String(s == null ? '' : s).normalize('NFKC').replace(/[\s\uE000-\uF8FF]/g, '');
+
+/** 四格選項每一格都只是一個標籤字 —— 這才是「圖示四選一」。 */
+const OPTS_ALL_MARKS = (q) => {
+  const v = Object.values(q.options || {}).map(nz);
+  return v.length >= 3 && v.every((x) => x.length === 1 && MARK_CHARS.includes(x));
+};
+
+async function pageLines(buf) {
+  const mupdf = await import('mupdf');
+  const doc = mupdf.Document.openDocument(buf, 'application/pdf');
+  const out = [];
+  for (let p = 0; p < doc.countPages(); p++) {
+    const page = doc.loadPage(p);
+    const st = JSON.parse(page.toStructuredText('preserve-whitespace').asJSON());
+    const L = [];
+    for (const b of st.blocks || []) for (const l of b.lines || []) {
+      const t = (l.text || '').replace(/\s+/g, ' ').trim();
+      if (t) L.push({ t, x: l.bbox.x, y: l.bbox.y, h: l.bbox.h });
+    }
+    L.sort((a, b) => a.y - b.y || a.x - b.x);
+    out.push(L);
+  }
+  return out;
+}
+
+(async () => {
+  const files = fs.readdirSync(DIR)
+    .filter((f) => /^questions.*\.json$/.test(f) && !/\.bak|\.tmp/.test(f)).sort();
+  let fixed = 0; const skips = [];
+
+  for (const f of files) {
+    if (onlyExam && !f.includes(onlyExam)) continue;
+    let raw;
+    try { raw = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { continue; }
+    const arr = Array.isArray(raw) ? raw : raw.questions;
+    if (!Array.isArray(arr)) continue;
+    let dirty = 0;
+
+    for (const q of arr) {
+      const segs = String(q.question == null ? '' : q.question).split('\n\n');
+      const stem = segs[0].trim();
+      const cut = Math.max(stem.lastIndexOf('？'), stem.lastIndexOf('?'));
+      if (cut < 0 || cut === stem.length - 1) continue;             // 問號就在結尾＝乾淨
+      const tailSeg = stem.slice(cut + 1).trim();
+      /*
+       * 尾段要長得像「圖上的東西」：要味帶著項目標籤（甲乙丙丁／①②③④），
+       * 要味是被攝平的表格——標誌是數字黏成一串，因為格與格之間的
+       * 空白在文字層裡不存在：pt 114020 #12 的「球直徑（公分）45556575」
+       * 其實是 45／55／65／75 四格（使用者回報 reports #973）。
+       */
+      const looksLikeFlatTable = /\d{4,}/.test(tailSeg.replace(/\s/g, ''));
+      /*
+       * 兩種候選：
+       *   (1) 選項每格都是單一標籤（圖示四選一）且尾段帶標籤 —— 圖上的標註
+       *   (2) 尾段是被攝平的表格（數字黏成一串）—— 選項长什麼樣都有可能
+       * 兩種都要過後面那三道闘：有圖、原卷重建是前綴、截完收在句末標點。
+       */
+      const byMarks = OPTS_ALL_MARKS(q) && new RegExp(`[${MARK_CHARS}]`).test(tailSeg);
+      if (!tailSeg || !(byMarks || looksLikeFlatTable)) continue;
+      const myTag = `${q.exam_code}#${q.number}`;
+      if (!byMarks && !ALLOW.has(myTag)) {
+        if (!process.argv.includes('--quiet')) console.log(`HOLD ${f.replace(/^questions-?|\.json$/g, '')} ${myTag} ${q.subject}｜攤平表格型，要先看過圖確認表在圖裡，再用 --allow=${myTag}`);
+        continue;
+      }
+      /*
+       * 這題必須真的有圖（或題幹自己說了「圖」）。因為要有圖，
+       * 圖上的字才會跑進題幹。沒圖的時候尾端那段往往是題目本身的資料：
+       * railway-transport 101080 公民與英文 #19 「下表是她試賣期間四種麵包的
+       * 銷售情形」，尾端就是那張表（甲 1200 個、成本 5、售價 15…）——
+       * 排版雖醜但資料是齊的，截掉這題就沒人答得出來了。
+       */
+      const hasImg = Array.isArray(q.images) && q.images.length > 0;
+      if (!hasImg && !/圖/.test(stem.slice(0, cut + 1))) continue;
+
+      const tag = `${f.replace(/^questions-?|\.json$/g, '') || 'doctor1'} ${q.exam_code} ${q.subject} #${q.number}`;
+      const sibs = arr.filter((x) => String(x.exam_code) === String(q.exam_code) && x.subject === q.subject);
+      let paper;
+      try { paper = await identifyPaper({ exam: f.replace(/^questions-?|\.json$/g, ''), code: String(q.exam_code), subject: q.subject, siblings: sibs, broken: [q] }); } catch { paper = null; }
+      if (!paper) { skips.push(`${tag} 認不出原卷`); continue; }
+
+      const pages = await pageLines(paper.buf);
+      /*
+       * 拿題幹去卷上定位時，**只能用問號以前那段**。
+       * 用整句的前 12 字會把殘渣一起拿去比——tcm2 100140 #8 的
+       * 「下圖中何者為下脫穴？甲乙」正好吃到「甲乙」，卷上那行沒有這兩字，
+       * 於是整題報「卷上找不到題幹」。
+       */
+      const key = norm(stem.slice(0, cut + 1)).slice(0, 12);
+      let hit = null;
+      for (const L of pages) {
+        const i = L.findIndex((l) => norm(l.t).includes(key));
+        if (i >= 0) { hit = { L, i }; break; }
+      }
+      if (!hit) { skips.push(`${tag} 卷上找不到題幹`); continue; }
+      const { L, i } = hit;
+      const stemH = L[i].h, stemX = L[i].x;
+
+      // 題幹＝從這行起、字高與縮排都相當的連續行；字一變小就是圖上的標注了
+      const parts = [L[i].t.trim()];
+      /*
+       * 收到**句末標點就停**。題幹一定以問號（或句號）收尾，後面那幾列
+       * 就是表格或圖上的標註。光用字高跟縮排分不出來——pt 114020 這一卷
+       * 題幹續行在 x=54、表格在 x=55，字高都是 10，crop-inline-tables.js
+       * 就是卡在這裡。
+       */
+      if (/[？?。！!：:]$/.test(nz(L[i].t))) { /* 題幹只有一行 */ }
+      else for (let k = i + 1; k < L.length; k++) {
+        const l = L[k];
+        if (/^\d{1,3}$/.test(l.t.trim()) && l.x < stemX - 8) break;
+        if (Math.abs(l.h - stemH) > 2) continue;
+        if (l.x < stemX - 2 || l.x > stemX + 24) continue;
+        const t = nz(l.t);
+        if (t.length === 1 && MARK_CHARS.includes(t)) break;         // 到選項了
+        parts.push(l.t.trim());
+        if (/[？?。！!：:]$/.test(t)) break;                          // 題幹收尾了
+      }
+      // 有些卷的題號與題幹是同一個 run（「12.王爺爺身高165公分…」），要先剝掉
+      const rebuilt = parts.join('').replace(/^\s*\d{1,3}\s*[.．、]?\s*/, '');
+
+      // 守門：只准截短，不准改字
+      if (!norm(stem).startsWith(norm(rebuilt)) || norm(rebuilt).length < 8) {
+        skips.push(`${tag} 原卷重建出「${rebuilt.slice(0, 30)}」對不上題庫前綴，不動`);
+        continue;
+      }
+      if (norm(rebuilt).length >= norm(stem).length) continue;        // 本來就一樣長
+
+      // 截到原卷那個長度，但保留題庫原本的字（空白排版可能不同）
+      let keep = stem.length;
+      while (keep > 0 && norm(stem.slice(0, keep)).length > norm(rebuilt).length) keep--;
+      const newStem = stem.slice(0, keep).trim();
+      if (!/[？?。！!：:]$/.test(newStem)) {
+        skips.push(`${tag} 截完收在「${newStem.slice(-14)}」，不是句末，不動`);
+        continue;
+      }
+
+      console.log(`FIX  ${tag}`);
+      console.log(`     before: ${stem.slice(-52)}`);
+      console.log(`     after : ${newStem.slice(-52)}`);
+      if (APPLY) { q.question = [newStem, ...segs.slice(1)].join('\n\n'); dirty++; }
+      fixed++;
+    }
+    if (APPLY && dirty) { atomicWriteJson(path.join(DIR, f), raw); console.log(`→ ${f} 寫回 ${dirty} 題`); }
+  }
+
+  console.log(`\n可修 ${fixed} 題${APPLY ? '（已寫入）' : '（dry-run）'}`);
+  if (skips.length) { console.log(`不動 ${skips.length} 題：`); skips.forEach((s) => console.log('  ' + s)); }
+})().catch((e) => { console.error(e); process.exit(1); });

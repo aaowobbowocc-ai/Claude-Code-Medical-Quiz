@@ -42,6 +42,14 @@ const onlyExam = arg('exam');
  * 而那題的圖是**五張分開存的照片**，截掉標籤就分不出哪張是哪個狀況。
  */
 const ALLOW = new Set(((arg('allow') || '').split(',').map((x) => x.trim()).filter(Boolean)));
+/*
+ * --probe：攤平表格型照樣往下走完後面那三道閘（有圖／原卷重建是前綴／截完
+ * 收在句末標點），但**只報告不寫入**，用來盤點「這一型到底有幾題是真的修得動的」。
+ * HOLD 清單有 243 筆，其中絕大多數後面的閘本來就會擋下來；沒有這個開關會
+ * 誤以為有 243 題待人工看圖。--probe 不能跟 --apply 併用。
+ */
+const PROBE = process.argv.includes('--probe');
+if (PROBE && APPLY) { console.error('--probe 不能跟 --apply 一起用'); process.exit(1); }
 
 const MARK_CHARS = '①-⑳甲乙丙丁戊己庚辛壬癸';
 const nz = (s) => String(s == null ? '' : s).replace(/[\s\uE000-\uF8FF]/g, '');
@@ -106,7 +114,7 @@ async function pageLines(buf) {
       const byMarks = OPTS_ALL_MARKS(q) && new RegExp(`[${MARK_CHARS}]`).test(tailSeg);
       if (!tailSeg || !(byMarks || looksLikeFlatTable)) continue;
       const myTag = `${q.exam_code}#${q.number}`;
-      if (!byMarks && !ALLOW.has(myTag)) {
+      if (!byMarks && !ALLOW.has(myTag) && !PROBE) {
         if (!process.argv.includes('--quiet')) console.log(`HOLD ${f.replace(/^questions-?|\.json$/g, '')} ${myTag} ${q.subject}｜攤平表格型，要先看過圖確認表在圖裡，再用 --allow=${myTag}`);
         continue;
       }
@@ -181,7 +189,7 @@ async function pageLines(buf) {
         continue;
       }
 
-      console.log(`FIX  ${tag}`);
+      console.log(`${PROBE && !byMarks ? 'PROBE' : 'FIX  '} ${tag}`);
       console.log(`     before: ${stem.slice(-52)}`);
       console.log(`     after : ${newStem.slice(-52)}`);
       if (APPLY) { q.question = [newStem, ...segs.slice(1)].join('\n\n'); dirty++; }

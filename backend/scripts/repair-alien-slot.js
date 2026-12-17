@@ -44,10 +44,20 @@ const body = (q) => {
     if (!arr) continue;
 
     // 同 exam_code + 同題號、跨科目、題幹相同
+    /*
+     * ⚠️ 題幹短於 12 字的**不能整組跳過**。「下列敘述何者錯誤？」扣掉標點只有
+     * 9 個字，於是 doctor2 111080 醫學(五) #57（裝著同場次醫學(三) #57 的
+     * 代謝症候群題）整組被略過，一路漏到使用者回報才發現（reports #974）；
+     * dental2 100020 卷四 #14 也是同一個漏法。
+     * 短題幹改成把四格選項一起算進簽章 —— 題幹短的時候，選項才是指紋。
+     */
     const groups = {};
     for (const q of arr) {
-      const k = q.exam_code + '|' + q.number + '|' + cmp(body(q)).slice(0, 40);
-      if (cmp(body(q)).length < 12) continue;
+      const stemKey = cmp(body(q));
+      const optKey = Object.values(q.options || {}).map((o) => cmp(o)).join('|');
+      if (stemKey.length < 12 && optKey.length < 24) continue;
+      const k = q.exam_code + '|' + q.number + '|'
+        + (stemKey.length >= 12 ? stemKey.slice(0, 40) : stemKey + '||' + optKey);
       (groups[k] = groups[k] || []).push(q);
     }
     const suspects = [];
@@ -75,9 +85,16 @@ const body = (q) => {
       if (!p) { console.log(`  ⊘ ${tag}：認不出是哪張卷`); skip++; continue; }
       const src = p.off.get(+q.number) || p.off.get(String(q.number));
       const k = cmp(body(q)).slice(0, 14);
-      if (src && cmp(src.stem || '').includes(k)) { console.log(`  ○ ${tag}：對得上自己的卷（這一格是真的）`); continue; }
+      /*
+       * 短題幹拿去比「這一格是不是真的」會假陽性（整卷可能好幾題都叫
+       * 「下列敘述何者錯誤？」），所以題幹短的時候要連第一格選項一起比。
+       */
+      const o1 = cmp(Object.values(q.options || {})[0] || '').slice(0, 14);
+      const isSame = (stem, opts) => cmp(stem || '').includes(k)
+        && (k.length >= 12 || !o1 || cmp((opts && opts[0]) || '').includes(o1));
+      if (src && isSame(src.stem, src.options)) { console.log(`  ○ ${tag}：對得上自己的卷（這一格是真的）`); continue; }
 
-      const r = rebuildOne(p, q, (stem) => (cmp(stem).includes(k) ? '重解出來還是同一題' : null));
+      const r = rebuildOne(p, q, (stem, o) => (isSame(stem, ['A', 'B', 'C', 'D'].map((x) => o[x])) ? '重解出來還是同一題' : null));
       if (!r.ok) { console.log(`  ⊘ ${tag}：${r.reason}`); skip++; continue; }
       console.log(`  ✓ ${tag}（認卷命中率 ${(p.hit * 100).toFixed(0)}%）`);
       console.log(`      舊 ${body(q).replace(/\s+/g, ' ').slice(0, 56)}  ans=${q.answer}`);

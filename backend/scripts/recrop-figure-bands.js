@@ -45,6 +45,39 @@ const PAD = 1;           // 上下各留一點，免得標籤的邊被削掉
  * 取法：y0 = 題幹最後一行的 (y + h)，y1 = 選項第一行的 y。
  */
 const JOBS = [
+  /*
+   * 以下這批是「攤平表格／圖上標籤黏進題幹」那一型（strip-figure-text-from-stem.js
+   * 的 --probe 清單）。回原卷一題一題看過才發現：題幹裡那串亂碼確實是圖上的字，
+   * 但**現存的圖本身就把那些字切掉了**（座標軸、刻度、標號）。
+   * 所以順序是：先把圖重切到含標籤，再清題幹，不能倒過來。
+   */
+  { tag: 'speech-therapist_101110_q5', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '101110', subject: '基礎言語科學', number: 5,
+    page: 0, y0: 516, y1: 694, x0: 200, x1: 395 },          // 橫膈膜圖的 1~5 原本整圈被切在框外
+  { tag: 'speech-therapist_099130_q11', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '099130', subject: '基礎言語科學', number: 11,
+    page: 1, y0: 137, y1: 254, x0: 128, x1: 468 },
+  { tag: 'speech-therapist_099130_q12', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '099130', subject: '基礎言語科學', number: 12,
+    page: 1, y0: 297, y1: 418, x0: 135, x1: 458 },
+  { tag: 'medlab_099010_q18', file: 'questions-medlab.json', exam: 'medlab', code: '099010', subject: '臨床生理學與病理學', number: 18,
+    page: 1, y0: 523, y1: 697, x0: 175, x1: 420 },          // 流量-容積環，橫軸「容積(L)」原本被切掉
+  { tag: 'pharma1_099010_q75', file: 'questions-pharma1.json', exam: 'pharma1', code: '099010', subject: '卷三', number: 75,
+    page: 6, y0: 305, y1: 470, x0: 185, x1: 420 },          // 橫軸 -20~80 與「Css (mg/L)」原本被切掉
+  { tag: 'pharma1_101030_q34', file: 'questions-pharma1.json', exam: 'pharma1', code: '101030', subject: '卷二', number: 34,
+    page: 2, y0: 524, y1: 618, x0: 112, x1: 475 },          // 這題本來一張圖都沒有，三個結構式只剩題幹裡的亂碼
+  { tag: 'audiologist_099130_q67', file: 'questions-audiologist.json', exam: 'audiologist', code: '099130', subject: '行為聽力學', number: 67,
+    page: 9, y0: 330, y1: 600, x0: 150, x1: 440 },          // 上緣的 Frequency 列與下緣的 Plateau 列原本都在框外
+  /*
+   * 五個臨床狀況是五張分開印的照片，圈號 ①~⑤ 印在每張的左邊，而 ① 還在上一頁的頁底。
+   * 原本五張都把圈號切在框外，使用者看到五張一模一樣的上顎照片卻分不出誰是誰
+   * （選項是「僅②④⑤」）。
+   */
+  { tag: 'dental2_113090_q25', file: 'questions-dental2.json', exam: 'dental2', code: '113090', subject: '卷三', number: 25,
+    bands: [
+      { page: 4, y0: 612, y1: 697, x0: 45, x1: 175 },
+      { page: 5, y0: 26, y1: 152, x0: 45, x1: 230 },
+      { page: 5, y0: 152, y1: 250, x0: 45, x1: 230 },
+      { page: 5, y0: 250, y1: 348, x0: 45, x1: 230 },
+      { page: 5, y0: 348, y1: 468, x0: 45, x1: 230 },
+    ] },
   { tag: 'ot_107100_q46', file: 'questions-ot.json', exam: 'ot', code: '107100', subject: '生理疾病職能治療學', number: 46,
     page: 6, y0: 532, y1: 688, x0: 25, x1: 572 },
   { tag: 'rt_108030_q67', file: 'questions-rt.json', exam: 'rt', code: '108030', subject: '呼吸疾病學', number: 67,
@@ -150,18 +183,18 @@ const JOBS = [
     page: 2, y0: 437, y1: 490, x0: 45, x1: 310 },
 ];
 
-async function renderBand(buf, job) {
+async function renderBand(buf, band) {
   const mupdf = await import('mupdf');
   const doc = mupdf.Document.openDocument(buf, 'application/pdf');
-  const page = doc.loadPage(job.page);
+  const page = doc.loadPage(band.page);
   const pix = page.toPixmap(mupdf.Matrix.scale(ZOOM, ZOOM), mupdf.ColorSpace.DeviceRGB, false, true);
   const png = Buffer.from(pix.asPNG());
   const meta = await sharp(png).metadata();
   const box = {
-    left: Math.max(0, Math.round(job.x0 * ZOOM)),
-    top: Math.max(0, Math.round((job.y0 - PAD) * ZOOM)),
-    width: Math.min(meta.width, Math.round((job.x1 - job.x0) * ZOOM)),
-    height: Math.round((job.y1 - job.y0 + PAD * 2) * ZOOM),
+    left: Math.max(0, Math.round(band.x0 * ZOOM)),
+    top: Math.max(0, Math.round((band.y0 - PAD) * ZOOM)),
+    width: Math.min(meta.width, Math.round((band.x1 - band.x0) * ZOOM)),
+    height: Math.round((band.y1 - band.y0 + PAD * 2) * ZOOM),
   };
   box.width = Math.min(box.width, meta.width - box.left);
   box.height = Math.min(box.height, meta.height - box.top);
@@ -226,22 +259,37 @@ async function renderBand(buf, job) {
       hitTxt = `命中率 ${(paper.hit * 100).toFixed(0)}%`;
     }
 
-    const png = await renderBand(buf, job);
-    const m = await sharp(png).metadata();
-    fs.writeFileSync(path.join(OUT_DIR, job.tag + '.png'), png);
-    console.log(`CROP ${job.tag}  ${hitTxt}  ${m.width}×${m.height}  舊圖 ${(q.images || []).length} 張`);
-    edits.push({ job, q, raw, png });
+    /*
+     * 一題可以有好幾張圖：dental2 113090 卷三 #25 的五個臨床狀況是五張分開
+     * 印的照片，各自左邊配一個圈號（①~⑤），而且 ① 在上一頁的頁底。
+     * 這種的用 bands: [...]，每一段切一張，題庫的 images 依序換成這幾張。
+     */
+    const bands = job.bands || [{ page: job.page, y0: job.y0, y1: job.y1, x0: job.x0, x1: job.x1 }];
+    const pngs = [];
+    for (const band of bands) pngs.push(await renderBand(buf, band));
+    const sizes = [];
+    for (let i = 0; i < pngs.length; i++) {
+      const m = await sharp(pngs[i]).metadata();
+      sizes.push(`${m.width}×${m.height}`);
+      fs.writeFileSync(path.join(OUT_DIR, job.tag + (pngs.length > 1 ? `_${i + 1}` : '') + '.png'), pngs[i]);
+    }
+    console.log(`CROP ${job.tag}  ${hitTxt}  ${sizes.join(' ')}  舊圖 ${(q.images || []).length} 張`);
+    edits.push({ job, q, raw, pngs });
   }
 
   if (!APPLY) { console.log(`\n切了 ${edits.length} 張到 _tmp/recrop/（dry-run，加 --apply 才會換掉題庫的圖）`); return; }
 
   const byFile = new Map();
   for (const e of edits) {
-    const rel = `/question-images/${e.job.tag}_fig.webp`;
-    await sharp(e.png).webp({ quality: 92 }).toFile(path.join(IMG_DIR, path.basename(rel)));
+    const rels = [];
+    for (let i = 0; i < e.pngs.length; i++) {
+      const rel = `/question-images/${e.job.tag}_fig${e.pngs.length > 1 ? i + 1 : ''}.webp`;
+      await sharp(e.pngs[i]).webp({ quality: 92 }).toFile(path.join(IMG_DIR, path.basename(rel)));
+      rels.push(rel);
+    }
     const old = e.q.images || [];
-    e.q.images = [rel];
-    console.log(`→ ${e.job.tag}: ${old.length} 張 → ${rel}`);
+    e.q.images = rels;
+    console.log(`→ ${e.job.tag}: ${old.length} 張 → ${rels.join(' ')}`);
     byFile.set(e.job.file, e.raw);
   }
   for (const [f, raw] of byFile) {

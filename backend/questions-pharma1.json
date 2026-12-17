@@ -12168,7 +12168,7 @@
       "subject_name": "藥物分析",
       "stage_id": 3,
       "number": 34,
-      "question": "以silica gel TLC片分析下圖3個NSAIDs，並以chloroform/acetone（4:1）為移動相，則其Rf值由小到大的順序應為何？H 3 C CH COOH COOH CH 2 COOH Cl NH NH Cl H C CH CH CH(CH ) 3 3 2 3 2 diclofenac mefenamic acid ibuprofen",
+      "question": "以silica gel TLC片分析下圖3個NSAIDs，並以chloroform/acetone（4:1）為移動相，則其Rf值由小到大的順序應為何？",
       "options": {
         "A": "diclofenac/mefenamic acid/ibuprofen",
         "B": "diclofenac/ibuprofen/mefenamic acid",
@@ -12178,7 +12178,10 @@
       "answer": "A",
       "explanation": "",
       "image_url": "/question-images/pharma1_101030_q34_patrol.webp",
-      "no_image_in_source": true
+      "no_image_in_source": true,
+      "images": [
+        "/question-images/pharma1_101030_q34_fig.webp"
+      ]
     },
     {
       "id": 115021505,
@@ -131170,10 +131173,10 @@
       "number": 63,
       "question": "已知下列藥品皆符合一室模式一階次吸收之藥動學特性,且於口服劑量500 mg以下時皆近乎完全吸收。在投 與速放劑型且無遲滯時間的情況下,下列何組達最高血中濃度的時間(tmax)相同?",
       "options": {
-        "A": "12",
-        "B": "23",
-        "C": "34",
-        "D": "14"
+        "A": "①②",
+        "B": "②③",
+        "C": "③④",
+        "D": "①④"
       },
       "answer": "A",
       "images": [
@@ -140673,10 +140676,10 @@
       "number": 71,
       "question": "依下列圖形,何者可判定該藥品具有非線性藥動學的特性?",
       "options": {
-        "A": "僅13",
-        "B": "23",
-        "C": "僅14",
-        "D": "134"
+        "A": "僅①③",
+        "B": "②③",
+        "C": "僅①④",
+        "D": "①③④"
       },
       "answer": "A",
       "images": [
@@ -159152,7 +159155,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 75,
-      "question": "已知某藥在體內之排除可用Michaelis-Menten 動力學描述，而其給藥速率R（mg/hr）與穩定狀態血中濃度Css（mg/L）間之關係可以下圖方式表示。請問此藥在體內之最大排除速率Vmax（mg/hr）為何？ 32.52Css/R (hr/L)1.510.50020406080-20Css (mg/L)",
+      "question": "已知某藥在體內之排除可用Michaelis-Menten 動力學描述，而其給藥速率R（mg/hr）與穩定狀態血中濃度Css（mg/L）間之關係可以下圖方式表示。請問此藥在體內之最大排除速率Vmax（mg/hr）為何？",
       "options": {
         "A": "20",
         "B": "40",
@@ -159162,7 +159165,7 @@
       "answer": "B",
       "explanation": "",
       "images": [
-        "/question-images/pharma1_099010_p400_q75_fig.webp"
+        "/question-images/pharma1_099010_q75_fig.webp"
       ]
     },
     {

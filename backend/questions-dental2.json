@@ -5189,12 +5189,12 @@
       "subject_name": "卷四",
       "stage_id": 0,
       "number": 14,
-      "question": "下列敘述何者錯誤?",
+      "question": "手骨之骨化程度可以用來評估骨齡；圖1， 2， 3，依骨齡自年幼排至年長之順序為何？",
       "options": {
-        "A": "縫合皮瓣時,縫線應先穿過可動組織",
-        "B": "縫線與傷口邊緣的組織距離最少應為3毫米",
-        "C": "口內縫線應於術後5-7日後拆除,以免增加感染機會",
-        "D": "傷口切斷神經後,施行神經吻合術,其再生速率每日可長3~5毫米"
+        "A": "1，2，3",
+        "B": "3，2，1",
+        "C": "2，3，1",
+        "D": "2，1，3"
       },
       "answer": "C",
       "explanation": "",
@@ -175748,10 +175748,10 @@
       "number": 45,
       "question": "對於附圖的骨折說明,何者最適當?1compound fracture 2complex fracture 3simple fracture",
       "options": {
-        "A": "僅1",
-        "B": "12",
-        "C": "13",
-        "D": "23"
+        "A": "僅①",
+        "B": "①②",
+        "C": "①③",
+        "D": "②③"
       },
       "answer": "B",
       "images": [
@@ -177367,10 +177367,10 @@
       "number": 42,
       "question": "5歲半兒童上顎門齒因為齲齒而缺失(如下圖),下列敘述何者錯誤?1需要製作空間維持器 2需要製作 固定或活動式義齒(fixed or removable prosthetic appliance) 3需要哈立固定器給予治療(Hawley appliance)",
       "options": {
-        "A": "僅1",
-        "B": "僅12",
-        "C": "僅23",
-        "D": "123"
+        "A": "僅①",
+        "B": "僅①②",
+        "C": "僅②③",
+        "D": "①②③"
       },
       "answer": "D",
       "images": [
@@ -177957,20 +177957,20 @@
       "subject_name": "活動補綴",
       "stage_id": 10,
       "number": 25,
-      "question": "下列那些臨床狀況一定需要間接固位體(indirect retainer)? 1 2 3 4 5",
+      "question": "下列那些臨床狀況一定需要間接固位體(indirect retainer)?",
       "options": {
-        "A": "12345",
-        "B": "僅134",
-        "C": "僅235",
-        "D": "僅245"
+        "A": "①②③④⑤",
+        "B": "僅①③④",
+        "C": "僅②③⑤",
+        "D": "僅②④⑤"
       },
       "answer": "D",
       "images": [
-        "/question-images/dental2_113090_2_25_0.webp",
-        "/question-images/dental2_113090_2_25_1.webp",
-        "/question-images/dental2_113090_2_25_2.webp",
-        "/question-images/dental2_113090_2_25_3.webp",
-        "/question-images/dental2_113090_2_25_4.webp"
+        "/question-images/dental2_113090_q25_fig1.webp",
+        "/question-images/dental2_113090_q25_fig2.webp",
+        "/question-images/dental2_113090_q25_fig3.webp",
+        "/question-images/dental2_113090_q25_fig4.webp",
+        "/question-images/dental2_113090_q25_fig5.webp"
       ]
     },
     {
@@ -183512,10 +183512,10 @@
       "number": 40,
       "question": "3 歲男童半夜時常驚醒、母親多以親餵母乳安撫;一天多次吃巧克力當點心;因牙痛拍攝放射性影像如圖 示,下列敘述何者正確?1上顎門齒可考慮直接覆髓術(direct pulp capping) 2上顎門齒可評估裝置樹 脂牙冠(strip crown)或預製型二氧化鋯牙冠(prefabricated zirconia crown) 3屬於嚴重早發性齲齒 (severe early childhood caries),應改變點心的種類 4母奶成分天然不易造成齲齒,不必強行戒除或 改變哺乳習慣",
       "options": {
-        "A": "134",
-        "B": "123",
-        "C": "僅24",
-        "D": "僅23"
+        "A": "①③④",
+        "B": "①②③",
+        "C": "僅②④",
+        "D": "僅②③"
       },
       "answer": "B",
       "images": [
@@ -194257,10 +194257,10 @@
       "number": 44,
       "question": "圖中箭頭所指的骨折,下列何者正確?1favorable fracture 2unfavorable fracture 3容易錯位 4 不容易錯位",
       "options": {
-        "A": "24",
-        "B": "13",
-        "C": "14",
-        "D": "23"
+        "A": "②④",
+        "B": "①③",
+        "C": "①④",
+        "D": "②③"
       },
       "answer": "C",
       "images": [
@@ -195523,10 +195523,10 @@
       "number": 14,
       "question": "下列何種上顎裝置可用來改善下圖之齒性前牙錯咬(dental anterior crossbite)?1活動矯正裝置 (removable appliance) 2南西氏裝置(Nance appliance) 3固定矯正裝置(fixed appliance) 4舌 側弓矯正裝置(lingual arch appliance)",
       "options": {
-        "A": "僅13",
-        "B": "僅24",
-        "C": "僅134",
-        "D": "1234"
+        "A": "僅①③",
+        "B": "僅②④",
+        "C": "僅①③④",
+        "D": "①②③④"
       },
       "answer": "C",
       "images": [
@@ -196764,10 +196764,10 @@
       "number": 39,
       "question": "依下圖牙齒分布狀況,屬可撤式局部義齒甘迺迪分類系統(Kennedy classification System)何分類?1 Kennedy class II 2Kennedy class IV 3modification 3 4modification 2",
       "options": {
-        "A": "13",
-        "B": "14",
-        "C": "23",
-        "D": "24"
+        "A": "①③",
+        "B": "①④",
+        "C": "②③",
+        "D": "②④"
       },
       "answer": "B",
       "images": [

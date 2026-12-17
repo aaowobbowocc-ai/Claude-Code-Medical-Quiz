@@ -4725,10 +4725,10 @@
     "number": 46,
     "question": "聽性腦幹反應(ABR)的電位很小,容易受到雜訊干擾。下列那些方法或措施可用來降低雜訊得到較好的訊號?①利用差分放大(differential amplification) ②使用帶通濾波(bandpass filtering) ③平均加算結果(averaging) ④ 以 sensitivity setting 排除含有過大干擾波之樣本進入平均加算",
     "options": {
-      "A": "3",
-      "B": "23",
-      "C": "123",
-      "D": "1234"
+      "A": "③",
+      "B": "②③",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "D",
     "explanation": "",
@@ -5022,10 +5022,10 @@
     "number": 59,
     "question": "下列那些聽力檢查法,在新生兒聽力篩檢(newborn screening)沒有在建議使用之列?①聽覺穩態反應(auditory steady-state response, ASSR) ② 自動聽性腦幹反應(automated ABR) ③鼓室圖篩檢(acoustic immittance) ④視覺加強聽力檢測(visual reinforcement audiometry, VRA)",
     "options": {
-      "A": "13",
-      "B": "34",
-      "C": "134",
-      "D": "1234"
+      "A": "①③",
+      "B": "③④",
+      "C": "①③④",
+      "D": "①②③④"
     },
     "answer": "C",
     "explanation": "",
@@ -5136,10 +5136,10 @@
     "number": 64,
     "question": "目前誘發性耳聲傳射檢查(evoked otoacoustic emissions, EOAE)的臨床應用包括下列何者?①聽神經瘤(vestibular schwannoma)手術前評估與手術方式決定 ②評估耳毒性(ototoxicity) ③ 聽神經病變的鑑別診斷(differential diagnosis of auditory neuropathy) ④評估噪音傷害(noise exposure)",
     "options": {
-      "A": "24",
-      "B": "13",
-      "C": "234",
-      "D": "1234"
+      "A": "②④",
+      "B": "①③",
+      "C": "②③④",
+      "D": "①②③④"
     },
     "answer": "D",
     "explanation": "",
@@ -24808,10 +24808,10 @@
     "number": 37,
     "question": "主控耳咽管張閉的兩條肌肉,其神經支配包括:①聽神經 ②顏面神經 ③迷走神經 ④三叉神經",
     "options": {
-      "A": "13",
-      "B": "34",
-      "C": "24",
-      "D": "12"
+      "A": "①③",
+      "B": "③④",
+      "C": "②④",
+      "D": "①②"
     },
     "answer": "B",
     "explanation": "",
@@ -41488,10 +41488,10 @@
     "number": 41,
     "question": "有關老年聽覺處理(auditory processing)的特徵,下列何者正確?①聲音聲學特性區辨差 ②時間壓縮後的語音理解佳 ③頻率過濾後的語音理解佳 ④雙耳競訊能力差",
     "options": {
-      "A": "14",
-      "B": "23",
-      "C": "123",
-      "D": "1234"
+      "A": "①④",
+      "B": "②③",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "A",
     "explanation": "",
@@ -44300,10 +44300,10 @@
     "number": 2,
     "question": "純音可從①頻率 ②振幅 ③相位 ④長度等特性來描述,而在呈現純音聽閾值時的特性為那些?",
     "options": {
-      "A": "12",
-      "B": "13",
-      "C": "23",
-      "D": "34"
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "③④"
     },
     "answer": "A",
     "explanation": "",
@@ -44321,10 +44321,10 @@
     "number": 3,
     "question": "完整敘述個案純音聽力圖,應該包括下列那些要素?①單耳 ②雙耳 ③損失程度 ④斜率(slope)或曲線(configuration)",
     "options": {
-      "A": "14",
-      "B": "23",
-      "C": "123",
-      "D": "1234"
+      "A": "①④",
+      "B": "②③",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "D",
     "explanation": "",
@@ -48376,7 +48376,7 @@
     "paper_id": "paper3",
     "stage_id": 0,
     "number": 19,
-    "question": "下圖是一個成人右耳以226 Hz 純音為測試音（probe tone）之鼓室圖（tympanogram）圖形，該鼓室圖的診斷以下列何者最為合適？mlYtm  226  Hz  R3210-400-2000+200daPa50 daPa/sEARCANAL VOLUME： 1.4daPa    mlTYMP  1：               50     1.5TYMP  2：TYMP  3：GRADIENT：",
+    "question": "下圖是一個成人右耳以226 Hz 純音為測試音（probe tone）之鼓室圖（tympanogram）圖形，該鼓室圖的診斷以下列何者最為合適？",
     "options": {
       "A": "type A",
       "B": "type Ad",
@@ -53012,10 +53012,10 @@
     "number": 60,
     "question": "當姿勢性眼振(positional nystagmus)出現那些症狀時要考慮中樞病變,下列組合何者最正確?\n①眼振無潛時(latency),且經重複刺激而沒有疲乏(fatigability)現象②出現姿勢性眼振但沒有\n發生眩暈症狀 ③在數個姿勢中均出現方向變化性的眼振④在數個姿勢中均出現旋轉性的眼振",
     "options": {
-      "A": "13",
-      "B": "24",
-      "C": "123",
-      "D": "1234"
+      "A": "①③",
+      "B": "②④",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "C",
     "explanation": "",
@@ -53079,10 +53079,10 @@
     "number": 63,
     "question": "有關頸性前庭誘發肌電位(cVEMP)的敘述,下列組合何者最正確?①藉由量測同側的胸鎖乳突肌\n之肌電圖反應來評估單側球囊(saccule)的功能②刺激音可使用超過85dBnHL的低頻tone burst\n③臨床可應用於內淋巴水腫及上半規管壁缺損病例的診斷 ④可單獨測試前庭神經上分支的功能",
     "options": {
-      "A": "13",
-      "B": "24",
-      "C": "123",
-      "D": "1234"
+      "A": "①③",
+      "B": "②④",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "C",
     "explanation": "",
@@ -53169,10 +53169,10 @@
     "number": 67,
     "question": "有關溫差試驗出現雙側減弱(bilateral weakness)的敘述,下列組合何者最正確?①病人一定會有振\n動幻視(oscillopsia) 現象 ②可能因藥物作用而發生③不會因為感染而發生④小腦退化性神經\n病變亦為可能之原因",
     "options": {
-      "A": "13",
-      "B": "24",
-      "C": "123",
-      "D": "1234"
+      "A": "①③",
+      "B": "②④",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "B",
     "explanation": "",
@@ -53213,10 +53213,10 @@
     "number": 69,
     "question": "溫差試驗反應過強(hyperactive caloric response)可能出現於那些病人,下列組合何者最正確?①小腦病變的病人 ②癲癇病人(epilepsy) ③接受過乳突切除手術(mastoidectomy)的病人④過度焦慮的病人(excessive nervousness)",
     "options": {
-      "A": "13",
-      "B": "24",
-      "C": "123",
-      "D": "1234"
+      "A": "①③",
+      "B": "②④",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "D",
     "explanation": "",
@@ -53372,10 +53372,10 @@
     "number": 76,
     "question": "臨床上有關梅尼爾氏症(Meniere's disease)的敘述,下列組合何者最正確?①好發於20-60歲之間②病因可能與內淋巴水腫(endolymphatic hydrops) 有關 ③某些病症後期之病人會有橢圓囊危機(utricular crises)發生 ④不會同時發生於兩耳",
     "options": {
-      "A": "13",
-      "B": "24",
-      "C": "123",
-      "D": "1234"
+      "A": "①③",
+      "B": "②④",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "C",
     "explanation": "",
@@ -53393,10 +53393,10 @@
     "number": 77,
     "question": "有關良性陣發姿勢性眩暈(BPPV)的敘述,下列組合何者最正確?①其潛時(latency)約1到數秒②其持續(duration)時間小於1分鐘 ③眼振屬於線性-迴旋性(linear-rotatory) ④症狀初期時病患可能有步伐浮動,如走在枕頭上的感覺",
     "options": {
-      "A": "13",
-      "B": "24",
-      "C": "123",
-      "D": "1234"
+      "A": "①③",
+      "B": "②④",
+      "C": "①②③",
+      "D": "①②③④"
     },
     "answer": "D",
     "explanation": "",
@@ -64534,10 +64534,10 @@
     "number": 2,
     "question": "助聽器過度擴音(overamplification)所引起的噪音性聽力損失(noise-induced hearing loss),其相關影響因素為何?①年齡②原來的聽力損失程度③每日的使用時間長短 ④經濟能力",
     "options": {
-      "A": "14",
-      "B": "23",
-      "C": "13",
-      "D": "34"
+      "A": "①④",
+      "B": "②③",
+      "C": "①③",
+      "D": "③④"
     },
     "answer": "B",
     "explanation": "",
@@ -67696,10 +67696,10 @@
     "number": 66,
     "question": "若耳道整個被耳垢堵住,可能造成的聽損的類型與程度為何?①傳導性②感覺神經性 ③40 dB HL 左右聽損 ④60dB HL 左右聽損",
     "options": {
-      "A": "12",
-      "B": "13",
-      "C": "24",
-      "D": "14"
+      "A": "①②",
+      "B": "①③",
+      "C": "②④",
+      "D": "①④"
     },
     "answer": "B",
     "explanation": "",
@@ -166177,7 +166177,7 @@
     "subject_name": "行為聽力學",
     "stage_id": 0,
     "number": 42,
-    "question": "響音重振（recruitment）通常以階梯圖（laddergram）來呈現檢測結果，下列圖形被歸類為何種響音重振？ (a) (b)(c)(d) Normal Abnormal Normal Abnormal Normal Abnormal Normal Abnormal Ear Ear Ear Ear Ear Ear Ear Ear 0 30 dB 60 dB 20 90 dB 40 105 dB dB HL 60 60 dB 60 dB 60 dB 60 dB 80 100",
+    "question": "響音重振（recruitment）通常以階梯圖（laddergram）來呈現檢測結果，下列圖形被歸類為何種響音重振？",
     "options": {
       "A": "完全的響音重振（complete recruitment）",
       "B": "不完全的響音重振（incomplete recruitment）",
@@ -166680,7 +166680,7 @@
     "subject_name": "行為聽力學",
     "stage_id": 0,
     "number": 67,
-    "question": "個案是個7 歲男童，語音閾（左：45 dB HL，右：10 dB HL），字詞聽辨得分（左：98%，右：96%），MCL（左：80 dB HL，右：50 dB HL），UCL（兩耳都是110 dB HL），鼓室圖（左：B 型，右：A型），家長主訴個案在學校中不能正確回答問題，尤其教室有噪音時。根據這些數據，判斷下列敘述何者正確？ Frequency in Hertz 200040008000 125 250 500 1000-100 10 20 HEARING LEVEL IN DECIBELS (dB) 30 40 50 60 70 80 90 100 110 120 AirConduction BoneConduction Plateau levels of masking in non-test ear",
+    "question": "個案是個7 歲男童，語音閾（左：45 dB HL，右：10 dB HL），字詞聽辨得分（左：98%，右：96%），MCL（左：80 dB HL，右：50 dB HL），UCL（兩耳都是110 dB HL），鼓室圖（左：B 型，右：A型），家長主訴個案在學校中不能正確回答問題，尤其教室有噪音時。根據這些數據，判斷下列敘述何者正確？",
     "options": {
       "A": "個案左耳同側聽反射閾會出現",
       "B": "個案右耳同側聽反射閾會出現",

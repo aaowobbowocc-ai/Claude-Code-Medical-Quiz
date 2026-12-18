@@ -31,6 +31,41 @@ const { atomicWriteJson } = require('./lib/atomic-write');
 const U = (t) => nz(t).replace(/_+/g, '');
 const MIN_TAIL = 8;
 
+/*
+ * 六道閘。沒有這些閘，557 筆裡有一半是假陽性 —— 原卷的「題幹」在 parser 眼中
+ * 常常吃到選項、吃到下一題、或把插圖的座標標籤列算進去。
+ *   1 題庫題幹必須「被切在句中」（已經收在？。」）的，多出來的幾乎都是選項）
+ *   2 尾巴不能含任何一個選項的文字
+ *   3 尾巴中間不能有問號（問號在最尾端才是這一題自己的）
+ *   4 題幹已有圈號時，尾巴的圈號要接續；重新從 ① 開始＝那是選項清單
+ *     （speech-therapist 103100 #9 尾巴是「①③⑤②③⑤②④⑥①④⑤」）
+ *   5 題幹已經列完 3 個以上圈號項目、尾巴卻一個圈號都沒有＝吃到下一題
+ *   6 尾巴沒有中日文字、沒有空白卻夾著數字＝插圖的座標／標籤列
+ *     （pt 100030 #16 的「CurrentamplitudeCarrierfrequency10msec…」）
+ */
+const CIRC = /[\u2460-\u2473]/g;
+const ordC = (c) => c.codePointAt(0) - 0x245f;
+/* 閘擋不住、人看出來的個案。寫死清單，加註為什麼。 */
+const DENY = new Set([
+  'speech-therapist|104100|56',  // 尾巴是「⑥…⑦…B④⑥①②MA③⑦⑤ma」，後半是選項標記不是題幹
+  'tcm2|102110|17',              // 尾巴「下髎中膂俞白環俞」是穴位插圖的標籤列，不是題幹文字
+]);
+
+function gateReason(bank, tail, options) {
+  if (/[？?。.！!：:；;」』）)\]】]$/.test(String(bank).trim())) return '題庫題幹本身已收尾';
+  const n = (t) => String(t || '').replace(/\s+/g, '').replace(/（/g, '(').replace(/）/g, ')');
+  for (const v of Object.values(options || {})) { const t = n(v); if (t.length >= 5 && tail.includes(t)) return '尾巴含選項文字'; }
+  const qm = [...tail.matchAll(/[？?]/g)].map((m) => m.index);
+  if (qm.some((i) => i < tail.length - 3)) return '尾巴中間有問號(疑似下一題)';
+  const bc = [...n(bank).matchAll(CIRC)].map((m) => ordC(m[0]));
+  const tc = [...tail.matchAll(CIRC)].map((m) => ordC(m[0]));
+  if (bc.length && tc.length && tc[0] <= bc[bc.length - 1]) return '尾巴圈號重新從頭(是選項清單)';
+  if (bc.length >= 3 && tc.length === 0) return '題幹已列完項目、尾巴是別題';
+  if (!/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(tail) && /[0-9]/.test(tail) && tail.length > 8) return '尾巴像插圖標籤列';
+  return null;
+}
+
+
 (async () => {
   const mupdf = await import('mupdf');
   const groups = new Map();
@@ -69,6 +104,8 @@ const MIN_TAIL = 8;
       if (!b.startsWith(a)) continue;
       const tail = b.slice(a.length);
       if (tail.length < MIN_TAIL) continue;
+      const why = DENY.has(exam + '|' + code + '|' + q.number) ? '人工排除' : gateReason(bank, tail, q.options);
+      if (why) { tally[why] = (tally[why] || 0) + 1; continue; }
       rows.push({ exam, code, subject, id: q.id, n: q.number, answer: q.answer,
         bank, paper: String(paper), tailLen: tail.length, long: tail.length > LONG_TAIL });
     }

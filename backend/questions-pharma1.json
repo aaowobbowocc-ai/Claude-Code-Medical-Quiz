@@ -38623,7 +38623,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 55,
-      "question": "某藥品之體內動態遵循線性一室模式。當分布體積不變時，且半衰期變成原來的兩倍時，若 給藥劑量維持不變，請問下列何者正確地描述改變前（實線）與改變後（虛線）血中濃度",
+      "question": "某藥品之體內動態遵循線性一室模式。當分布體積不變時，且半衰期變成原來的兩倍時，若給藥劑量維持不變，請問下列何者正確地描述改變前（實線）與改變後（虛線）血中濃度（C）與時間（T）關係圖之變化？",
       "options": {
         "A": "The dashed line starts at the same initial concentration (C0) as the solid line but declines more steeply, indicating a faster elimination (e.g., half-life was halved).",
         "B": "The dashed line starts at the same initial concentration (C0) as the solid line but declines more slowly, indicating a slower elimination (e.g., half-life was doubled).",
@@ -108966,7 +108966,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 49,
-      "question": "下列何者於外科手術時,可作為全身",
+      "question": "下列何者於外科手術時，可作為全身麻醉劑之輔助藥？",
       "options": {
         "A": "propofol",
         "B": "etomidate",
@@ -109239,7 +109239,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 62,
-      "question": "下圖為thiazide 利尿劑之結構通式,何",
+      "question": "下圖為thiazide 利尿劑之結構通式，何者取代基為-SO2NH2？",
       "options": {
         "A": "R1",
         "B": "R2",
@@ -109299,7 +109299,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 65,
-      "question": "下列雙膦酸鹽(bisphosphonates),何",
+      "question": "下列雙膦酸鹽（bisphosphonates），何者結構中含硫原子？",
       "options": {
         "A": "risedronate",
         "B": "ibandronate",
@@ -109392,7 +109392,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 69,
-      "question": "Zafirlucast 結構中,何種基團可產生陰",
+      "question": "Zafirlucast 結構中，何種基團可產生陰離子與cysteinyl leukotriene 受體之陽離子結合？",
       "options": {
         "A": "indole",
         "B": "tetrazole",
@@ -112291,7 +112291,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 57,
-      "question": "藥物具有下列何項特性,最適合開發",
+      "question": "藥物具有下列何項特性，最適合開發為口服持續釋放錠劑？",
       "options": {
         "A": "半衰期小於1 小時",
         "B": "治療濃度範圍較窄",
@@ -118603,7 +118603,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 59,
-      "question": "Inulin 僅由腎絲球過濾從尿液排出體外，下列何圖示意此藥排泄速率與血中濃度之相關性？",
+      "question": "下列何者為dobutamine（結構如下圖）主要的代謝酵素？",
       "options": {
         "A": "catechol-O-methyltransferase",
         "B": "monoamine oxidase",
@@ -118613,7 +118613,8 @@
       "answer": "A",
       "images": [
         "/question-images/pharma1_112020_59_0.webp"
-      ]
+      ],
+      "explanation": ""
     },
     {
       "id": "112020_60",
@@ -120800,7 +120801,7 @@
       "subject_name": "藥劑學",
       "stage_id": 5,
       "number": 11,
-      "question": "製備懸液劑時,可添加下列何種物質",
+      "question": "製備懸液劑時，可添加下列何種物質，藉由降低粒子間的electrical barrier 造成粒子之flocculation？",
       "options": {
         "A": "助懸劑",
         "B": "電解質",
@@ -121735,7 +121736,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 59,
-      "question": "Inulin 僅由腎絲球過濾從尿液排出體外",
+      "question": "Inulin 僅由腎絲球過濾從尿液排出體外，下列何圖示意此藥排泄速率與血中濃度之相關性？",
       "options": {
         "A": "選項 A（見圖）",
         "B": "選項 B（見圖）",
@@ -127866,7 +127867,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 54,
-      "question": "下列何種阿片類藥物,結構中C-14",
+      "question": "下列何種阿片類藥物，結構中C-14 位置不具有β-OH 基？",
       "options": {
         "A": "morphine",
         "B": "naloxone",
@@ -127908,7 +127909,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 56,
-      "question": "下圖結構中的碳數(n)為多少時,",
+      "question": "下圖結構中的碳數（n）為多少時，其抗精神疾症活性最高？",
       "options": {
         "A": "1",
         "B": "2",
@@ -128188,7 +128189,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 69,
-      "question": "下列抗炎藥,何者原藥具有活性,經",
+      "question": "下列抗炎藥，何者原藥具有活性，經氧化代謝後仍具有抗炎活性？",
       "options": {
         "A": "celecoxib",
         "B": "meclofenamate sodium",

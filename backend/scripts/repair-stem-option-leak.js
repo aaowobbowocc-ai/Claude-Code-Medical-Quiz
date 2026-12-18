@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const { skeleton } = require('./lib/moex-normalize');
+const nzs = (t) => String(t == null ? '' : t).replace(/\s+/g, '').toLowerCase();
 const { atomicWriteJson } = require('./lib/atomic-write');
 
 const BK = path.join(__dirname, '..');
@@ -44,7 +45,18 @@ function trimLeak(q) {
     if (!/[？?：:]/.test(stem[i])) continue;
     const tail = stem.slice(i + 1).trim();
     if (tail.length < 20) continue;
-    if (!skeleton(tail).startsWith(skA.slice(0, 10))) continue;
+    /*
+     * 原本只要求「尾巴的前 10 個字等於選項 A 的前 10 個字」，太鬆。
+     * pharma1 105020 卷二 #36 實測被誤殺：題幹尾巴是
+     *   「Voriconazole（pKa 1.8, 5.0, and 11.5）、Naphthalene、Aspirin（pKa 3.5）」
+     * 而選項 A 是「Voriconazole<Naphthalene<Aspirin」——前 12 個字一樣，
+     * 第 13 個字就分道揚鑣。那一段是**答題必需的 pKa 數據**（原卷印在選項上方），
+     * 砍掉就答不出來了。改成要求兩者**互為前綴**：
+     * 漏整個選項 A（尾巴以 A 開頭）或漏一半（尾巴是 A 的前綴）都收，
+     * 「開頭一樣、後面各走各的」不收。
+     */
+    const skT = skeleton(tail);
+    if (!(skT.startsWith(skA) || skA.startsWith(skT))) continue;
     // 被截掉的那段若自己含問號，它就不是選項而是題幹的一部分——
     // 有些題幹先列舉項目再發問（radiology #62「ICRU 50號報告定義：A、B、C與D。上述何者體積最大？」），
     // 列舉的開頭剛好等於選項 A，照截會把真正的問句砍掉。
@@ -54,6 +66,48 @@ function trimLeak(q) {
     return /[？?：:]$/.test(cut) ? cut : null;
   }
   return null;
+}
+
+/**
+ * 第二型：**四個選項整組被串到題幹尾巴**（沒有標記、沒有分隔）。
+ *
+ *   題幹 "The _____ projector is very convenient because it can be used in
+ *         different rooms. passive prompt partial portable"
+ *   選項 A=passive B=prompt C=partial D=portable
+ *
+ * trimLeak 抓不到：它比對的是「題幹尾巴以選項 A 開頭」，而且要求切點是「？：」，
+ * 英文句子收在句點上，整批漏掉。
+ *
+ * ⚠️ 判準要加「截完必須收在句尾標點」這一條，否則會誤殺一整類**長得很像、
+ *    但壞在選項那邊**的題：中醫／護理那些「下列敘述共幾項正確？①…②…③…④…」，
+ *    題庫的四個選項是題幹項目列被切碎的片段（真正的選項是 1/2/3/4），
+ *    四個片段接起來剛好也是題幹尾端的一段。照截的話會把題幹的項目列砍掉，
+ *    而真正該修的是選項。實測 5 題（nursing 108110、tcm1 ×3、tcm2 ×1）
+ *    全部靠這一條擋下來——它們截完會停在「②檢體」這種半截詞上。
+ */
+function trimAllOptions(q) {
+  const stem = String(q.question || '').replace(OPT_MARK, '');
+  const o = q.options || {};
+  const keys = Object.keys(o).sort();
+  if (keys.length < 4) return null;
+  const vals = keys.map((k) => nzs(o[k]));
+  if (vals.some((v) => v.length < 2)) return null;
+  const sn = nzs(stem);
+  const ia = sn.lastIndexOf(vals[0]);
+  if (ia < 10) return null;
+  let pos = ia + vals[0].length;
+  for (let i = 1; i < vals.length; i++) {
+    if (!sn.startsWith(vals[i], pos)) return null;   // 中間夾了別的字就不是這一型
+    pos += vals[i].length;
+  }
+  if (pos !== sn.length) return null;                 // 必須剛好收在題幹結尾
+  // no-space 偏移量換算回原字串
+  const map = [];
+  for (let i = 0; i < stem.length; i++) if (!/\s/.test(stem[i])) map.push(i);
+  const cut = stem.slice(0, map[ia]).replace(/\s+$/, '');
+  if (cut.length < 12) return null;
+  if (!/[.?!。？！：:]$/.test(cut)) return null;      // ← 擋掉「選項是題幹碎片」那一型
+  return cut;
 }
 
 const plan = [];
@@ -73,9 +127,11 @@ for (const p of files) {
       const cleaned = String(q.question).replace(OPT_MARK, '').replace(/\s{2,}/g, ' ').trim();
       if (cleaned.length >= 12 && APPLY) { q.question = cleaned; banks[p].dirty = true; }
     }
-    const cut = trimLeak(q);
+    const cutA = trimLeak(q);
+    const cut = cutA || trimAllOptions(q);
+    const rule = cutA ? '題幹黏著選項A' : '四個選項整組串在題幹尾巴';
     if (!cut || cut.length < 12) continue;
-    plan.push({ file: path.basename(p), id: q.id, n: q.number,
+    plan.push({ rule, file: path.basename(p), id: q.id, n: q.number, exam: path.basename(p).replace(/^questions-?/, '').replace(/\.json$/, '') || 'doctor1', code: q.exam_code, subject: q.subject, fullBefore: String(q.question), fullAfter: cut,
       before: String(q.question).replace(/\s+/g, ' ').slice(0, 70),
       after: cut.replace(/\s+/g, ' ').slice(0, 70) });
     if (APPLY) { q.question = cut; banks[p].dirty = true; }

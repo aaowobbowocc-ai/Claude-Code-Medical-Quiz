@@ -27,7 +27,30 @@ const APPLY = process.argv.includes('--apply');
 // 只統計相容表意文字，其他 NFC 差異（極少）一併正規化但不另外報數
 const COMPAT = /[豈-﫿]/g;
 
-let totalChars = 0, totalFields = 0, totalQ = 0;
+/*
+ * 第二種同樣長得一模一樣、碼位卻不同的字：**部首字**。
+ *   「康熙部首」U+2F00–U+2FDF（⽤⽣⾎⼼…）
+ *   「CJK 部首補充」U+2E80–U+2EFF（⻑⺠⻄⺟）
+ * 跟相容表意文字是同一種壞法（搜尋搜不到、比對靜默失效），但 NFC **不會**動它們，
+ * 所以上面那條規則一路漏掉：全站殘留 1,020 個字、480 題（⻑ 356 個最多）。
+ *
+ * 康熙部首有乾淨的 NFKC 單字對應（216 個全部對到統一漢字，已逐字驗過）。
+ * ⚠️ 但不能對整個字串下 NFKC —— 那會把全形英數與括號一起壓成半形（ＡＢ（）→ AB()），
+ *    破壞原卷排版，也正是這支刻意不用 NFKC 的理由。所以**只對這兩個區塊的字元**
+ *    逐字轉換，其餘一字不動。
+ * ⚠️ 部首補充區沒有任何 NFKC 對應（⻑ 原封不動），只能手列。下面四個是全站實際出現的，
+ *    每個都回去看過上下文：最⻑=長、⺠國=民、東⻄/卡波⻄氏=西、⺟A=母。
+ */
+const RADICAL_MANUAL = { '⻑': '長', '⺠': '民', '⻄': '西', '⺟': '母' };
+const RADICAL = /[⺀-⻿⼀-⿟]/g;
+const deRadical = (t) => String(t).replace(RADICAL, (ch) => {
+  if (RADICAL_MANUAL[ch]) return RADICAL_MANUAL[ch];
+  const n = ch.normalize('NFKC');
+  // 對不到統一漢字的（⺀⺁⺂… 這些純筆畫部首）原樣留著，不要亂猜
+  return ([...n].length === 1 && n >= '一' && n <= '鿿') ? n : ch;
+});
+
+let totalChars = 0, totalFields = 0, totalQ = 0, totalRad = 0;
 const per = {};
 
 // shared-banks 也要掃：它是主題庫的快照，不跟著正規化的話，
@@ -48,14 +71,18 @@ for (const { file, full } of targets) {
   const arr = Array.isArray(json) ? json : json.questions;
   if (!arr) continue;
 
-  let chars = 0, fields = 0, qs = 0;
+  let chars = 0, fields = 0, qs = 0, rad = 0;
   const walk = (obj) => {
     let hit = 0;
     for (const k of Object.keys(obj)) {
       const v = obj[k];
       if (typeof v === 'string') {
-        const n = v.normalize('NFC');
-        if (n !== v) { chars += (v.match(COMPAT) || []).length; fields++; hit++; if (APPLY) obj[k] = n; }
+        const n = deRadical(v.normalize('NFC'));
+        if (n !== v) {
+          chars += (v.match(COMPAT) || []).length;
+          rad += (v.match(RADICAL) || []).length;
+          fields++; hit++; if (APPLY) obj[k] = n;
+        }
       } else if (v && typeof v === 'object') {
         hit += walk(v);
       }
@@ -67,14 +94,14 @@ for (const { file, full } of targets) {
   }
 
   if (qs) {
-    per[file.replace('questions-', '').replace('questions.json', 'doctor1').replace('.json', '')] = { qs, chars };
-    totalQ += qs; totalFields += fields; totalChars += chars;
+    per[file.replace('questions-', '').replace('questions.json', 'doctor1').replace('.json', '')] = { qs, chars, rad };
+    totalQ += qs; totalFields += fields; totalChars += chars; totalRad += rad;
     if (APPLY) fs.writeFileSync(full, JSON.stringify(json, null, 2), 'utf8');
   }
 }
 
-console.log(`相容表意文字 ${totalChars} 個，影響 ${totalQ} 題 / ${totalFields} 個欄位\n`);
+console.log(`相容表意文字 ${totalChars} 個、部首字 ${totalRad} 個，影響 ${totalQ} 題 / ${totalFields} 個欄位\n`);
 for (const [k, v] of Object.entries(per).sort((a, b) => b[1].chars - a[1].chars)) {
-  console.log(`  ${k.padEnd(24)} ${String(v.qs).padStart(5)} 題  ${String(v.chars).padStart(6)} 字`);
+  console.log(`  ${k.padEnd(24)} ${String(v.qs).padStart(5)} 題  相容 ${String(v.chars).padStart(5)}  部首 ${String(v.rad).padStart(5)}`);
 }
 console.log(APPLY ? '\n✅ 已寫入' : '\n(dry-run，加 --apply 才會寫入)');

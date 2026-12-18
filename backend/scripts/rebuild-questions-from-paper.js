@@ -52,6 +52,10 @@ const BK = path.join(__dirname, '..');
 const APPLY = process.argv.includes('--apply');
 // 風險高的那一類（不是重排、也不是單純補長）要逐題看過才寫入
 const REVIEWED = process.argv.includes('--reviewed');
+// 機器可讀的提案清單。要逐條過濾「重解後反而變差」的格子時，
+// 光看 console 的 62 字截斷版本判斷不了（上標、開頭掉字都看不出來）。
+const PLAN = (process.argv.find((a) => a.startsWith('--plan=')) || '').slice(7);
+const planRows = [];
 const argOf = (n) => (process.argv.find((a) => a.startsWith('--' + n + '=')) || '').split('=').slice(1).join('=');
 const KEYS = ['A', 'B', 'C', 'D'];
 const JUNK = /[�-]/;
@@ -137,13 +141,27 @@ function wholeCell(cell) {
     const items = banks[f].arr.filter((q) => String(q.exam_code) === code && (!subject || q.subject === subject));
     if (!items.length) { console.log('?? ' + g + ' 題庫找不到這張卷'); T.notfound += groups[g].length; continue; }
 
-    let parsed, ansMap = null;
+    let parsed, ansMap = null, altStems = null;
     try {
       const p = await resolvePaper({ exam, code, subject: subject || items[0].subject, year: code.slice(0, 3), items });
       if (!p) { console.log('!! ' + g + ' 對不到官方卷'); T.nopaper += groups[g].length; continue; }
       const buf = await fetchSheet('Q', code, p.c, p.s);
       if (!buf) { console.log('!! ' + g + ' 抓不到試題卷'); T.nopaper += groups[g].length; continue; }
       parsed = readPaperOptions(mupdf, buf);
+      /*
+       * 題在頁首的時候 readPaperOptions 的題幹只會收到後半段
+       * （speech-therapist 102110 嗓音與吞囥障礙 #35 只解到「③嗓音音調較高亢 ④…」），
+       * 於是闸 1 把一題真的壞題擋成「別一題」。拿**同一份 buf**再跑一次
+       * pdfQuestions 當題幹的退路——只用在闸 1 比對，選項一律還是
+       * readPaperOptions 解的。注意這跟文件開頭警告的「改用 identifyPaper
+       * 會認到別張卷」不同：卷別早就由 resolvePaper 定了，這裡只是換個
+       * 解析器讀同一份 PDF。
+       */
+      try {
+        const { pdfQuestions } = require('./lib/moex-pdf-parse');
+        const alt = await pdfQuestions(buf);
+        altStems = alt && (alt.get ? alt : new Map(Object.entries(alt)));
+      } catch (_) { altStems = null; }
       try { ansMap = await answerMap(code, p.c, p.s, items.length, subject || items[0].subject); } catch (_) { ansMap = null; }
     } catch (e) { console.log('!! ' + g + ' 取卷失敗：' + e.message.slice(0, 50)); T.nopaper += groups[g].length; continue; }
     if (!parsed || !parsed.ok) { console.log('!! ' + g + ' 認不得選項標記'); T.nopaper += groups[g].length; continue; }
@@ -156,10 +174,33 @@ function wholeCell(cell) {
       const pStem = String(parsed.stems[n] || '').trim();
       if (!cells || !pStem) { console.log('   #' + n + ' ✗ 原卷解不到這一題'); T.nopaper++; continue; }
 
-      // 閘 1：原卷這個題號是不是同一題
-      const bHead = nz(String(q.question || '').replace(/^【題組情境】/, '')).slice(0, 10);
-      const pn = nz(pStem);
-      if (!(bHead.length >= 6 && pn.length >= 6 && (pn.includes(bHead) || nz(q.question).includes(pn.slice(0, 10))))) {
+      /*
+       * 闸 1：原卷這個題號是不是同一題。
+       * 比之前要把圈號攤成數字：題庫很多題的項目標記被壓成半形數字
+       * （「3嗓音音調較高亢」）而原卷是「③嗓音…」，不攤就會被判成「原卷
+       * 這個題號是別一題」——speech-therapist 102110 嗓音與吞囥障礙 #35 就是
+       * 這樣被擋下（題在頁首，原卷只解到它的尾段「③…④…」）。
+       * 放寬的只是「是不是同一題」，後面幾道格子驗證一樣一條不減。
+       */
+      const CIRC_M = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
+      const deMark = (t) => String(t == null ? '' : t)
+        .replace(/[\u2460-\u246e]/g, (c) => String(CIRC_M.indexOf(c) + 1));
+      const bHead = deMark(nz(String(q.question || '').replace(/^【題組情境】/, ''))).slice(0, 10);
+      let pn = deMark(nz(pStem));
+      /*
+       * 題幹解成碎片的時候換第二個解析器讀同一份卷。
+       * 它比 readPaperOptions 長、而且把 readPaperOptions 讀到的那一段包在裡面
+       * （← 這就是「同一題」的證據），就拿它當這一題的原卷題幹。
+       */
+      let pStemEff = pStem;
+      if (altStems) {
+        const altRaw = altStems.get(+n) || altStems.get(String(n));
+        const altTxt = String((altRaw && (altRaw.stem || altRaw)) || '');
+        const altS = deMark(nz(altTxt));
+        if (altS.length > pn.length && altS.includes(pn.slice(0, 8))) { pn = altS; pStemEff = altTxt; }
+      }
+      if (!(bHead.length >= 6 && pn.length >= 6
+            && (pn.includes(bHead) || deMark(nz(q.question)).includes(pn.slice(0, 10))))) {
         console.log('   #' + n + ' ✗ 原卷這個題號是別一題（題幹對不上），不動');
         console.log('        題庫 ' + JSON.stringify(cut(q.question, 70)));
         console.log('        原卷 ' + JSON.stringify(cut(pStem, 70)));
@@ -190,8 +231,8 @@ function wholeCell(cell) {
       // 閘 4：新題幹不可以比舊題幹短太多
       const oldStem = String(q.question || '');
       const keepCtx = /【題組情境】/.test(oldStem) ? oldStem.split(/\n\n/)[0] : null;
-      if (!keepCtx && nz(pStem).length * 3 < nz(oldStem).length) {
-        console.log('   #' + n + ' ✗ 原卷題幹比題庫短太多（' + nz(pStem).length + ' vs ' + nz(oldStem).length + '），不動');
+      if (!keepCtx && nz(pStemEff).length * 3 < nz(oldStem).length) {
+        console.log('   #' + n + ' ✗ 原卷題幹比題庫短太多（' + nz(pStemEff).length + ' vs ' + nz(oldStem).length + '），不動');
         T.stem++; continue;
       }
 
@@ -204,11 +245,17 @@ function wholeCell(cell) {
        * 24 個字、而且新題幹收在句末標點（？。.！」）上。其餘一律留舊題幹。
        */
       const oldBody = keepCtx ? oldStem.split(/\n\n/).slice(1).join('\n\n') : oldStem;
-      const grows = nz(pStem).startsWith(nz(oldBody)) && nz(pStem).length - nz(oldBody).length <= 24;
-      const endsClean = /[？?。.！!」）)]\s*$/.test(pStem);
-      const bodyOk = nz(pStem) === nz(oldBody) || (grows && endsClean);
+      const grows = nz(pStemEff).startsWith(nz(oldBody)) && nz(pStemEff).length - nz(oldBody).length <= 24;
+      const endsClean = /[？?。.！!」）)]\s*$/.test(pStemEff);
+      /*
+       * 題庫的題幹自己被截掉尾巴時（項目 ③④ 不見），原卷那一段會比它長很多，
+       * 上面「多出來不超過 24 字」那條會擋下。但只要題庫那一段是原卷的**前綴**，
+       * 那就是單純的被截斷，複原回去是對的（收在句末標點或最後一個項目上）。
+       */
+      const truncated = nz(pStemEff).startsWith(nz(oldBody)) && nz(oldBody).length >= 12;
+      const bodyOk = nz(pStemEff) === nz(oldBody) || (grows && endsClean) || truncated;
       if (!bodyOk) T.stemKept = (T.stemKept || 0) + 1;
-      const body = bodyOk ? pStem : oldBody;
+      const body = bodyOk ? pStemEff : oldBody;
       const newStem = keepCtx ? keepCtx + '\n\n' + body : body;
       const newOpts = Object.fromEntries(KEYS.map((k, i) => [k, vals[i]]));
       const official = ansMap && ansMap.map ? ansMap.map.get(+n) || ansMap.map.get(String(n)) : null;
@@ -275,6 +322,12 @@ function wholeCell(cell) {
       if (!corrected) delete q.disputed;
       T.fixed++; banks[f].dirty = true;
 
+      if (PLAN) {
+        const o = {};
+        for (const k of KEYS) if (cmp(before.options[k] || '') !== cmp(newOpts[k])) o[k] = { old: before.options[k] == null ? '' : String(before.options[k]), neo: String(newOpts[k] == null ? '' : newOpts[k]) };
+        planRows.push({ exam, code, subject: subject || items[0].subject, n, id: q.id,
+          answer: q.answer, stemOld: String(before.question || ''), stemNew: String(newStem || ''), opts: o });
+      }
       console.log('   #' + n + ' ✓ 重解' + (newAns ? '（答案卷 ' + newAns + (String(before.answer) !== newAns ? '，原本 ' + before.answer : '') + '）' : '（答案卷沒給，答案不動 ' + before.answer + '）'));
       if (cmp(before.question) !== cmp(newStem)) {
         console.log('      題幹 舊 ' + JSON.stringify(cut(before.question, 92)));
@@ -296,5 +349,6 @@ function wholeCell(cell) {
     console.log('  · ' + f + (APPLY ? ' 已寫入' : ' 待寫入'));
     if (APPLY) atomicWriteJson(path.join(BK, f), b.raw);
   }
+  if (PLAN) { fs.writeFileSync(PLAN, JSON.stringify(planRows, null, 1), 'utf8'); console.log('  · 提案清單寫到 ' + PLAN + '（' + planRows.length + ' 題）'); }
   if (!APPLY) console.log('\n（這是試跑，加 --apply 才寫檔）');
 })();

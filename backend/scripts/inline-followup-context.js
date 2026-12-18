@@ -30,7 +30,16 @@ const MARK = '【題組情境】'
 // --strict：只併「看得出是同一組」的。預設是全併 ——
 // 真正的保證是「同一卷 + 題號連續」，共同詞只拿來挑抽查對象。
 const STRICT = process.argv.includes('--strict')
-const isFollow = s => /^\s*承上題?[，,、\s]/.test(s || '')
+/*
+ * 考選部的「承上題」寫法不只一種，舊版只認「承上題，」，下面這三種全部漏掉（共 33 題）：
+ *   「承上題**的**圖形與數據。請問…」      audiologist 100090 #70
+ *   「承上題**所述**,兩輸入音量下…」      audiologist 100090 #30
+ *   「**再**承上題，若以音叉…」              audiologist 100140 #50
+ *   「（承上題）…」、「【承上題】…」、「承上題**附圖**…」、「2.承上題…」（殘留題號）
+ * 一樣錢在題首（^ 的錨點沒放），所以題幹中間提到「承上題」的不會誤中。
+ */
+const FOLLOW_HEAD = /^\s*(\d+\s*[.．、]\s*)?[（(【\[]?\s*[再又]?承上(題|文)/
+const isFollow = s => FOLLOW_HEAD.test(s || '')
 const alreadyDone = s => (s || '').includes(MARK)
 
 /*
@@ -41,7 +50,9 @@ const alreadyDone = s => (s || '').includes(MARK)
 const STOP = /下列|何者|敘述|正確|錯誤|最適|為何|請問|關於|有關|可能|處置|使用|造成|下述|選項|以下|不包括|何種|哪一|那一|最佳|建議|應該|進行|表現|情形|下圖|如圖/g
 function terms(t) {
   const out = new Set()
-  const s2 = String(t || '').replace(/^\s*承上題?[，,、\s]*/, '')
+  const s2 = String(t || '')
+    .replace(FOLLOW_HEAD, '')
+    .replace(/^[）)】\]]?[，,、。\s的之]*(所述|所提|圖示|附圖)?[）)】\]，,、\s]*/, '')
   for (const m of s2.match(/[A-Za-z][A-Za-z-]{4,}/g) || []) out.add(m.toLowerCase())
   const cjk = s2.replace(STOP, '\u3000').replace(/[^\u4e00-\u9fff]/g, '\u3000')
   for (const seg of cjk.split('\u3000')) for (let i = 0; i + 4 <= seg.length; i++) out.add(seg.slice(i, i + 4))
@@ -179,6 +190,24 @@ if (unprovenList.length) {
   unprovenList.slice(0, 8).forEach(s => console.log('   ' + s))
   if (unprovenList.length > 8) console.log(`   …還有 ${unprovenList.length - 8}`)
 }
+/*
+ * 收斂：一個題幹只能有一個【題組情境】。
+ * 三題一組的鏈（#48→#49→#50）或者 repair-case-context 補完真情境之後，
+ * 標記會疊成【題組情境】【題組情境】——文字順序是對的，只是畫面上看起來壞掉。
+ * 只拿掉第二個以後的標記，一個字都不動內容。
+ */
+let collapsed = 0
+for (const q of questions) {
+  const t = String(q.question || '')
+  if ((t.split(MARK).length - 1) <= 1) continue
+  const i = t.indexOf(MARK)
+  const fixedT = t.slice(0, i + MARK.length)
+    + t.slice(i + MARK.length).split(MARK).join('').replace(/^\s+/, '')
+  collapsed++
+  if (APPLY) q.question = fixedT
+}
+if (collapsed) console.log(`\n疊在一起的【題組情境】標記：${collapsed} 題會收成一個`)
+
 console.log('\n--- 範例 ---')
 samples.forEach(s => console.log(s))
 if (APPLY) {

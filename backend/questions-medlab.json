@@ -35434,7 +35434,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 44,
-    "question": "此病人最有可能不正常的血液數據是下列何者？",
+    "question": "【題組情境】情況題：一位53 歲女性，因不正常的血液數據而來到血液門診求醫。附圖為此病人周邊血液經直接去除紅血球後的免疫分型（immunophenotyping），panel B~D 是根據CD45/SS LOG 中所圈選起來的細胞作分析。（請依附圖回答第44 題至第48 題）CD45-PC5CD19-PE\n\n此病人最有可能不正常的血液數據是下列何者？",
     "options": {
       "A": "Monocytes 比例太少",
       "B": "Basophils 比例太多",
@@ -35456,7 +35456,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 45,
-    "question": "panel A 中箭頭所指的那群細胞最有可能是下列何者？",
+    "question": "【題組情境】情況題：一位53 歲女性，因不正常的血液數據而來到血液門診求醫。附圖為此病人周邊血液經直接去除紅血球後的免疫分型（immunophenotyping），panel B~D 是根據CD45/SS LOG 中所圈選起來的細胞作分析。（請依附圖回答第44 題至第48 題）CD45-PC5CD19-PE\n\npanel A 中箭頭所指的那群細胞最有可能是下列何者？",
     "options": {
       "A": "Neutrophils",
       "B": "Lymphocytes",
@@ -35479,7 +35479,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 46,
-    "question": "panel B 中雙箭頭所指的那群細胞最有可能是下列何者？",
+    "question": "【題組情境】情況題：一位53 歲女性，因不正常的血液數據而來到血液門診求醫。附圖為此病人周邊血液經直接去除紅血球後的免疫分型（immunophenotyping），panel B~D 是根據CD45/SS LOG 中所圈選起來的細胞作分析。（請依附圖回答第44 題至第48 題）CD45-PC5CD19-PE\n\npanel B 中雙箭頭所指的那群細胞最有可能是下列何者？",
     "options": {
       "A": "Natural killer cells",
       "B": "Lymphoblasts",
@@ -35502,7 +35502,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 47,
-    "question": "panel C 中圓圈所指的那群細胞最有可能是下列何者？",
+    "question": "【題組情境】情況題：一位53 歲女性，因不正常的血液數據而來到血液門診求醫。附圖為此病人周邊血液經直接去除紅血球後的免疫分型（immunophenotyping），panel B~D 是根據CD45/SS LOG 中所圈選起來的細胞作分析。（請依附圖回答第44 題至第48 題）CD45-PC5CD19-PE\n\npanel C 中圓圈所指的那群細胞最有可能是下列何者？",
     "options": {
       "A": "Natural killer cells",
       "B": "Lymphocytes",
@@ -35524,7 +35524,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 48,
-    "question": "panel D 中圓圈所指的那群細胞最有可能是下列何者？",
+    "question": "【題組情境】情況題：一位53 歲女性，因不正常的血液數據而來到血液門診求醫。附圖為此病人周邊血液經直接去除紅血球後的免疫分型（immunophenotyping），panel B~D 是根據CD45/SS LOG 中所圈選起來的細胞作分析。（請依附圖回答第44 題至第48 題）CD45-PC5CD19-PE\n\npanel D 中圓圈所指的那群細胞最有可能是下列何者？",
     "options": {
       "A": "Natural killer cells",
       "B": "Lymphocytes",
@@ -93581,12 +93581,12 @@
     "subject_name": "臨床血液學",
     "stage_id": 3,
     "number": 7,
-    "question": " Iron stain常用的背景染色（counter stain）為：",
+    "question": "Iron stain常用的背景染色（counter stain）為：",
     "options": {
       "A": "safranin",
       "B": "methylene blue",
       "C": "hematoxylin",
-      "D": "brilliantcresylblueferritinhemosiderin內的鐵質分別為下列何種形式？"
+      "D": "brilliant cresyl blue"
     },
     "answer": "A",
     "explanation": ""
@@ -105240,7 +105240,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 78,
-    "question": "承上題（週邊血液抹片中箭頭所指細胞為漿細胞 plasma cell），下列何種細胞標記常常會出現於此種細胞之表面？",
+    "question": "【題組情境】箭頭所指的細胞最有可能是下列何者？\n\n承上題，這位病人最有可能罹患下列何種疾病？\n\n承上題（週邊血液抹片中箭頭所指細胞為漿細胞 plasma cell），下列何種細胞標記常常會出現於此種細胞之表面？",
     "options": {
       "A": "CD138",
       "B": "CD14",
@@ -105249,7 +105249,10 @@
     },
     "answer": "A",
     "explanation": "",
-    "no_image_in_source": true
+    "no_image_in_source": true,
+    "images": [
+      "/question-images/medlab_105020_q76_0.webp"
+    ]
   },
   {
     "id": 12148,
@@ -157663,7 +157666,7 @@
     "number": 8,
     "question": "ABO血型起源於紅血球表面H抗原的那種多樣性？",
     "options": {
-      "A": "蛋白質的⻑短",
+      "A": "蛋白質的長短",
       "B": "所接的脂質不同",
       "C": "醣化方式不同",
       "D": "H抗原表現量多寡"
@@ -158478,10 +158481,10 @@
     "subject_name": "臨床生化學",
     "stage_id": 9,
     "number": 49,
-    "question": "以Nitrophenyl phosphate為受質測定Alkaline phosphatase（ALP）活性時，若試劑加入Amino alcohol，如 Diethanol amine（DEA），可促進反應之進⾏，其原理為下列何者？",
+    "question": "以Nitrophenyl phosphate為受質測定Alkaline phosphatase（ALP）活性時，若試劑加入Amino alcohol，如 Diethanol amine（DEA），可促進反應之進行，其原理為下列何者？",
     "options": {
       "A": "Amino alcohol可作為Phosphate-accepting buffer",
-      "B": "Amino alcohol可促進ALP與Nitrophenyl phosphate之親和⼒",
+      "B": "Amino alcohol可促進ALP與Nitrophenyl phosphate之親和力",
       "C": "Amino alcohol可抑制Phosphate從受質脫離",
       "D": "Amino alcohol可提昇Nitrophenyl phosphate之溶解度"
     },
@@ -158618,7 +158621,7 @@
     "subject_name": "臨床生化學",
     "stage_id": 9,
     "number": 56,
-    "question": "在酵素動力學測定物質時，有時會加入 NADH 作為第二受質。請問 NADH 的測定波⻑為多少nm？",
+    "question": "在酵素動力學測定物質時，有時會加入 NADH 作為第二受質。請問 NADH 的測定波長為多少nm？",
     "options": {
       "A": "280",
       "B": "340",
@@ -159028,7 +159031,7 @@
     "options": {
       "A": "常具有輔酶功能",
       "B": "常被微生物利用",
-      "C": "在體內貯存時間較⻑",
+      "C": "在體內貯存時間較長",
       "D": "在消化道比水溶性維生素吸收快"
     },
     "answer": "C",
@@ -159366,7 +159369,7 @@
     "subject_name": "微生物學",
     "stage_id": 7,
     "number": 13,
-    "question": "下列何者用於衡量細菌的致病力？①致病所需菌量 ②生⻑速度 ③疾病嚴重程度 ④染色結果",
+    "question": "下列何者用於衡量細菌的致病力？①致病所需菌量 ②生長速度 ③疾病嚴重程度 ④染色結果",
     "options": {
       "A": "①③",
       "B": "①②③",
@@ -159390,8 +159393,8 @@
     "options": {
       "A": "實驗室生物安全分級共分為三級",
       "B": "第一級生物安全實驗室適於操作最危險的微生物",
-      "C": "Mycobacterium tuberculosis 的藥敏檢驗應於第⼆級⽣物安全實驗室操作",
-      "D": "Coxiella burnetii的檢驗應於第三級⽣物安全實驗室操作"
+      "C": "Mycobacterium tuberculosis 的藥敏檢驗應於第二級生物安全實驗室操作",
+      "D": "Coxiella burnetii的檢驗應於第三級生物安全實驗室操作"
     },
     "answer": "D",
     "explanation": ""
@@ -159429,7 +159432,7 @@
     "question": "下列關於Bacillus cereus之敘述，何者正確？",
     "options": {
       "A": "在綿羊血血液瓊脂培養基上通常呈現不溶血",
-      "B": "沒有運動性head常被⽤來形容其菌體型態",
+      "B": "沒有運動性head常被用來形容其菌體型態",
       "C": "Medusa head常被用來形容其菌體型態",
       "D": "卵磷脂酶（lecithinase）為陽性反應"
     },
@@ -159513,8 +159516,8 @@
     "options": {
       "A": "細胞壁含有分枝酸（mycolic acid）",
       "B": "對lysozyme通常有抗性",
-      "C": "在厭氧環境比大氣環境中生⻑更好",
-      "D": "在Sabouraud dextrose agar亦可以生⻑"
+      "C": "在厭氧環境比大氣環境中生長更好",
+      "D": "在Sabouraud dextrose agar亦可以生長"
     },
     "answer": "C",
     "explanation": ""
@@ -159734,7 +159737,7 @@
     "number": 31,
     "question": "有關Neisseria meningitidis之敘述，下列何者正確？",
     "options": {
-      "A": "無法在sheep blood agar上生⻑",
+      "A": "無法在sheep blood agar上生長",
       "B": "目前臨床上較常見之血清型為A，B，C，Y，W-135等五型",
       "C": "無法利用maltose",
       "D": "無法利用glucose"
@@ -160139,7 +160142,7 @@
     "options": {
       "A": "可區別Microsporum canis及Microsporum audouinii",
       "B": "含有polysorbate 80會抑制Candida albicans形成chlamydospore",
-      "C": "營養豐富，所有真菌均可生⻑良好",
+      "C": "營養豐富，所有真菌均可生長良好",
       "D": "適合進行真菌之藥物感受性試驗"
     },
     "answer": "A",
@@ -160215,7 +160218,7 @@
     "subject_name": "微生物學",
     "stage_id": 7,
     "number": 55,
-    "question": "下列何種抗生素屬於抑制細菌生⻑的抑菌劑（bacteriostatic agent）？",
+    "question": "下列何種抗生素屬於抑制細菌生長的抑菌劑（bacteriostatic agent）？",
     "options": {
       "A": "vancomycin",
       "B": "daptomycin",
@@ -160360,7 +160363,7 @@
     "number": 62,
     "question": "有關百日咳患者之檢體採集與培養，下列何者正確？",
     "options": {
-      "A": "使用棉棒拭子採集，因為內含的脂肪酸對菌體生⻑有益",
+      "A": "使用棉棒拭子採集，因為內含的脂肪酸對菌體生長有益",
       "B": "採集喉部檢體",
       "C": "採集鼻咽部檢體",
       "D": "接種於MacConkey agar"
@@ -160658,7 +160661,7 @@
     "subject_name": "微生物學",
     "stage_id": 7,
     "number": 77,
-    "question": "70歲住院病患經⻑期使用抗生素後，開始持續發生連續腹瀉的病徵，最有可能是何種病原菌所引起？",
+    "question": "70歲住院病患經長期使用抗生素後，開始持續發生連續腹瀉的病徵，最有可能是何種病原菌所引起？",
     "options": {
       "A": "Clostridium difficile",
       "B": "Salmonella spp.",
@@ -160759,7 +160762,7 @@
     "subject_name": "臨床生理學",
     "stage_id": 1,
     "number": 2,
-    "question": "EKG紀錄紙分成大小方格，最大格⻑寬為：",
+    "question": "EKG紀錄紙分成大小方格，最大格長寬為：",
     "options": {
       "A": "1×1 mm",
       "B": "1×2 mm",
@@ -160803,7 +160806,7 @@
     "options": {
       "A": "U波下降",
       "B": "高聳尖形T波",
-      "C": "QTc間隔延⻑",
+      "C": "QTc間隔延長",
       "D": "ST段下降"
     },
     "answer": "B",
@@ -161268,7 +161271,7 @@
     "question": "關於呼吸功能的敘述，下列何者正確？",
     "options": {
       "A": "身體內CO 2 運送主要是以直接溶解在血液的形式",
-      "B": "Cl-會在紅⾎球運送CO2的機制中進入紅⾎球",
+      "B": "Cl-會在紅血球運送CO2的機制中進入紅血球",
       "C": "血紅素與氧的結合不會受到pH值改變的影響",
       "D": "碳酸酐酶（carbonic anhydrase）是紅血球運送組織O 2 機制中的重要酵素"
     },
@@ -161427,7 +161430,7 @@
     "number": 35,
     "question": "超音波橫向解析度與下列何者關係較密切？",
     "options": {
-      "A": "波⻑",
+      "A": "波長",
       "B": "分貝（dB）",
       "C": "音束直徑（beam diameter）",
       "D": "速度"
@@ -161447,10 +161450,10 @@
     "number": 36,
     "question": "如圖之膽囊超音波, 白色箭頭A及箭頭B所指可能是何種影像？",
     "options": {
-      "A": "A為膽息⾁，B為⾳影（acoustic shadow）",
-      "B": "A為膽息⾁，B為回⾳增益",
-      "C": "A為膽囊結⽯，B為⾳影（acoustic shadow）",
-      "D": "A為膽囊結⽯，B為回⾳增益"
+      "A": "A為膽息肉，B為音影（acoustic shadow）",
+      "B": "A為膽息肉，B為回音增益",
+      "C": "A為膽囊結石，B為音影（acoustic shadow）",
+      "D": "A為膽囊結石，B為回音增益"
     },
     "answer": "C",
     "explanation": "",
@@ -161490,8 +161493,8 @@
     "number": 38,
     "question": "有關微血管氣體交換的敘述，下列何者錯誤？",
     "options": {
-      "A": "CO2濃度升⾼時，可使O2的解離曲線右移",
-      "B": "CO2濃度升⾼時，促使O2與Hb結合",
+      "A": "CO2濃度升高時，可使O2的解離曲線右移",
+      "B": "CO2濃度升高時，促使O2與Hb結合",
       "C": "O 2 與Hb結合將促使CO 2 釋放",
       "D": "在肺泡微血管氣體交換主要受何爾登（Haldane）效應的影響"
     },
@@ -161550,9 +161553,9 @@
     "number": 41,
     "question": "下列何者為最重要之促組織纖維化因子（fibrogenic agent）？",
     "options": {
-      "A": "α型轉化生⻑因子（TGF-α）",
-      "B": "β型轉化生⻑因子（TGF-β）",
-      "C": "血小板衍生性生⻑因子（PDGF）",
+      "A": "α型轉化生長因子（TGF-α）",
+      "B": "β型轉化生長因子（TGF-β）",
+      "C": "血小板衍生性生長因子（PDGF）",
       "D": "腫瘤壞死因子（TNF）"
     },
     "answer": "B",
@@ -161868,7 +161871,7 @@
     "subject_name": "病理學",
     "stage_id": 2,
     "number": 57,
-    "question": "病患⻑期飲用深井水造成下肢的烏腳病，最可能是水中含有下列何種重金屬？",
+    "question": "病患長期飲用深井水造成下肢的烏腳病，最可能是水中含有下列何種重金屬？",
     "options": {
       "A": "砷（arsenic）",
       "B": "鉛（lead）",
@@ -161972,7 +161975,7 @@
     "options": {
       "A": "葛瑞夫茲氏病（Graves disease）",
       "B": "結核病（tuberculosis）",
-      "C": "A型鏈球菌感染引起的廣泛增⽣性腎絲球腎炎（diffuse proliferative glomerulonephritis）",
+      "C": "A型鏈球菌感染引起的廣泛增生性腎絲球腎炎（diffuse proliferative glomerulonephritis）",
       "D": "氣喘（asthma）"
     },
     "answer": "A",
@@ -162112,7 +162115,7 @@
     "options": {
       "A": "大部分的第一型糖尿病病患，其胰島的數目增多且體積增大",
       "B": "早期第二型糖尿病患，其胰島內含大量嗜醶性白血球浸潤",
-      "C": "第二型糖尿病的⻑期病患，胰島內常有類澱粉沉積",
+      "C": "第二型糖尿病的長期病患，胰島內常有類澱粉沉積",
       "D": "糖尿病母親所產下之血糖正常新生兒，其胰島萎縮且數目減小"
     },
     "answer": "C",
@@ -162850,7 +162853,7 @@
     "number": 26,
     "question": "下列有關activated protein C resistance之敘述，何者正確？",
     "options": {
-      "A": "⻄方人動脈栓塞發生之重要危險因子",
+      "A": "西方人動脈栓塞發生之重要危險因子",
       "B": "亞洲人靜脈栓塞發生之重要危險因子",
       "C": "無法抑制凝血的進行",
       "D": "Protein C基因產生突變"
@@ -162868,7 +162871,7 @@
     "subject_name": "臨床血液學",
     "stage_id": 3,
     "number": 27,
-    "question": "65歲女性，急診時主訴為發燒、腎功能異常、全身多處出血點，檢驗結果：血色素5 g/dL、血小板 8,000/μL、PT 12.8秒（參考值11.3～14.6秒）、APTT 30秒（參考值25～34秒）、出血時間延⻑、D-dimer 在正常範圍內、haptoglobin 5 mg/dL（參考值50～250 mg/dL）、血液抹片檢查發現fragmented RBC，則下 列何種檢驗對確定診斷最有幫助？",
+    "question": "65歲女性，急診時主訴為發燒、腎功能異常、全身多處出血點，檢驗結果：血色素5 g/dL、血小板 8,000/μL、PT 12.8秒（參考值11.3～14.6秒）、APTT 30秒（參考值25～34秒）、出血時間延長、D-dimer 在正常範圍內、haptoglobin 5 mg/dL（參考值50～250 mg/dL）、血液抹片檢查發現fragmented RBC，則下 列何種檢驗對確定診斷最有幫助？",
     "options": {
       "A": "血中ADAMTS13活性",
       "B": "血小板凝集試驗",
@@ -162910,7 +162913,7 @@
     "number": 29,
     "question": "唾液試驗結果如下表，依此檢驗結果，可以認定此受檢者為：",
     "options": {
-      "A": "不分泌型，故唾液試驗無法得知⾎型",
+      "A": "不分泌型，故唾液試驗無法得知血型",
       "B": "AB型不分泌型",
       "C": "無法判斷須重作檢驗",
       "D": "AB型分泌型"
@@ -163010,7 +163013,7 @@
     "subject_name": "臨床血液學",
     "stage_id": 3,
     "number": 34,
-    "question": "輸⾎前檢驗結果如下：anti-A（4＋）、anti-B（0）、A1 cell（1＋）、B cell（4＋），抗體篩檢陰性，疑為 ABO亞⾎型，則⽤下列何種試劑加做檢驗最合理？",
+    "question": "輸血前檢驗結果如下：anti-A（4＋）、anti-B（0）、A1 cell（1＋）、B cell（4＋），抗體篩檢陰性，疑為 ABO亞血型，則用下列何種試劑加做檢驗最合理？",
     "options": {
       "A": "Ulex europaeus",
       "B": "Dolichos biflorus",
@@ -163072,7 +163075,7 @@
     "number": 37,
     "question": "親子鑑定案例，下列何者不屬於直接排除親子之可能性？",
     "options": {
-      "A": "ABO⾎型：⽗O、⺟A、⼩孩B",
+      "A": "ABO血型：父O、母A、小孩B",
       "B": "血型：父MN、母MM、小孩MM",
       "C": "short tandem repeat檢驗：父D18S51：17型、母D18S51：11型、小孩D18S51：11，21型",
       "D": "血型：父Jk（a＋b－）、母Jk（a＋b－）、小孩Jk（a＋b＋）"
@@ -163235,7 +163238,7 @@
     "question": "有關紅血球生成素（EPO）之敘述，下列何者錯誤？",
     "options": {
       "A": "EPO主要由腎臟腎絲球旁juxtaglomerular（JG）cell分泌",
-      "B": "⻑時間在高山上生活，血清EPO量可能上升，進而造成紅血球數量增多",
+      "B": "長時間在高山上生活，血清EPO量可能上升，進而造成紅血球數量增多",
       "C": "慢性阻塞性肺病（COPD）病人，通常血清EPO量會上升",
       "D": "當腎臟細胞hypoxia-inducible factor（HIF）表現量上升時，血中EPO量會上升"
     },
@@ -163674,8 +163677,8 @@
     "number": 67,
     "question": "當結合檢驗前風險（pretest probability）臨床評估時，下列那項檢驗最適合排除肺動脈栓塞？",
     "options": {
-      "A": "D⼆聚體（d-dimer）定性檢驗",
-      "B": "D⼆聚體（d-dimer）定量檢驗",
+      "A": "D二聚體（d-dimer）定性檢驗",
+      "B": "D二聚體（d-dimer）定量檢驗",
       "C": "纖維蛋白裂解產物（FDP）定性檢驗",
       "D": "纖維蛋白裂解產物（FDP）定量檢驗"
     },
@@ -164314,7 +164317,7 @@
     "subject_name": "臨床血清免疫學",
     "stage_id": 10,
     "number": 18,
-    "question": "相對於正常細胞，癌細胞對生⻑因子及血清之需求度為何？",
+    "question": "相對於正常細胞，癌細胞對生長因子及血清之需求度為何？",
     "options": {
       "A": "增加",
       "B": "降低",
@@ -164396,7 +164399,7 @@
     "question": "下列何種疫苗之接種可作為惡性腫瘤之非特異性免疫療法？",
     "options": {
       "A": "卡介苗（BCG）",
-      "B": "狂⽝病毒疫苗",
+      "B": "狂犬病毒疫苗",
       "C": "麻疹疫苗",
       "D": "B型肝炎疫苗"
     },
@@ -164676,7 +164679,7 @@
     "subject_name": "臨床血清免疫學",
     "stage_id": 10,
     "number": 36,
-    "question": "在癌症末期之免疫抑制微環境（immunosuppressive microenvironment）對腫瘤生⻑有益，下列何種分子比 較少發現在此微環境中？",
+    "question": "在癌症末期之免疫抑制微環境（immunosuppressive microenvironment）對腫瘤生長有益，下列何種分子比 較少發現在此微環境中？",
     "options": {
       "A": "IDO（indoleamine-2,3-dioxygenase）",
       "B": "TGF-beta",
@@ -164856,7 +164859,7 @@
     "subject_name": "臨床病毒學",
     "stage_id": 11,
     "number": 45,
-    "question": "下列何種病毒的基因體（genome）最⻑？",
+    "question": "下列何種病毒的基因體（genome）最長？",
     "options": {
       "A": "parvovirus",
       "B": "Kaposi's sarcoma-associated herpesvirus",
@@ -165118,10 +165121,10 @@
     "number": 58,
     "question": "下列敘述何者為非？",
     "options": {
-      "A": "可⽤螢光染⾊法，確認、區分herpes simplex virus type-1（HSV-1）與 HSV-2的型別",
+      "A": "可用螢光染色法，確認、區分herpes simplex virus type-1（HSV-1）與 HSV-2的型別",
       "B": "varicella-zoster virus（VZV）較難培養，最好將檢體立刻接種於細胞",
       "C": "A549細胞是培養cytomegalovirus（CMV）最好的細胞",
-      "D": "CMV感染細胞所產⽣的細胞病變可能於幾天或幾週後才出現"
+      "D": "CMV感染細胞所產生的細胞病變可能於幾天或幾週後才出現"
     },
     "answer": "C",
     "explanation": ""
@@ -165254,7 +165257,7 @@
     "subject_name": "臨床病毒學",
     "stage_id": 11,
     "number": 65,
-    "question": "下列何種病毒的感染，最可能造成新生兒生⻑遲緩、黃疸、肝脾腫大、小腦症及視網膜炎？",
+    "question": "下列何種病毒的感染，最可能造成新生兒生長遲緩、黃疸、肝脾腫大、小腦症及視網膜炎？",
     "options": {
       "A": "人類巨細胞病毒（human cytomegalovirus）",
       "B": "第一型人類免疫缺乏病毒（human immunodeficiency virus type 1, HIV-1）",
@@ -165276,7 +165279,7 @@
     "number": 66,
     "question": "下列何者為人類腫瘤病毒？",
     "options": {
-      "A": "B19細⼩病毒（parvovirus B19）",
+      "A": "B19細小病毒（parvovirus B19）",
       "B": "Norwalk病毒（Norwalk virus）",
       "C": "人類乳突病毒（human papillomavirus）",
       "D": "水痘病毒（varicella-zoster virus）"
@@ -165436,7 +165439,7 @@
     "question": "有關目前臨床上常用的HIV檢驗，下列何者錯誤？",
     "options": {
       "A": "空窗期一般是指病毒抗原偵測不到的時期，平均期間為感染後3個月",
-      "B": "臨床實驗室常用⻄方墨點法（Western blot）作為確認試驗",
+      "B": "臨床實驗室常用西方墨點法（Western blot）作為確認試驗",
       "C": "目前已有血清學快篩試劑可區分HIV-1與HIV-2",
       "D": "可用唾液來做篩檢（salivary antibody test）"
     },
@@ -166041,7 +166044,7 @@
       "A": "置於-20°C",
       "B": "置於4°C",
       "C": "添加HCl",
-      "D": "添加fructosereaction（MAR）試驗陰性結果，顯⽰附著到乳膠顆粒的可動性精蟲比例最多為多"
+      "D": "添加fructosereaction（MAR）試驗陰性結果，顯示附著到乳膠顆粒的可動性精蟲比例最多為多"
     },
     "answer": "A",
     "explanation": ""
@@ -166160,7 +166163,7 @@
     "options": {
       "A": "班氏絲蟲（Wuchereria bancrofti）",
       "B": "犬心絲蟲（Dirofilaria immitis）",
-      "C": "枯⻄氏錐蟲（Trypanosoma cruzi）",
+      "C": "枯西氏錐蟲（Trypanosoma cruzi）",
       "D": "主要利什曼原蟲（Leishmania major）"
     },
     "answer": "C",
@@ -166198,7 +166201,7 @@
     "number": 32,
     "question": "下列何者不是薑片蟲（Fasciolopsis buski）成蟲的特徵？",
     "options": {
-      "A": "成蟲⻑度大於2厘米（cm）",
+      "A": "成蟲長度大於2厘米（cm）",
       "B": "睪丸呈分枝狀且上下排列",
       "C": "腸道呈網狀分枝狀",
       "D": "腹吸盤比口吸盤大"
@@ -166240,7 +166243,7 @@
     "options": {
       "A": "岡比亞錐蟲（Trypanosoma brucei gambiense）",
       "B": "熱帶利什曼原蟲（Leishmania tropica）",
-      "C": "枯⻄氏錐蟲（Trypanosoma cruzi）",
+      "C": "枯西氏錐蟲（Trypanosoma cruzi）",
       "D": "主要利什曼原蟲（Leishmania major）"
     },
     "answer": "A",
@@ -166508,7 +166511,7 @@
       "A": "單股結構多型性（Single-strand conformation polymorphism, SSCP）",
       "B": "增幅限制酶切位點（Amplified created restriction sites, ACRS）",
       "C": "化學切割錯誤鹼基（Chemical cleavage of mismatch duplexes, CCM）",
-      "D": "限制⻑度多型性（Restriction fragment length polymorphism, RFLP）"
+      "D": "限制長度多型性（Restriction fragment length polymorphism, RFLP）"
     },
     "answer": "A",
     "explanation": ""
@@ -166706,7 +166709,7 @@
     "question": "染色體5q-代表的意義為何？",
     "options": {
       "A": "第五號染色體整條缺失",
-      "B": "第五號染色體⻑臂缺失",
+      "B": "第五號染色體長臂缺失",
       "C": "第五號染色體短臂缺失",
       "D": "第五號染色體centromere兩邊都是q"
     },
@@ -166809,9 +166812,9 @@
     "question": "下列關於人類白血球抗原（HLA）混型難辨（Ambiguity）的敘述，何者錯誤？",
     "options": {
       "A": "常發現於同型合子（Homozygote）的等位基因",
-      "B": "⾎清學實驗發現有交叉反應（Cross-reaction）",
-      "C": "B*07:33/B*07:35表⽰這兩個基因型都可能",
-      "D": "B*07:33-B*07:36表⽰中間四個基因型都可能"
+      "B": "血清學實驗發現有交叉反應（Cross-reaction）",
+      "C": "B*07:33/B*07:35表示這兩個基因型都可能",
+      "D": "B*07:33-B*07:36表示中間四個基因型都可能"
     },
     "answer": "A",
     "explanation": ""
@@ -170794,8 +170797,8 @@
     "options": {
       "A": "sodium citrate",
       "B": "heparin",
-      "C": "Na 2 EDTA",
-      "D": "K2EDTA-］/［H2CO3］之比值為何？"
+      "C": "Na2EDTA",
+      "D": "K2EDTA"
     },
     "answer": "B",
     "explanation": ""
@@ -314113,7 +314116,7 @@
     "subject_name": "臨床血液學",
     "stage_id": 3,
     "number": 40,
-    "question": "其骨髓抹片如附圖所示，則左圖中細箭頭所指的細胞是下列何者？",
+    "question": "【題組情境】某47 歲女性因全身不明原因瘀血，且有暈眩的現象而到急診處就診。血液資料如下：Hb 10.7 g/dL,PLT 27000/µL, WBC 2000/µL，分類發現blast 3%, promyelocyte 17%, segmented neutrophil 23%,lymphocyte 49%, normoblasts 2/100 WBC。依此回答下列第40 題至第44 題。\n\n其骨髓抹片如附圖所示，則左圖中細箭頭所指的細胞是下列何者？",
     "options": {
       "A": "Lymphocytes",
       "B": "Monocytes",
@@ -314136,7 +314139,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 41,
-    "question": "附圖中左圖及右圖粗箭頭所指的細胞中的細棒狀物體是下列何者？",
+    "question": "【題組情境】某47 歲女性因全身不明原因瘀血，且有暈眩的現象而到急診處就診。血液資料如下：Hb 10.7 g/dL,PLT 27000/µL, WBC 2000/µL，分類發現blast 3%, promyelocyte 17%, segmented neutrophil 23%,lymphocyte 49%, normoblasts 2/100 WBC。依此回答下列第40 題至第44 題。\n\n附圖中左圖及右圖粗箭頭所指的細胞中的細棒狀物體是下列何者？",
     "options": {
       "A": "Döhle body",
       "B": "Auer rod",
@@ -314157,7 +314160,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 42,
-    "question": "附圖中左圖及右圖粗箭頭所指的細胞中的細棒狀物體，是下列何種物質不正常聚集的結果？",
+    "question": "【題組情境】某47 歲女性因全身不明原因瘀血，且有暈眩的現象而到急診處就診。血液資料如下：Hb 10.7 g/dL,PLT 27000/µL, WBC 2000/µL，分類發現blast 3%, promyelocyte 17%, segmented neutrophil 23%,lymphocyte 49%, normoblasts 2/100 WBC。依此回答下列第40 題至第44 題。\n\n附圖中左圖及右圖粗箭頭所指的細胞中的細棒狀物體，是下列何種物質不正常聚集的結果？",
     "options": {
       "A": "Acid phosphatase",
       "B": "Alkaline phosphatase",
@@ -314178,7 +314181,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 43,
-    "question": "此病人特有的基因變化最有可能是下列何者？",
+    "question": "【題組情境】某47 歲女性因全身不明原因瘀血，且有暈眩的現象而到急診處就診。血液資料如下：Hb 10.7 g/dL,PLT 27000/µL, WBC 2000/µL，分類發現blast 3%, promyelocyte 17%, segmented neutrophil 23%,lymphocyte 49%, normoblasts 2/100 WBC。依此回答下列第40 題至第44 題。\n\n此病人特有的基因變化最有可能是下列何者？",
     "options": {
       "A": "PML-RARα",
       "B": "CBFB-MYH11",
@@ -314198,7 +314201,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 44,
-    "question": "下列何者最有可能是治療此病人之第一線用藥？",
+    "question": "【題組情境】某47 歲女性因全身不明原因瘀血，且有暈眩的現象而到急診處就診。血液資料如下：Hb 10.7 g/dL,PLT 27000/µL, WBC 2000/µL，分類發現blast 3%, promyelocyte 17%, segmented neutrophil 23%,lymphocyte 49%, normoblasts 2/100 WBC。依此回答下列第40 題至第44 題。\n\n下列何者最有可能是治療此病人之第一線用藥？",
     "options": {
       "A": "Hydroxyurea",
       "B": "Interferon",
@@ -323951,7 +323954,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 56,
-    "question": "如圖中箭頭所示，則那些不正常血球是什麼細胞？",
+    "question": "【題組情境】某84 歲男性因近日來體重急速下降，並且有全身倦怠，意識不清的現象而被家屬帶到急診求醫。其血液資料如下：Hb 7.8 g/dL, PLT 52 k/µL, WBC 52480/µL，白血球分類中有高達82%的不正常血球。依此回答第56 題至第59 題。\n\n如圖中箭頭所示，則那些不正常血球是什麼細胞？",
     "options": {
       "A": "atypical lymphocytes",
       "B": "plasma cells",
@@ -323974,7 +323977,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 57,
-    "question": "從上圖判斷，此病人的下列何種血清數值很有可能偏高？",
+    "question": "【題組情境】某84 歲男性因近日來體重急速下降，並且有全身倦怠，意識不清的現象而被家屬帶到急診求醫。其血液資料如下：Hb 7.8 g/dL, PLT 52 k/µL, WBC 52480/µL，白血球分類中有高達82%的不正常血球。依此回答第56 題至第59 題。\n\n從上圖判斷，此病人的下列何種血清數值很有可能偏高？",
     "options": {
       "A": "globulin",
       "B": "albumin",
@@ -323995,7 +323998,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 58,
-    "question": "對此病人血液病的進一步診斷，下列何者最不恰當？",
+    "question": "【題組情境】某84 歲男性因近日來體重急速下降，並且有全身倦怠，意識不清的現象而被家屬帶到急診求醫。其血液資料如下：Hb 7.8 g/dL, PLT 52 k/µL, WBC 52480/µL，白血球分類中有高達82%的不正常血球。依此回答第56 題至第59 題。\n\n對此病人血液病的進一步診斷，下列何者最不恰當？",
     "options": {
       "A": "Immunofixation",
       "B": "Immunophenotyping",
@@ -324015,7 +324018,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 59,
-    "question": "下列那一種細胞表面標記對其不正常血球最具有特異性？",
+    "question": "【題組情境】某84 歲男性因近日來體重急速下降，並且有全身倦怠，意識不清的現象而被家屬帶到急診求醫。其血液資料如下：Hb 7.8 g/dL, PLT 52 k/µL, WBC 52480/µL，白血球分類中有高達82%的不正常血球。依此回答第56 題至第59 題。\n\n下列那一種細胞表面標記對其不正常血球最具有特異性？",
     "options": {
       "A": "CD19",
       "B": "CD20",

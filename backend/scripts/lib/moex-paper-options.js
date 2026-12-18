@@ -213,6 +213,50 @@ function readPaperOptions(mupdf, buf) {
   lines.sort((a, b) => a.pg - b.pg || a.y - b.y || a.x - b.x);
   spliceOrphanRuns(lines);
   mergeContiguousRuns(lines);
+  /*
+   * 第三種版型：標記印在「前一行的行尾」。
+   * 103 年醫師一階那批卷，mupdf 吐出來的 run 順序是
+   *   [題幹…Ⓐ][僅②③ Ⓑ][僅①②③ Ⓒ][①②③④ Ⓓ][僅②④]
+   * ——每一格的標記都黏在它**前面**那一行的尾巴，行首一個標記都沒有，
+   * 所以下面的 ok 恆為 false，整卷被當成「認不得選項標記」靜默跳過。
+   * 只在「行首標記 0、行尾標記夠多」時才動手：單純把行尾標記搬到下一行開頭。
+   * 門檻訂 8 是為了不讓偶發的一兩個行尾標記觸發全卷改寫。
+   */
+  {
+    /*
+     * 先按容差把同一視覺列併回去再搬標記。同列的格子 y 可能差 1~2px
+     *（護理 103100 #17 的「ad 表示「各」」y=295，其餘三格 y=296），
+     * 照 y 再 x 排會把最後一格甩到整列最前面，於是 Ⓐ 搬到它頭上、
+     * Ⓓ 搬到下一題的題號「18」上，解出 D=「18」這種鬼選項。
+     * 只在這個 block 內重排 —— 全域排序動不得，會波及 3,404 卷本來就正常的卷。
+     */
+    const byY = lines.map((l, k) => k).sort((p, q) => lines[p].pg - lines[q].pg || lines[p].y - lines[q].y);
+    const rowOf = new Array(lines.length);
+    let row = 0, base = null, basePg = null;
+    for (const k of byY) {
+      if (base === null || lines[k].pg !== basePg || lines[k].y - base > 2) { row++; base = lines[k].y; basePg = lines[k].pg; }
+      rowOf[k] = row;
+    }
+    const reordered = lines.map((l, k) => k)
+      .sort((p, q) => rowOf[p] - rowOf[q] || lines[p].x - lines[q].x)
+      .map((k) => lines[k]);
+    const headN = lines.filter((l) => MARK[l.t[0]]).length;
+    const tailIdx = [];
+    for (let k = 0; k < lines.length; k++) {
+      const t = lines[k].t.replace(/\s+$/, '');
+      if (t.length > 1 && MARK[t[t.length - 1]]) tailIdx.push(k);
+    }
+    if (headN === 0 && tailIdx.length >= 8) {
+      lines.length = 0; lines.push(...reordered);
+      for (const k of tailIdx) {
+        const t = lines[k].t.replace(/\s+$/, '');
+        const mk = t[t.length - 1];
+        lines[k].t = t.slice(0, -1);
+        if (k + 1 < lines.length) lines[k + 1].t = mk + lines[k + 1].t;
+      }
+      for (let k = lines.length - 1; k >= 0; k--) if (!lines[k].t.trim()) lines.splice(k, 1);
+    }
+  }
   const ok = lines.some(l => MARK[l.t[0]]);
   /*
    * 沒有 PUA 標記不代表這卷解析不了 —— 醫事類（醫師／牙醫／獸醫／放射師／

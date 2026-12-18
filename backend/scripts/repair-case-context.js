@@ -26,7 +26,10 @@ const APPLY = process.argv.includes('--apply');
 const only = (process.argv.find(a => a.startsWith('--exam=')) || '').split('=')[1];
 
 // 「情況：」「情境：」「案例：」都見過；後面一定接「回答第N題至第M題」的宣告
-const CASE_HEAD = /^(情況|情境|案例|題組)\s*[：:]/;
+// 「情況**題**：」也是同一種寫法（nursing 104030 精神科與社區衛生護理學 #71–#73
+// 的「情況題：張護理師受僱於『愛愛幼稚園』…依上文回答第71 題至73 題」），
+// 沒有這個「題」字的話整批認不得，那幾題在題庫裡就是無頭句子。
+const CASE_HEAD = /^(情況|情境|案例|題組)題?\s*[：:]/;
 const RANGE = /回答\s*(?:下列)?\s*第\s*(\d{1,3})\s*題\s*(?:至|到|[-~～])\s*第?\s*(\d{1,3})\s*題/;
 const norm = s => String(s == null ? '' : s).normalize('NFC')
   .replace(/[\u0080-\u009f­​-‏-�]/g, '')
@@ -109,7 +112,20 @@ const norm = s => String(s == null ? '' : s).normalize('NFC')
             console.log(`${APPLY ? '✓' : '·'} ${exam} ${code} ${subject} #${n}`);
             console.log(`    原: ${String(q.question).replace(/\s+/g, ' ').slice(0, 56)}`);
             console.log(`    補: 【題組情境】${ctx.replace(/\s+/g, ' ').slice(0, 56)}…`);
-            if (APPLY) { q.question = `【題組情境】${ctx}\n\n${q.question}`; touched = true; }
+            /*
+             * 有些題已經被 inline-followup-context 併過一次【題組情境】（裝的是
+             * 根題的**題幹**）。直接再前置一個會變成兩個【題組情境】，
+             * 畫面上看起來就是壞的。真正的情境要排在最前面，與原本那段
+             * 合併在同一個標記底下。
+             */
+            if (APPLY) {
+              const MARK2 = '【題組情境】';
+              const cur = String(q.question || '');
+              q.question = cur.startsWith(MARK2)
+                ? `${MARK2}${ctx}\n\n${cur.slice(MARK2.length).replace(/^\s+/, '')}`
+                : `${MARK2}${ctx}\n\n${cur}`;
+              touched = true;
+            }
             fixed++;
           }
         }

@@ -245,9 +245,33 @@ function dedupTail(s) {
  * @param reject 額外的拒收判準 (stem, options) => string|null
  * @returns {{ok:true, stem, options, answer}|{ok:false, reason:string}}
  */
+/*
+ * 同一列被切成好幾個互相重疊一個字的 run，直接串起來會把邊界那個字印兩次：
+ *   「…藥物設計，是」＋「是利用…胺基酸的」＋「的差異？」
+ *   → 「…藥物設計，是是利用…胺基酸的的差異？」（pharma1 111020 卷一 #70）
+ * off（pdfQuestions）那條路徑沒有走幾何去重，off2（readPaperOptions）有，
+ * 走的就是 lib/moex-run-overlap.js 的 joinRuns。
+ *
+ * 所以 off 的題幹只要**可證明**是 off2 的「每個邊界字重複一次」版本，就改用 off2 的。
+ * 判準是可驗證的，不是猜的：把 off 題幹裡「與前一字相同」的字逐一拿掉之後，
+ * 必須跟 off2 的題幹一字不差。對不上就一個字都不動（中文的疊字是合法的，
+ * 「漸漸」「高高」不能亂收）。
+ */
+const collapseDoubles = (t) => String(t).replace(/(.)\1/g, '$1');
+function pickStemSrc(paper, num) {
+  const a = paper.off.get(+num) || paper.off.get(String(num));
+  const b = paper.off2 && (paper.off2.get(+num) || paper.off2.get(String(num)));
+  if (!a) return b || null;
+  if (!b || !b.stem || !a.stem) return a;
+  if (a.stem !== b.stem && collapseDoubles(a.stem) === collapseDoubles(b.stem)
+      && b.stem.length < a.stem.length) {
+    return { ...a, stem: b.stem };
+  }
+  return a;
+}
+
 function rebuildOne(paper, q, reject) {
-  const src = paper.off.get(+q.number) || paper.off.get(String(q.number))
-    || (paper.off2 && (paper.off2.get(+q.number) || paper.off2.get(String(q.number))));
+  const src = pickStemSrc(paper, q.number);
   if (!src) return { ok: false, reason: '原卷解不到這個題號' };
   let stem = deFurniture(String(src.stem || '').replace(/^[\s.．、]+/, ''));
   stem = dedupTail(stem);

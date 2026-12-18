@@ -106,12 +106,24 @@ function splitAt(q) {
         const key = splitAt(q);
         const tail = skeleton(q.question).slice(-14);
         const head = skeleton(q.options[key]).slice(0, 10);
-        const r = rebuildOne(paper, q, (stem) => {
+        const r = rebuildOne(paper, q, (stem, o) => {
           const sk = skeleton(stem);
           // 身分驗證：題庫題幹的尾段、以及那一格問句的開頭，都要在原卷題幹裡
           if (tail.length >= 8 && !sk.includes(tail)) return '原卷那一題跟題庫的題幹對不起來';
-          if (head.length >= 6 && !sk.includes(head)) return '那一格的問句在原卷題幹裡找不到';
-          return null;
+          if (head.length >= 6 && !sk.includes(head)) return null;  // 下面還有第二條路
+          /*
+           * 第二條認同路徑：碎片格裡塞的可能是**別題**的句子。
+           *   pharma1 111020 卷一 #70 的 C 格是「serine 與valine 下列何種骨架? …」，
+           *   「下列何種骨架?」其實是同卷 #69 的題幹，當然不會出現在 #70 裡，
+           *   於是上面那條規則把一題修得動的題擋了下來。
+           * 改用更強的證據：**其餘三格與原卷逐字相同**，而且題庫題幹是原卷題幹的前綴
+           *   —— 四格裡三格對得上、題幹又是同一句的開頭，這一格不可能是別題的。
+           */
+          const others = ['A', 'B', 'C', 'D'].filter((x) => x !== key);
+          const sameOthers = others.every((x) => skeleton(q.options[x]) === skeleton(o[x]));
+          const prefix = skeleton(q.question).length >= 8 && sk.startsWith(skeleton(q.question));
+          if (sameOthers && prefix) return null;
+          return '那一格的問句在原卷題幹裡找不到';
         });
         if (!r.ok) { hidden.push({ exam, q, key, reason: r.reason }); continue; }
         let ctx = null;

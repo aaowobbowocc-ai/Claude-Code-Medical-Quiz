@@ -22,6 +22,15 @@ for (let i = 0; i <= 9; i++) PUA_CIRCLE[String.fromCodePoint(0xe0c6 + i)] = Stri
  *    只吃掉前半截會留下「-11150」黏在選項尾巴（關務 111050 英文 #5 的 D 變成
  *    「terminated -11150」），而且短到長度失衡檢查看不出來。
  */
+/*
+ * 康熙部首（U+2F00 區）與 CJK 部首補充（U+2E80 區）：⼀⾺⽣ 看起來跟 一馬生 一樣，
+ * 但 NFC **不會**收掉它們（只有 NFKC 會），而整串 NFKC 會把 ① 壓成 1、＋ 壓成 +。
+ * 所以只對這個區段逐字做 NFKC。108030 那一整場就是這樣帶進 62 個字。
+ * 見 project_nfc_normalize。
+ */
+const KANGXI = /[\u2e80-\u2fdf]/g;
+const deKangxi = (t) => String(t == null ? '' : t).replace(KANGXI, (c) => c.normalize('NFKC'));
+
 const FURNITURE = /代號[：:]\s*\d{3,6}(?:\s*[－\-—–]\s*\d{3,6})*|頁次[：:]\s*\d+\s*[－\-—–]\s*\d+|座號[：:]\s*_+/g;
 
 /*
@@ -202,7 +211,7 @@ function readPaperOptions(mupdf, buf) {
         // 考選部的 PDF 夾帶大量 CJK 相容表意文字（力 U+F98A 看起來跟 U+529B 一樣），
         // 不在這裡收掉的話會一路寫進題庫，搜尋與比對全部靜默失效
         // ——99 年那批就這樣帶進 44,469 個字。見 project_nfc_normalize。
-        const t = (l.text || '').normalize('NFC').replace(FURNITURE, ''); if (!t.trim()) continue;
+        const t = deKangxi((l.text || '').normalize('NFC')).replace(FURNITURE, ''); if (!t.trim()) continue;
         lines.push({ pg, y: l.bbox.y, x: l.bbox.x, w: l.bbox.w || 0, t });
       }
     } catch { /* 這頁抽不到文字 */ }
@@ -497,4 +506,5 @@ function joinRow(runs) {
   return out;
 }
 
-module.exports = { MARK, PUA_CIRCLE, decode, nz, readPaperOptions };
+module.exports = {
+  deKangxi, MARK, PUA_CIRCLE, decode, nz, readPaperOptions };

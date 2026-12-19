@@ -23,6 +23,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { fetchPdf, buildMoexUrl } = require('./pdf-fetcher');
 const { sameName, skeleton } = require('./moex-normalize');
+const { deKangxi } = require('./moex-paper-options');
 
 const DIR = path.join(__dirname, '..', '..');
 const CODE_CACHE = path.join(DIR, '_tmp', 'moex-codes.json');
@@ -191,7 +192,8 @@ async function pdfText(buf) {
   let all = '';
   for (let p = 0; p < doc.countPages(); p++) {
     const st = JSON.parse(doc.loadPage(p).toStructuredText('preserve-whitespace').asJSON());
-    for (const b of st.blocks || []) for (const l of b.lines || []) all += (l.text || '') + ' ';
+    // 康熙部首要在這裡收掉，NFC 不管它 —— 見 moex-paper-options 的 deKangxi
+    for (const b of st.blocks || []) for (const l of b.lines || []) all += deKangxi(l.text || '') + ' ';
   }
   return all;
 }

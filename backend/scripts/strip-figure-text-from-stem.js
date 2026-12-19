@@ -111,7 +111,14 @@ async function pageLines(buf) {
        *   (2) 尾段是被攝平的表格（數字黏成一串）—— 選項长什麼樣都有可能
        * 兩種都要過後面那三道闘：有圖、原卷重建是前綴、截完收在句末標點。
        */
-      const byMarks = OPTS_ALL_MARKS(q) && new RegExp(`[${MARK_CHARS}]`).test(tailSeg);
+      /*
+       * 原本這裡還要求**尾段自己帶標籤字**，漏掉一整類：
+       * tcm2 102110 #17「血症或月經病可選下圖中何穴治療？厥陰俞上髎次髎中髎」
+       * 選項是甲乙丙丁，但黏進題幹的是圖上的**穴位名**，一個甲乙丙丁都沒有。
+       * 「選項四格都只是標籤」本身就已經說明題幹問完就該結束了 ——
+       * 真正的判準是後面那道原卷字高閘，不是尾段長相。所以這裡只排除攤平表格型。
+       */
+      const byMarks = OPTS_ALL_MARKS(q) && !looksLikeFlatTable;
       if (!tailSeg || !(byMarks || looksLikeFlatTable)) continue;
       const myTag = `${q.exam_code}#${q.number}`;
       if (!byMarks && !ALLOW.has(myTag) && !PROBE) {

@@ -19344,15 +19344,12 @@
       "A": "behavior approach",
       "B": "PROMPT treatment approach",
       "C": "multiple phonemic approach",
-      "D": "wedge approach情況：根據舌頭運動功能，把舌頭分成①tip ②blade ③dorsum ④root ⑤body（如圖一）。依此回答下列第41 題至第42 題。圖一h∕，使用到舌頭的那部分？"
+      "D": "wedge approach"
     },
     "answer": "D",
     "explanation": "",
     "exam_type": "high",
-    "_legacy_id": 30000786,
-    "images": [
-      "/question-images/speech-therapist_speech_100140_p4_40_0.webp"
-    ]
+    "_legacy_id": 30000786
   },
   {
     "id": "speech_100140_p4_41",
@@ -32626,9 +32623,9 @@
     "number": 56,
     "question": "以下何種情形,語言治療師執照會被廢止?①無故洩漏個案當事人的秘密 ②接受委託鑑定時,做不實的報告,且情節重大者 ③利用業務之便,獲取不當利益 ④受停業處分期間仍執行業務",
     "options": {
-      "A": "12",
-      "B": "34",
-      "C": "24",
+      "A": "①②",
+      "B": "③④",
+      "C": "②④",
       "D": "僅②"
     },
     "answer": "C",
@@ -38479,15 +38476,12 @@
       "A": "構音異常和音聲異常均是聲源部分的問題",
       "B": "構音異常和音聲異常均是濾波器部分的問題",
       "C": "構音異常是聲源部分的問題；音聲異常是濾波器部分的問題",
-      "D": "構音異常是濾波器部分的問題；音聲異常是聲源部分的問題 情況：根據下圖，請回答下列第70 題至第74 題。 ① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨ ⑩ 舌骨"
+      "D": "構音異常是濾波器部分的問題；音聲異常是聲源部分的問題"
     },
     "answer": "D",
     "explanation": "",
     "exam_type": "high",
-    "_legacy_id": 30000970,
-    "images": [
-      "/question-images/speech-therapist_speech_101110_p3_69_0.webp"
-    ]
+    "_legacy_id": 30000970
   },
   {
     "id": "speech_101110_p3_70",
@@ -38603,7 +38597,7 @@
       "A": "肩胛舌骨肌（omohyoid muscle）",
       "B": "胸骨甲狀肌（sternothyroid muscle）",
       "C": "莖突咽肌（stylopharyngeus muscle）",
-      "D": "胸鎖乳突肌（sternocleidomastoid muscle） 情況：下圖為舌外肌簡圖。請回答下列第75 題至第80 題。 ① ② ③ ④ ⑤ 舌骨 ⑥ ⑦ ⑧ ⑨"
+      "D": "胸鎖乳突肌（sternocleidomastoid muscle）"
     },
     "answer": "D",
     "explanation": "",
@@ -38889,9 +38883,9 @@
     "number": 6,
     "question": "無喉者的言語復健方式中,那項不需利用肺部的空氣來發聲?①氣動式人工助講器 ②電子式人工助講器 ③氣管食道語 ④食道語",
     "options": {
-      "A": "13",
-      "B": "24",
-      "C": "234",
+      "A": "①③",
+      "B": "②④",
+      "C": "②③④",
       "D": "僅②"
     },
     "answer": "B",
@@ -80301,7 +80295,7 @@
       "A": "造成PPA 最常見的病因是中風",
       "B": "PPA 患者的腦部病灶大多位於語言優勢腦的環薛氏裂區（perisylvian region）",
       "C": "PPA 可能與言語失用症合併出現",
-      "D": "在發病初期，最早出現的語言障礙是命名的問題 情況題：圖片命名（picture naming）的認知歷程包含下列：①object recognition ②motor execution ③activation of semantic memory ④activation of lexical memory ⑤phonetic programming。請 依上文回答第78 題至80 題："
+      "D": "在發病初期，最早出現的語言障礙是命名的問題"
     },
     "answer": "A",
     "explanation": "",
@@ -102832,10 +102826,10 @@
     "number": 68,
     "question": "下列有關/p/、/t/和/k/的敘述,正確的有那些?①發音方式(manner of articulation) 相同 ②發音部位(place of articulation) 不相同 ③ 嗓音起始時間(voice onset time)是/k/最長 ④對照華語,/p/、/t/和/k/依序是ㄆ、去和ㄎ",
     "options": {
-      "A": "僅14",
-      "B": "僅1②③",
+      "A": "僅①④",
+      "B": "僅①②③",
       "C": "僅①②④",
-      "D": "1234"
+      "D": "①②③④"
     },
     "answer": "B",
     "explanation": "",

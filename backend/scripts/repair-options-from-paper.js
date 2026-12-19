@@ -114,6 +114,68 @@ const KEYS = ['A', 'B', 'C', 'D'];
         const full = k => !!(got[k] && got[k].next && got[k].next !== 'text');
         const mine = k => nz(bank[k]);
         const mismatch = KEYS.filter(k => head(k).length >= 2 && !mine(k).startsWith(head(k)));
+
+        /*
+         * ── 選項尾巴黏著下一題的項目列 ────────────────────────────
+         * 組合題的 ①②③ 項目列印在兩題之間，解析器把它接到**上一題**最後一個
+         * 選項的後面：medlab 103090 #1 的 D 是「α①IgG②IgD③IgE④IgA」，
+         * 後半其實是第 2 題的清單；speech-therapist 101110 #69 的 D 尾巴
+         * 則是插圖上的標號。
+         *
+         * 這一家族既有判準完全看不到 —— mismatch 只收「原卷那一行**不是**題庫
+         * 選項的開頭」，而這裡開頭是對的、只是尾巴多出一截。
+         *
+         * 收得很緊，四個條件都要成立：
+         *   1. 四格裡只有一格帶圈號（真正的組合題四格都帶，不會進來）
+         *   2. 圈號前面還有字（整格就是「①②」的不動）
+         *   3. 切掉尾巴之後與原卷那一格**一字不差**（決定性，等於拿原卷當切點）
+         *   4. 原卷那一格是完整的一行，否則是題庫被截斷、不是多出來
+         */
+        if (!onlyKind || onlyKind === 'tail-list') {
+          const withC = KEYS.filter(k => /[\u2460-\u2473]/.test(decode(String(bank[k] == null ? '' : bank[k]))));
+          if (withC.length === 1) {
+            const k = withC[0];
+            const v = decode(String(bank[k] == null ? '' : bank[k]));
+            const i = v.search(/[\u2460-\u2473]/);
+            const kept = v.slice(0, i).replace(/[\s、，,：:；;]+$/, '').trim();
+            const pap = got[k] ? decode(got[k].fullRaw).trim() : '';
+            /*
+             * 形狀二：原卷**那一格自己也黏著東西**（題組引言、插圖標號），
+             * 所以「切掉尾巴後與原卷一字不差」對不上。
+             *   speech-therapist 101110 #74 原卷 D 是「胸鎖乳突肌（…）⑤ ⑥ ⑦」，
+             *   題庫 D 後面還多接了整段「情況：下圖為舌外肌簡圖…① ② …⑨」。
+             * 改拿「原卷那一格切在它自己第一個圈號之前」當正解。
+             *
+             * ⚠️ 一定要先確認**題庫與原卷真的不同**。不加這道閘的話，
+             * dental1 107100 #16「組織病理學下可見三種形態：①篩狀 ②管狀 ③實心」
+             * 這種「清單本來就屬於這一格」的好選項會被攔腰砍掉 ——
+             * 原卷印的就是那樣（nursing 111030 #54、ot 102020 #54、
+             * rt 113090 #39 同理，都已確認過原卷）。
+             */
+            const W = (t) => nz(t).replace(/\s+/g, '');
+            const pi = pap.search(/[\u2460-\u2473]/);
+            const papKept = (pi >= 0 ? pap.slice(0, pi) : pap).replace(/[\s、，,：:；;]+$/, '').trim();
+            if (i > 0 && kept && pap && W(v) !== W(pap) && papKept.length >= 4
+                && W(v).startsWith(W(papKept)) && W(v).length > W(papKept).length + 3
+                && /[\u2460-\u2473]/.test(v.slice(i)) && v.slice(i).codePointAt(0) === 0x2460) {
+              console.log(`${APPLY ? '✓' : '·'} [選項尾巴黏著項目列(原卷側也髒)] ${exam} ${code} ${subject} #${q.number} ${k} ans=${q.answer}`);
+              console.log(`    舊 ${JSON.stringify(String(bank[k]))}`);
+              console.log(`    新 ${JSON.stringify(papKept)}`);
+              if (APPLY) { q.options[k] = papKept; touched = true; changed++; }
+              tally['選項尾巴黏著項目列(原卷側也髒)'] = (tally['選項尾巴黏著項目列(原卷側也髒)'] || 0) + 1;
+              continue;
+            }
+            if (i > 0 && kept && pap && full(k) && nz(kept) === nz(pap)) {
+              console.log(`${APPLY ? '✓' : '·'} [選項尾巴黏著項目列] ${exam} ${code} ${subject} #${q.number} ${k} ans=${q.answer}`);
+              console.log(`    舊 ${JSON.stringify(String(bank[k]))}`);
+              console.log(`    新 ${JSON.stringify(kept)}`);
+              if (APPLY) { q.options[k] = kept; touched = true; changed++; }
+              tally['選項尾巴黏著項目列'] = (tally['選項尾巴黏著項目列'] || 0) + 1;
+              continue;
+            }
+          }
+        }
+
         if (!mismatch.length) continue;
 
         // ── 0. 題庫寫 (圖)、原卷其實是圈號組合 ───────────────────────

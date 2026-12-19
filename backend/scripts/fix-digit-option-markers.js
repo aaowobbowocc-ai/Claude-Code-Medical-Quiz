@@ -62,7 +62,16 @@ const DIGIT_CELL = /^(僅)?[1-9]{2,5}$/;
     for (const q of arr) {
       const cells = Object.values(q.options || {}).map((s) => String(s == null ? '' : s).trim());
       if (cells.length < 3) continue;
-      if (cells.filter((c) => DIGIT_CELL.test(c)).length < 3) continue;
+      /*
+       * 數字與圈號**混用**也要收：speech-therapist 106110 #68 的四格是
+       * 「僅14」「僅1②③」「僅①②④」「1234」—— 只有兩格是純數字，
+       * 舊的進場條件（三格以上純數字）看不到它，整題就這樣隱形。
+       * 判斷「是不是組合碼」改成「去掉圈號之後是不是組合碼」，
+       * 再要求至少有一格真的出現半形數字（全圈號的沒東西可修）。
+       * 後面三道閘（原卷那幾格要有圈號、去圈號後與題庫一字不差、官方答案相符）不變。
+       */
+      if (cells.filter((c) => DIGIT_CELL.test(deCircle(c).replace(/\s/g, ''))).length < 3) continue;
+      if (!cells.some((c) => /[1-9]/.test(c))) continue;
       const stem = String(q.question || '');
       const hasImg = Array.isArray(q.images) && q.images.length > 0;
       // 題幹自己也是純數字、又沒有圖 ⇒ 內部一致，不動
@@ -83,7 +92,12 @@ const DIGIT_CELL = /^(僅)?[1-9]{2,5}$/;
       const now = keys.map((k) => nz(q.options[k]));
       const want = keys.map((k) => nz(r.options[k]));
       if (want.some((w) => !/[\uE800-\uE813]/.test(w))) { held.push(`${exam} ${tag} ${q.subject}｜原卷那幾格也沒有圈號`); continue; }
-      if (keys.some((k, i) => nz(deCircle(want[i])) !== now[i])) {
+      /*
+       * 兩邊都要去圈號再比。只去原卷那一側的話，題庫**混用**數字與圈號的格子
+       * （「僅1②③」）永遠對不上 —— 比的是「同一組編號」，不是「怎麼寫」。
+       * 嚴格度不變：內容仍然要一字不差。
+       */
+      if (keys.some((k, i) => nz(deCircle(want[i])) !== nz(deCircle(now[i])))) {
         held.push(`${exam} ${tag} ${q.subject}｜原卷重解的選項去掉圈號後對不上題庫，不動`);
         continue;
       }

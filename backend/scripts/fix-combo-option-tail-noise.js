@@ -60,7 +60,53 @@ const trim = v => {
 
     for (const q of arr) {
       const keys = Object.keys(q.options || {})
-      if (!keys.length || !keys.every(k => isCombo(q.options[k]))) continue
+      if (!keys.length) continue
+
+      /*
+       * ── 第二種尾巴：黏的不是多餘圈號，而是**題幹項目列的逐字片段** ──
+       *   pt 108030 #60   B「僅②③④ ②梨狀肌」            → 「僅②③④」
+       *   pt 109020 #71   D「僅②③④ ②肌肉內肝醣存量減少③肝臟」→ 「僅②③④」
+       *   pharma2 109020 #63 A「僅① ②carbamazepine③lithium」 → 「僅①」
+       * 這一族既有判準全都看不到：四格不是「純組合碼」（進不了下面的主流程），
+       * 編號也不一定重複（pharma2 那題是 1,2,3，沒有重複可抓）。
+       *
+       * 訊號很硬：從某個圈號起算的那一截，**逐字出現在題幹的項目列裡**。
+       * 選項不可能原封不動抄一段題幹，所以那一截一定是解析時黏上去的。
+       * 取「能對上題幹的最長一截」當切點，再要求切完是乾淨的組合碼。
+       */
+      if (!keys.every(k => isCombo(q.options[k]))) {
+        const strip = s => String(s == null ? '' : s).replace(/[\s　]/g, '')
+          .replace(/（/g, '(').replace(/）/g, ')')
+        const stemS = strip(q.question)
+        const clean = keys.filter(k => isCombo(q.options[k]))
+        if (clean.length < 2) continue            // 乾淨的格子不足兩格，判不出是雜訊
+        const dirtyK = keys.filter(k => !isCombo(q.options[k]))
+        const next2 = {}
+        let ok = true
+        for (const k of dirtyK) {
+          const s = String(q.options[k])
+          let cut = -1
+          for (let i = 0; i < s.length; i++) {
+            if (!C.includes(s[i])) continue
+            const tail = s.slice(i)
+            // 整截都是圈號的不算（「①②」碰巧出現在題幹就會誤砍）
+            if (strip(tail).replace(new RegExp('[' + C + ']', 'g'), '').length < 2) continue
+            if (strip(tail).length >= 4 && stemS.includes(strip(tail))) { cut = i; break }
+          }
+          const kept = cut > 0 ? s.slice(0, cut).replace(/[\s、,，和及或]+$/, '') : null
+          if (!kept || !isCombo(kept) || !seq(kept).length) { ok = false; break }
+          next2[k] = kept
+        }
+        if (!ok) continue
+        for (const k of clean) next2[k] = String(q.options[k])
+        if (new Set(keys.map(k => seq(next2[k]).join(''))).size !== keys.length) { rej('截斷後四格不互異'); continue }
+        const tag2 = `${exam} ${q.exam_code} ${q.subject} #${q.number}`
+        console.log(`\nFIX ${tag2}（尾巴是題幹片段）`)
+        for (const k of keys) if (next2[k] !== String(q.options[k])) console.log(`   ${k}: ${q.options[k]} → ${next2[k]}`)
+        if (APPLY) { for (const k of keys) q.options[k] = next2[k]; dirty = true }
+        fixed++
+        continue
+      }
       const bad = keys.filter(k => !inc(seq(q.options[k])))
       if (!bad.length) continue
       const tag = `${exam} ${q.exam_code} ${q.subject} #${q.number}`

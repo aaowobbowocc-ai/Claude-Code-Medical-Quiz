@@ -24,6 +24,10 @@ const BK = path.join(__dirname, '..');
 const ONLY = (process.argv.find((a) => a.startsWith('--exam=')) || '').slice(7);
 const JSONOUT = (process.argv.find((a) => a.startsWith('--json=')) || '').slice(7);
 const APPLY = process.argv.includes('--apply');
+/* 被閘擋下的也寫出來。閘是為了「能不能自動套用」而設，不代表那些題沒問題 ——
+   閘一擋下的 410 筆裡就混著「組合題的項目列整列不見」這種真的壞題。 */
+const JSONALL = (process.argv.find((a) => a.startsWith('--json-all=')) || '').slice(11);
+const allRows = [];
 /* 尾巴超過這個長度的要逐題看過再寫（克漏字整段文章會中，見 112050 英文 #16 少 379 字）。 */
 const LONG_TAIL = Number((process.argv.find((a) => a.startsWith('--max-tail=')) || '--max-tail=120').split('=')[1]);
 const { atomicWriteJson } = require('./lib/atomic-write');
@@ -43,6 +47,23 @@ const MIN_TAIL = 8;
  *   6 尾巴沒有中日文字、沒有空白卻夾著數字＝插圖的座標／標籤列
  *     （pt 100030 #16 的「CurrentamplitudeCarrierfrequency10msec…」）
  */
+
+/*
+ * ⚠️ lib 的 nz() 會做 NFKC —— **① 會被壓成 1、全形逗號會被換掉**
+ *（同一個坑記在 project_orphan_combo_stems）。所以凡是要判斷圈號的地方
+ * 都不能用正規化過的 tail，必須回到原卷的原始字串切。
+ * 這裡把「正規化後的長度」換算回原字串的位置：逐字累加各自正規化後的長度。
+ */
+function rawTailOf(paper, normLen) {
+  const raw = String(paper);
+  let acc = 0;
+  for (let i = 0; i < raw.length; i++) {
+    acc += U(raw[i]).length;
+    if (acc >= normLen) return raw.slice(i + 1);
+  }
+  return '';
+}
+
 const CIRC = /[\u2460-\u2473]/g;
 const ordC = (c) => c.codePointAt(0) - 0x245f;
 /* 閘擋不住、人看出來的個案。寫死清單，加註為什麼。 */
@@ -51,17 +72,52 @@ const DENY = new Set([
   'tcm2|102110|17',              // 尾巴「下髎中膂俞白環俞」是穴位插圖的標籤列，不是題幹文字
 ]);
 
-function gateReason(bank, tail, options) {
-  if (/[？?。.！!：:；;」』）)\]】]$/.test(String(bank).trim())) return '題庫題幹本身已收尾';
+/** 尾巴是不是「一整列從 ① 開始的項目」。圈號判斷一律用原始字串（nz 會 NFKC 掉）。 */
+function isWholeItemList(bank, tail, options, rawTail) {
   const n = (t) => String(t || '').replace(/\s+/g, '').replace(/（/g, '(').replace(/）/g, ')');
+  if (/[\u2460-\u2473]/.test(String(bank))) return false;
+  if (!/^\s*[\u2460-\u2473]/.test(String(rawTail))) return false;
+  const tc = [...String(rawTail).matchAll(/[\u2460-\u2473]/g)].map((m) => m[0].codePointAt(0) - 0x245f);
+  if (tc.length < 2 || tc[0] !== 1) return false;
+  /*
+   * 含圖題的**座標軸標籤**長得跟項目列一模一樣 ——
+   * medlab 102030 #29「下圖中何者是異常疾病之判讀曲線？」原卷文字層是
+   * 「① 10 8 流 6 4 量 ② 2 L/Sec 0 2 ③ 4 6 ④ 8 6 5 4 3 2 1 0容 積（L）」，
+   * 圈號是圖上的曲線編號，中間夾的全是刻度數字。拿掉圈號後數字佔比過半就不是項目列。
+   */
+  const body = String(rawTail).replace(/[\u2460-\u2473]/g, '').replace(/\s+/g, '');
+  if (body.length && (body.match(/[0-9]/g) || []).length / body.length > 0.3) return false;
+  for (let i = 1; i < tc.length; i++) if (tc[i] !== tc[i - 1] + 1) return false;
+  for (const v of Object.values(options || {})) { const t = n(v); if (t.length >= 5 && tail.includes(t)) return false; }
+  return true;
+}
+
+function gateReason(bank, tail, options, rawTail) {
+  const n = (t) => String(t || '').replace(/\s+/g, '').replace(/（/g, '(').replace(/）/g, ')');
+  /*
+   * 閘一的例外：**組合題的項目列整列不見**。
+   * 「進行聽能訓練課程時，…下列何者由易至難的目標設定最有利？」題幹收在問號就結束，
+   * 而原卷後面還有「①/m/，/h/ ②/m/，/l/ ③/h/，/p/ ④/h/，/th/」。
+   * 四個選項是「①→②→③→④」這種組合，題幹卻一個項目都沒有 —— 完全無法作答。
+   * 條件抓很緊：題庫題幹裡一個圈號都沒有、尾巴**從 ① 開始**且逐一遞增、
+   * 尾巴不含選項文字。符合就不受閘一限制。
+   */
+  /*
+   * 確認是「一整列從 ① 開始、逐一遞增、不含選項文字」的項目列就直接放行 ——
+   * 它已經是形狀最明確的一種，後面每一道閘都會誤殺它：
+   * 閘一（題幹收在問號）本來就是它的特徵；閘六更要命 —— 正規化過的 tail 裡
+   * 「①/m/，/h/」已經被 NFKC 壓成「1m,h」，沒有中日文字又夾數字，正好命中。
+   */
+  if (isWholeItemList(bank, tail, options, rawTail)) return null;
+  if (/[？?。.！!：:；;」』）)\]】]$/.test(String(bank).trim())) return '題庫題幹本身已收尾';
   for (const v of Object.values(options || {})) { const t = n(v); if (t.length >= 5 && tail.includes(t)) return '尾巴含選項文字'; }
   const qm = [...tail.matchAll(/[？?]/g)].map((m) => m.index);
   if (qm.some((i) => i < tail.length - 3)) return '尾巴中間有問號(疑似下一題)';
-  const bc = [...n(bank).matchAll(CIRC)].map((m) => ordC(m[0]));
-  const tc = [...tail.matchAll(CIRC)].map((m) => ordC(m[0]));
-  if (bc.length && tc.length && tc[0] <= bc[bc.length - 1]) return '尾巴圈號重新從頭(是選項清單)';
-  if (bc.length >= 3 && tc.length === 0) return '題幹已列完項目、尾巴是別題';
-  if (!/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(tail) && /[0-9]/.test(tail) && tail.length > 8) return '尾巴像插圖標籤列';
+  const bc = [...String(bank).matchAll(CIRC)].map((m) => ordC(m[0]));
+  const tc2 = [...String(rawTail).matchAll(CIRC)].map((m) => ordC(m[0]));
+  if (bc.length && tc2.length && tc2[0] <= bc[bc.length - 1]) return '尾巴圈號重新從頭(是選項清單)';
+  if (bc.length >= 3 && tc2.length === 0) return '題幹已列完項目、尾巴是別題';
+  if (!/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(String(rawTail)) && /[0-9]/.test(tail) && tail.length > 8) return '尾巴像插圖標籤列';
   return null;
 }
 
@@ -104,10 +160,14 @@ function gateReason(bank, tail, options) {
       if (!b.startsWith(a)) continue;
       const tail = b.slice(a.length);
       if (tail.length < MIN_TAIL) continue;
-      const why = DENY.has(exam + '|' + code + '|' + q.number) ? '人工排除' : gateReason(bank, tail, q.options);
-      if (why) { tally[why] = (tally[why] || 0) + 1; continue; }
+      const why = DENY.has(exam + '|' + code + '|' + q.number) ? '人工排除' : gateReason(bank, tail, q.options, rawTailOf(paper, a.length));
+      if (why) {
+        tally[why] = (tally[why] || 0) + 1;
+        if (JSONALL) allRows.push({ exam, code, subject, id: q.id, n: q.number, answer: q.answer, bank, paper: String(paper), tailLen: tail.length, gate: why, options: q.options });
+        continue;
+      }
       rows.push({ exam, code, subject, id: q.id, n: q.number, answer: q.answer,
-        bank, paper: String(paper), tailLen: tail.length, long: tail.length > LONG_TAIL });
+        bank, paper: String(paper), tailLen: tail.length, long: tail.length > LONG_TAIL && !isWholeItemList(bank, tail, q.options, rawTailOf(paper, a.length)) });
     }
   }
   console.log('\n題幹被截斷：' + rows.length + ' 題');
@@ -118,6 +178,7 @@ function gateReason(bank, tail, options) {
   const longN = rows.filter((r) => r.long).length;
   console.log('其中尾巴 > ' + LONG_TAIL + ' 字（要逐題看）：' + longN + ' 題');
   if (JSONOUT) { fs.writeFileSync(JSONOUT, JSON.stringify(rows, null, 1)); console.log('→ ' + JSONOUT); }
+  if (JSONALL) { fs.writeFileSync(JSONALL, JSON.stringify(allRows, null, 1)); console.log('→ ' + JSONALL + '（被閘擋下 ' + allRows.length + ' 筆）'); }
 
   if (!APPLY) { console.log('\n(試跑；加 --apply 才寫入)'); return; }
   /*
@@ -142,7 +203,7 @@ function gateReason(bank, tail, options) {
     for (const r of list) {
       const q = byId.get(String(r.id));
       if (!q || String(q.question) !== r.bank) continue;   // 可重跑：已改過就跳過
-      q.question = r.paper.replace(/\s+/g, ' ').trim();
+      q.question = r.paper.replace(/\s+/g, ' ').trim().replace(/[>＞→\s]+$/, '');
       n++;
     }
     if (n) { atomicWriteJson(fp, d); wrote += n; console.log('  ✓ ' + f + ' ' + n + ' 題'); }

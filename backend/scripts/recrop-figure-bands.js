@@ -240,6 +240,25 @@ const JOBS = [
    */
   { tag: 'pharma1_105020_p4_q36', file: 'questions-pharma1.json', exam: 'pharma1', code: '105020', subject: '卷二', number: 36,
     page: 4, y0: 18, y1: 158, x0: 35, x1: 400 },
+  /*
+   * 以下六題是查「229 張看不到的 _patrol 圖」時順手抓出來的：
+   * 這些題的 images（使用者真正看到的那張）本身切壞了 —— 多半只切到
+   * 圖的一條（聽力圖只剩最底下的空白格線、六宮格只剩中間那個圖示）。
+   * 當年 patrol 補圖正是為了修這些，但 patrol 寫進 image_url 而前端
+   * images 優先，所以那次修完全沒生效。這次直接重切 images。
+   */
+  { tag: 'audiologist_100090_p2_q5', file: 'questions-audiologist.json', exam: 'audiologist', code: '100090', subject: '行為聽力學', number: 5,
+    page: 1, y0: 290, y1: 444, x0: 72, x1: 520 },          // 舊圖只有 80~120 dB 那幾條空格線，兩耳的曲線全不在
+  { tag: 'speech-therapist_100090_p3_q52', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '100090', subject: '基礎言語科學', number: 52,
+    page: 7, y0: 120, y1: 249, x0: 72, x1: 520 },          // 舊圖只有口腔矢狀面的頂端，X/Y 頻譜圖整個不見（那才是題目要問的）
+  { tag: 'speech-therapist_102030_p5_q52', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '102030', subject: '神經性溝通障礙學', number: 52,
+    page: 5, y0: 118, y1: 255, x0: 180, x1: 420 },         // 舊圖只有中間那個澆花圖示，題幹講的「六個問題」方框全沒切到
+  { tag: 'speech-therapist_102030_p5_q76', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '102030', subject: '神經性溝通障礙學', number: 76,
+    page: 7, y0: 372, y1: 424, x0: 72, x1: 520 },          // 積木堆最上面那顆被切掉
+  { tag: 'doctor2_101030_p5_q35', file: 'questions-doctor2.json', exam: 'doctor2', code: '101030', subject: '醫學(四)', number: 35,
+    page: 4, y0: 461, y1: 613, x0: 335, x1: 553 },         // 照片在選項「右邊」的半欄，不是下面；舊圖只切到一條皮膚
+  { tag: 'doctor2_100140_p5_q30', file: 'questions-doctor2.json', exam: 'doctor2', code: '100140', subject: '醫學(四)', number: 30,
+    page: 4, y0: 296, y1: 455, x0: 40, x1: 555 },          // 舊圖只切到照片的一橫條
 ];
 
 async function renderBand(buf, band) {

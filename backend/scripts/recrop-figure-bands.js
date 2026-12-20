@@ -232,6 +232,14 @@ const JOBS = [
     page: 2, y0: 84, y1: 212, x0: 370, x1: 575 },           // 題幹說「右側」—— 圖在選項右邊的欄外，Channel 1/2 交叉的葉狀圖
   { tag: 'tcm2_108020_p5_q37', file: 'questions-tcm2.json', exam: 'tcm2', code: '108020', subject: '中醫臨床醫學(三)', number: 37,
     page: 4, y0: 226, y1: 374, x0: 218, x1: 415 },          // 肩關節韌帶圖，標號 1/2/3 全部在圖上，四個選項都在問這三條
+  /*
+   * 這題一度被判成「尾段是題目本身的化合物列，不可截」—— 判錯了。
+   * 原卷 p4 的結構式底下**還有兩列圖說**（藥名 y=131、pKa y=145），
+   * 舊圖只切到結構式就停了，pKa 正是解題依據（CZE 遷移順序看解離狀態）。
+   * 圖說補回來之後，題幹尾端那段就真的只是洩漏出來的圖說。
+   */
+  { tag: 'pharma1_105020_p4_q36', file: 'questions-pharma1.json', exam: 'pharma1', code: '105020', subject: '卷二', number: 36,
+    page: 4, y0: 18, y1: 158, x0: 35, x1: 400 },
 ];
 
 async function renderBand(buf, band) {

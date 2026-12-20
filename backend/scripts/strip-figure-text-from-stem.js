@@ -51,7 +51,14 @@ const ALLOW = new Set(((arg('allow') || '').split(',').map((x) => x.trim()).filt
 const PROBE = process.argv.includes('--probe');
 if (PROBE && APPLY) { console.error('--probe 不能跟 --apply 一起用'); process.exit(1); }
 
-const MARK_CHARS = '①-⑳甲乙丙丁戊己庚辛壬癸';
+/*
+ * 標籤字不是只有①②③與甲乙丙丁：醫事類很多卷直接在圖上標 A~H
+ * （speech-therapist 100090 #25 的「圖中B、D、F 所指依序為下列何者？」，
+ * 圖上標著 E A B C D F H）。少了 A-Z 這一整族就永遠進不了場。
+ * 放寬只影響「要不要看這題」，截不截仍由後面三道閘決定（有圖、原卷重建
+ * 必須是題庫題幹的前綴、截完要收在句末標點），所以不會因此多截任何東西。
+ */
+const MARK_CHARS = '①-⑳甲乙丙丁戊己庚辛壬癸ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const nz = (s) => String(s == null ? '' : s).replace(/[\s\uE000-\uF8FF]/g, '');
 const norm = (s) => String(s == null ? '' : s).normalize('NFKC').replace(/[\s\uE000-\uF8FF]/g, '');
 
@@ -119,10 +126,42 @@ async function pageLines(buf) {
        * 真正的判準是後面那道原卷字高閘，不是尾段長相。所以這裡只排除攤平表格型。
        */
       const byMarks = OPTS_ALL_MARKS(q) && !looksLikeFlatTable;
-      if (!tailSeg || !(byMarks || looksLikeFlatTable)) continue;
+      /*
+       * 第三條進場路徑：尾段**一個中文字都沒有**，整段是西文標籤。
+       * speech-therapist 101110 基礎言語科學 #68 的尾段是
+       * 「head feet bone bone s t e r n u m v e r t e b r a cartilage cartilage A」
+       * —— 圖上的直排標注。這種題的選項是長敘述（外肋間肌…），
+       * OPTS_ALL_MARKS 認不得，整族就永遠進不了場。
+       * 一樣要過後面三道閘，所以放寬的只是「要不要看」。
+       */
+      const byLatin = !looksLikeFlatTable && !/[\u4e00-\u9fff]/.test(tailSeg) && tailSeg.replace(/\s/g, '').length >= 2;
+      if (!tailSeg || !(byMarks || byLatin || looksLikeFlatTable)) continue;
       const myTag = `${q.exam_code}#${q.number}`;
+      /*
+       * 原卷字高閘分不出「圖**裡**的標籤」與「圖**下面**的說明」—— 兩者都排得比正文小。
+       * radiology 109100 #29 的尾段是「（大箭號代表血流流速向右，虛線箭號代表各探頭
+       * 超音波發射方向）」：那段沒有印在圖上(切出來的圖只有 A~D 四個探頭)，而且不看
+       * 這句話根本答不出來。截掉就毀了這題。
+       * 所以尾段只要帶成句的中文就轉 HOLD，要人看過圖才放行；純標籤（A B C D）照舊自動修。
+       */
+      const prose = tailSeg.replace(new RegExp(`[${MARK_CHARS}]`, 'g'), '')
+        .replace(/[A-Za-z0-9\s\u00a0]/g, '').replace(/[^\u4e00-\u9fff]/g, '');
+      if (prose.length >= 3 && !ALLOW.has(myTag) && !PROBE) {
+        if (!process.argv.includes('--quiet')) console.log(`HOLD ${f.replace(/^questions-?|\.json$/g, '')} ${myTag} ${q.subject}｜尾段含中文敘述(${prose.length}字)，可能是答題必需的圖說，要先看過圖，再用 --allow=${myTag}`);
+        continue;
+      }
+      /*
+       * 西文標籤型也要人看過圖才放行，而且理由跟攤平表格型不同：
+       * 這一型最常見的狀況是**圖被裁得太緊、標籤根本沒切進去**
+       * （speech-therapist 101110 基礎言語科學 #62 的圖少了 Relaxation volume
+       * 與 Total lung volume 兩個軸標）。這時候題幹尾巴那串是圖上唯一還留著
+       * 的標籤，截掉等於把資訊刪光。要先把圖重切，再 --allow。
+       */
       if (!byMarks && !ALLOW.has(myTag) && !PROBE) {
-        if (!process.argv.includes('--quiet')) console.log(`HOLD ${f.replace(/^questions-?|\.json$/g, '')} ${myTag} ${q.subject}｜攤平表格型，要先看過圖確認表在圖裡，再用 --allow=${myTag}`);
+        const why = byLatin
+          ? `西文標籤型，要先確認圖有切到那些標籤(常見是圖裁太緊)，再用 --allow=${myTag}`
+          : `攤平表格型，要先看過圖確認表在圖裡，再用 --allow=${myTag}`;
+        if (!process.argv.includes('--quiet')) console.log(`HOLD ${f.replace(/^questions-?|\.json$/g, '')} ${myTag} ${q.subject}｜${why}`);
         continue;
       }
       /*

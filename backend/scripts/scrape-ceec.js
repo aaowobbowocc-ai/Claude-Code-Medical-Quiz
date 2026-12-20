@@ -17,6 +17,14 @@ const https  = require('https');
 const http   = require('http');
 const fs     = require('fs');
 const path   = require('path');
+/*
+ * ⚠️ pdf-parse 會把大考中心 PDF 的**逐字定位**還原成空白，西文整串被拆開：
+ * 「（Chinook wind）」變成「（C h i n o o k w i n d）」、「1941」變成「1 9 4 1」、
+ * 「0.098」變成「0 . 0 9 8」。全站有 232 題中過這招。
+ * 這裡沒有版面座標可以判斷哪個空白是詞界，分不出來，所以**爬完要再跑一次**：
+ *     node scripts/repair-letter-spacing.js --apply
+ * 那支回原卷用 mupdf 重讀（mupdf 不拆），只動空白、一個字都不改。
+ */
 const pdfParse = require('pdf-parse');
 const { stripPageFurniture, TOKENS } = require('./lib/ceec-page-furniture');
 const { passageContext } = require('./lib/cloze-blanks');

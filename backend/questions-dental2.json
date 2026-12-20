@@ -190239,7 +190239,7 @@
       "subject_name": "活動補綴",
       "stage_id": 10,
       "number": 22,
-      "question": "患者在進入全口無牙的狀態前,經醫師 原則?",
+      "question": "患者在進入全口無牙的狀態前，經醫師詳細解說拔牙的原因後，簽署拔牙同意書，符合醫學倫理中的那一個原則？",
       "options": {
         "A": "尊重自主原則（the principle of respect for autonomy）",
         "B": "不傷害原則（the principle of non-malificence）",
@@ -190277,12 +190277,12 @@
       "subject_name": "活動補綴",
       "stage_id": 10,
       "number": 24,
-      "question": "上顎可撤式局部義齒間接固位體(indi area)在任一條件下均可作為間接固位 (palatal horseshoe design)的一部 基底材料以樹脂較佳 5在沒有完全 ( j )的其他設計 起 量不足 熱過快 在包埋盒上的壓力不足 埋盒上的壓力不足 師詳細解說拔牙的原因後,簽署拔牙同意書,符合 espect for autonomy) -malificence) icence) ustice) plate)的敘述與臨床適應症,下列何者錯誤? 不需要遵循舌側桿的半梨形(half-pear shape) 用於舌側槓距離口底空間不足時 direct retainer)使用,若需要時,則須包含明 牙齒與牙齒楔隙(embrasure)而呈現扇形 irect retainer)的設計,下列敘述何者正確? 位 2使用皺摺(rugae)支撐來取得間接固位, 部分 3在僅剩前牙的上顎弓中,通常需要全腭覆 全覆蓋的情況下,間接固位體應與Kennedy class 起使用 合醫學倫理中的那一個 明確的鈎靠設計 1覆蓋皺摺區(rugae 通常是腭馬蹄形設計 覆蓋 4覆蓋皺摺區的 s II 義齒的主要連接體",
+      "question": "上顎可撤式局部義齒間接固位體（indirect retainer）的設計，下列敘述何者正確？①覆蓋皺摺區（rugae area）在任一條件下均可作為間接固位 ②使用皺摺（rugae）支撐來取得間接固位，通常是腭馬蹄形設計（palatal horseshoe design）的一部分 ③在僅剩前牙的上顎弓中，通常需要全腭覆蓋 ④覆蓋皺摺區的基底材料以樹脂較佳 ⑤在沒有完全覆蓋的情況下，間接固位體應與 Kennedy class II 義齒的主要連接體（major connectors）的其他設計一起使用",
       "options": {
-        "A": "12345",
-        "B": "僅2345",
-        "C": "僅23",
-        "D": "僅145"
+        "A": "①②③④⑤",
+        "B": "僅②③④⑤",
+        "C": "僅②③",
+        "D": "僅①④⑤"
       },
       "answer": "C"
     },
@@ -190793,7 +190793,7 @@
       "subject_name": "牙科材料",
       "stage_id": 8,
       "number": 51,
-      "question": "根管治療完成後之牙齒,其根柱(post 的高度在至少幾mm 以上時,根柱設計所",
+      "question": "根管治療完成後之牙齒，其根柱（post）的設計，在防止牙齒斷裂方面扮演重要的角色，但當剩餘冠部齒質的高度在至少幾mm 以上時，根柱設計所扮演的角色就較為不重要？",
       "options": {
         "A": "0.5",
         "B": "1",
@@ -190894,15 +190894,15 @@
       "subject_name": "牙科材料",
       "stage_id": 8,
       "number": 56,
-      "question": "危險因子（risk factors）可增加產生疾病（develop the disease）的可能性，下列何者最不屬於牙周疾病的危險因子？",
+      "question": "下列何者是選擇全瓷修復體系統（all-ceramic system）的主要考量？①抗破裂性 ②美觀 ③磨耗性",
       "options": {
-        "A": "吸菸（tobacco smoking）",
-        "B": "糖尿病（diabetes）",
-        "C": "致病菌（pathogenic bacteria）及牙齒的微生物堆積（microbial tooth deposits）",
-        "D": "探測出血（bleeding on probing）"
+        "A": "僅①②",
+        "C": "僅②③",
+        "D": "①②③"
       },
       "answer": "D",
-      "incomplete": "option_order_unverified"
+      "incomplete": true,
+      "incomplete_reason": "考選部電子版試題在頁尾裁掉了本題(B)選項，原卷無從取得，暫時隱藏"
     },
     {
       "id": "114090_2_57",

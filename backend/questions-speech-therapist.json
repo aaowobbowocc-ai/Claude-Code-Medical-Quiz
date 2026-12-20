@@ -4246,7 +4246,7 @@
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 25,
-    "question": "如圖所示，圖中B、D、F 所指依序為下列何者？ E A B C D F H",
+    "question": "如圖所示，圖中B、D、F 所指依序為下列何者？",
     "options": {
       "A": "G 會厭軟骨、甲狀軟骨、杓狀軟骨",
       "B": "舌骨、甲狀軟骨、氣管",
@@ -16871,7 +16871,7 @@
     "paper_id": "paper4",
     "stage_id": 0,
     "number": 13,
-    "question": "四方膜（quadrangular membrane）位於圖中何處？ A B C D",
+    "question": "四方膜（quadrangular membrane）位於圖中何處？",
     "options": {
       "A": "A",
       "B": "B",
@@ -25742,7 +25742,7 @@
     "paper_id": "paper2",
     "stage_id": 0,
     "number": 78,
-    "question": "下圖為大腦的威利氏環（circle of Willis），那一條主要是供應腦幹（brainstem）血液循環的動脈？ H F E B A D C G",
+    "question": "下圖為大腦的威利氏環（circle of Willis），那一條主要是供應腦幹（brainstem）血液循環的動脈？",
     "options": {
       "A": "A",
       "B": "C",
@@ -38489,23 +38489,24 @@
     "session": "第二次",
     "exam_code": "101110",
     "subject": "基礎言語科學",
-    "subject_tag": "speech_basic",
+    "subject_tag": "paper1",
     "subject_name": "基礎言語科學",
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 70,
-    "question": "【題組情境】根據下圖，請回答下列第70 題至第74 題。\n\nPaul (2007)對於詞彙評量和治療的建議,下列描述何者正確?",
+    "question": "【題組情境】根據下圖，請回答下列第70 題至第74 題。\n\n下列那一個肌肉收縮時會下拉甲狀軟骨？",
     "options": {
-      "A": "假若兒童的理解性詞彙是在正常範圍之外,就要執行常模詞彙評量,治療方向著重於理解性詞彙",
-      "B": "假若兒童的理解性詞彙是在正常範圍以內,就必須執行表達性詞彙測驗,尤其在詞彙提取過程",
-      "C": "在評量時著重於詞彙的表達過程,而在治療時則著重於詞彙的理解過程",
-      "D": "當兒童的音韻技巧有限時,擴充音韻目錄要以可表達的詞彙為主"
+      "A": "②",
+      "B": "④",
+      "C": "⑧",
+      "D": "⑩"
     },
     "answer": "B",
     "explanation": "",
     "_legacy_id": 114100050756,
-    "incomplete": true,
-    "incomplete_reason": "同場次同題號被 speech-therapist 兒童語言障礙 #70 覆蓋，原卷選項解析不出來，暫時隱藏"
+    "images": [
+      "/question-images/speech-therapist_101110_q73_fig.webp"
+    ]
   },
   {
     "id": "speech_101110_p3_71",
@@ -38539,22 +38540,24 @@
     "session": "第二次",
     "exam_code": "101110",
     "subject": "基礎言語科學",
-    "subject_tag": "speech_basic",
+    "subject_tag": "paper1",
     "subject_name": "基礎言語科學",
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 72,
-    "question": "【題組情境】根據下圖，請回答下列第70 題至第74 題。\n\n針對提升兒童語法能力的教學目標,可依據正常兒童發展的順序為何?①增加語句長度 ②增加不同句型的使用 ③增加對語句詞序安排的理解 ④發展雙詞結合能力 ⑤增加語句複雜度",
+    "question": "【題組情境】根據下圖，請回答下列第70 題至第74 題。\n\n下列何者可上抬舌骨且可下拉下頜骨（depress mandible）？",
     "options": {
-      "A": "①④⑤②③",
-      "B": "④⑤①②③",
-      "C": "④①⑤②③",
-      "D": "④⑤①③②"
+      "A": "③",
+      "B": "⑥",
+      "C": "⑧",
+      "D": "⑨"
     },
     "answer": "B",
     "explanation": "",
     "_legacy_id": 114100050757,
-    "incomplete": "option_order_unverified"
+    "images": [
+      "/question-images/speech-therapist_101110_q73_fig.webp"
+    ]
   },
   {
     "id": "speech_101110_p3_73",
@@ -38604,7 +38607,7 @@
     "exam_type": "high",
     "_legacy_id": 30000972,
     "images": [
-      "/question-images/speech-therapist_speech_101110_p3_74_0.webp"
+      "/question-images/speech-therapist_101110_q73_fig.webp"
     ]
   },
   {
@@ -38693,7 +38696,7 @@
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 78,
-    "question": "【題組情境】下圖為舌外肌簡圖。請回答下列第75 題至第80 題。\n\n編號5所指的結構位置是位於:",
+    "question": "【題組情境】下圖為舌外肌簡圖。請回答下列第75 題至第80 題。\n\n編號⑤所指的結構位置是位於：",
     "options": {
       "A": "顳骨",
       "B": "下頜骨",
@@ -52521,7 +52524,7 @@
     "paper_id": "paper5",
     "stage_id": 0,
     "number": 37,
-    "question": "下圖為母音x-ray 的舌頭圖，圖中x、y 母音各為下列何者？xy",
+    "question": "下圖為母音x-ray 的舌頭圖，圖中x、y 母音各為下列何者？",
     "options": {
       "A": "/ɪ,ü/",
       "B": "/ü,ʊ/",
@@ -165462,7 +165465,7 @@
     "subject_name": "基礎言語科學",
     "stage_id": 0,
     "number": 26,
-    "question": "下圖中那一部分是真聲帶？ A B CD",
+    "question": "下圖中那一部分是真聲帶？",
     "options": {
       "A": "A",
       "B": "B",
@@ -165485,7 +165488,7 @@
     "subject_name": "基礎言語科學",
     "stage_id": 0,
     "number": 27,
-    "question": "下圖中那一部分是杓狀軟骨（arytenoid cartilage）？ A B D C",
+    "question": "下圖中那一部分是杓狀軟骨（arytenoid cartilage）？",
     "options": {
       "A": "A",
       "B": "B",
@@ -175963,7 +175966,7 @@
     "subject_name": "基礎言語科學",
     "stage_id": 0,
     "number": 78,
-    "question": "下圖中A、B、C 依序分別是什麼結構？ A B C",
+    "question": "下圖中A、B、C 依序分別是什麼結構？",
     "options": {
       "A": "甲狀軟骨（thyroid cartilage）、會厭軟骨（epiglottis）、環狀軟骨（cricoid cartilage）",
       "B": "舌骨（hyoid）、甲狀軟骨、環狀軟骨",

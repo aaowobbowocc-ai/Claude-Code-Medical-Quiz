@@ -63,6 +63,53 @@ async function cachedPdf(exam, code, c, s) {
   return buf
 }
 
+// ─── Merge striped image blocks ───────────────────────────────────────────
+/*
+ * ⚠️ 考選部的 PDF 常把**一張插圖存成一疊等寬的橫向長條**（115 年整批如此，
+ * 但 100 年起就零星出現）。mupdf 的 StructuredText 忠實地把每一條當成一個
+ * image block 回報，原本的程式就一條切一張 webp —— 於是一張 ASIA 皮節圖
+ * 變成 16 張看不懂的碎片（pt 115090 卷一 #55）。
+ *
+ * 更隱蔽的是下面 MIN_IMG_DIM 的尺寸過濾：條高 11pt 的那種（pt 115090 卷一
+ * 第 10 頁有 45 條）會被**整張丟掉**，題目最後一張圖都沒有，而且沒有任何
+ * 錯誤訊息。所以合併一定要發生在尺寸過濾**之前**。
+ *
+ * 判準刻意收緊，寧可漏合併也不要把兩張不相干的圖黏在一起：
+ *   - 水平方向要重疊到較窄那張的 60% 以上（同一疊條紋 x/w 幾乎完全相同）
+ *   - 垂直間隙 <= 3pt（同一疊是首尾相接的；真正分開的兩張圖間隙都 >100pt）
+ */
+const MERGE_VGAP = 3      // pt，條與條之間允許的垂直間隙
+const MERGE_HOVERLAP = 0.6 // 水平重疊比例下限（相對於較窄的一張）
+
+function hOverlapRatio(a, b) {
+  const lo = Math.max(a.x, b.x)
+  const hi = Math.min(a.x + a.w, b.x + b.w)
+  const ov = hi - lo
+  if (ov <= 0) return 0
+  return ov / Math.min(a.w, b.w)
+}
+
+function mergeImageBlocks(bboxes) {
+  const sorted = [...bboxes].sort((p, q) => p.y - q.y || p.x - q.x)
+  const out = []
+  for (const bb of sorted) {
+    const last = out[out.length - 1]
+    if (last) {
+      const gap = bb.y - (last.y + last.h)
+      if (gap <= MERGE_VGAP && hOverlapRatio(last, bb) >= MERGE_HOVERLAP) {
+        const x0 = Math.min(last.x, bb.x), y0 = Math.min(last.y, bb.y)
+        const x1 = Math.max(last.x + last.w, bb.x + bb.w)
+        const y1 = Math.max(last.y + last.h, bb.y + bb.h)
+        last.x = x0; last.y = y0; last.w = x1 - x0; last.h = y1 - y0
+        last.parts += 1
+        continue
+      }
+    }
+    out.push({ x: bb.x, y: bb.y, w: bb.w, h: bb.h, parts: 1 })
+  }
+  return out
+}
+
 // ─── Extract per-PDF positions via mupdf ───
 // Returns: [{pageNum, anchors: [{num, y, x}], images: [{bbox}]}]
 async function extractPositions(pdfBuffer) {
@@ -86,7 +133,8 @@ async function extractPositions(pdfBuffer) {
         // Skip if what follows looks like a section header, e.g. "1.第一題組"
         const after = m[2]
         if (!after || after.length < 2) continue
-        anchors.push({ num, y: ln.bbox.y, x: ln.bbox.x })
+        // text 留著給下游做「這份 PDF 對應哪一卷」的題幹命中率驗證
+        anchors.push({ num, y: ln.bbox.y, x: ln.bbox.x, text: after })
       }
     }
     anchors.sort((a, b) => a.y - b.y || a.x - b.x)
@@ -99,12 +147,12 @@ async function extractPositions(pdfBuffer) {
     }
     const uniqAnchors = [...dedup.values()].sort((a, b) => a.y - b.y)
 
+    // 先合併條紋、再套尺寸過濾 —— 順序顛倒會把細條圖整張丟掉（見上方註解）
+    const rawBoxes = parsed.blocks.filter(b => b.type === 'image').map(b => b.bbox)
     const images = []
-    for (const b of parsed.blocks) {
-      if (b.type !== 'image') continue
-      const bb = b.bbox
+    for (const bb of mergeImageBlocks(rawBoxes)) {
       if (bb.w < MIN_IMG_DIM || bb.h < MIN_IMG_DIM) continue
-      images.push({ bbox: bb })
+      images.push({ bbox: bb, parts: bb.parts })
     }
     pages.push({ pageNum: i + 1, width: parsed.blocks[0]?.bbox?.w, anchors: uniqAnchors, images, mupdfPage: pg })
   }
@@ -140,10 +188,19 @@ async function cropImage(mupdf, page, bbox, outPath) {
   const height = bottom - top
   if (width < 10 || height < 10) return false
 
-  // Extract initial crop, then auto-trim white/transparent borders
+  /*
+   * ⚠️ .extract() 和 .trim() 不能串在同一條 sharp pipeline 上。
+   * trim 會拿**原圖**（整頁）去算要去掉的白邊，然後那個位移又套回 extract，
+   * 結果切出來的是「往頁面下方位移約一個頁邊距」的窗口 —— 尺寸看起來對，
+   * 內容卻整個偏掉：圖的上半被切掉、下面多出下一段的文字。
+   * 這支是全站主力切圖工具，所以它切出來的圖**全部**都帶著這個位移，
+   * 一路被當成「圖裁太緊」一題一題手工補（見 [[project_figure_label_markers]]）。
+   * 兩段式才正確：先 extract 落地成 buffer，再對那張 buffer 做 trim。
+   * （同類陷阱見 [[reference_sharp_stats_trap]]：stats() 也不吃 extract()）
+   */
   try {
-    await sharp(png)
-      .extract({ left, top, width, height })
+    const cut = await sharp(png).extract({ left, top, width, height }).png().toBuffer()
+    await sharp(cut)
       .trim({
         lineArt: false,
         threshold: 10
@@ -251,4 +308,4 @@ if (require.main === module) {
   })().catch(e => { console.error(e); process.exit(1) })
 }
 
-module.exports = { extractSession, extractPaper }
+module.exports = { extractSession, extractPaper, extractPositions, mergeImageBlocks, cropImage, cachedPdf, matchImageToQuestion }

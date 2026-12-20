@@ -198,8 +198,10 @@ async function extractPdfImages(pdfPath, mupdf) {
         height: Math.round((bestGap.y1 - bestGap.y0 + 4) * SCALE),
       })
       try {
-        let img = sharp(png).extract(crop)
-        img = img.trim({ threshold: 18 })   // 去白邊收緊到實際圖形
+        // ⚠️ extract 要先落地成 buffer，trim 才會對切出來的那塊做；串在同一條
+        //    pipeline 上 trim 會拿整頁去算位移，切出來的內容整個偏掉。
+        const cut = await sharp(png).extract(crop).png().toBuffer()
+        let img = sharp(cut).trim({ threshold: 18 })   // 去白邊收緊到實際圖形
         const buf = await img.webp({ quality: 88 }).toBuffer()
         const meta = await sharp(buf).metadata()
         if (meta.width >= MIN_OUT_PX && meta.height >= MIN_OUT_PX) {

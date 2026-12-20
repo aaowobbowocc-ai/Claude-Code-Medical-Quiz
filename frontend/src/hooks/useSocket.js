@@ -82,8 +82,15 @@ export function useSocket() {
         setStageName(stageName)
         navigate('/game')
       },
-      question: ({ index, total, question, options, image_url, roc_year, session, subject_name, number, timeLimit }) => {
-        setQuestion({ question, options, image_url, roc_year, session, subject_name, number }, index, total, timeLimit)
+      // ⚠️ images / option_images / incomplete 一定要跟著傳。
+      // 伺服器本來就有送（server.js 的 emit('question')），是這裡解構時漏掉，
+      // 於是 Game.jsx 的 QuestionImages 收到 images=undefined，退回去用
+      // image_url —— 那是早年的單圖欄位，多半是空的或指向舊的切圖。
+      // 實測全站：7,013 題在對戰裡**完全看不到圖**（題幹寫著「下圖」），
+      // 另有 451 題顯示的是**不相干的舊圖**（其中 229 張是已知切錯一半的
+      // _patrol 圖）。練習／模擬考走本地題庫所以一直是對的，只有對戰會壞。
+      question: ({ index, total, question, options, image_url, images, option_images, incomplete, roc_year, session, subject_name, number, timeLimit }) => {
+        setQuestion({ question, options, image_url, images, option_images, incomplete, roc_year, session, subject_name, number }, index, total, timeLimit)
         setMyAnswer(null)
         setCorrectAnswer(null)
       },

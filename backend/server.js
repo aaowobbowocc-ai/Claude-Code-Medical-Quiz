@@ -369,6 +369,9 @@ function startQuestion(room) {
     options: q.options,
     image_url: q.image_url || null,
     images: q.images || null,
+    // 選項圖（藥師結構式、放射科影像選項…）。沒送的話對戰會出現四個空選項，
+    // 前端 OptionContent 早就接得住了，缺的一直是這一行。
+    option_images: q.option_images || null,
     incomplete: q.incomplete || null,
     roc_year: q.roc_year,
     session: q.session,

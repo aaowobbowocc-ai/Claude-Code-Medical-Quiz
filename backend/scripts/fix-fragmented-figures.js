@@ -13,6 +13,14 @@
  *   - 合併後的寬度（px）要跟現有第一張碎片一致（±6px）
  * 兩項都中才算對上，所以不可能把 A 卷的圖蓋到 B 卷。
  *
+ * ⚠️ 2026-12-21：寬度閘已經不可靠了，**再跑 --apply 之前要先換掉它**。
+ * recrop-offset-figures.js 把舊碎片重切成「正確去白邊」的版本之後，第一張
+ * 碎片的寬度不再等於整疊的寬度 —— 細條被 trim 收到只剩 75px，對上合併後的
+ * 748px 就被判成不符（dental2 115020 #40 就是這樣從可修變成放棄）。
+ * 正確的作法是改用 recrop-offset-figures.js 那套**位元組比對**當指紋：
+ * 把每一條用當初的切法重現一次，逐位元組對上磁碟檔案才算數，那是證明不是估計。
+ * 在換掉之前這支只能當偵測用，跑出來的清單要人看過再決定。
+ *
  * 另外只在「張數會變少」時才動，不會憑空多出圖。
  *
  * 用法: node scripts/fix-fragmented-figures.js [--apply] [--exam=pt]
@@ -41,7 +49,9 @@ for (const file of fs.readdirSync(ROOT).filter(f => /^questions.*\.json$/.test(f
   for (const q of arr) {
     const imgs = (q.images || []).map(u => u.replace(/^.*\//, ''))
     if (imgs.length < 2) continue
-    const re = new RegExp(`^${exam}_(\\d{5,6})_(\\d+)_(\\d+)_(\\d+)\\.webp$`)
+    // ⚠️ 中間那格有兩種寫法：v3 原生是 p<卷序>，後來 remap 過的少了 p。
+    //    第一版只認沒有 p 的，33 題 _p<卷序>_ 的碎片整批靜默跳過（2026-12-21 補）。
+    const re = new RegExp(`^${exam}_(\\d{5,6})_p?(\\d+)_(\\d+)_(\\d+)\\.webp$`)
     const ms = imgs.map(f => f.match(re))
     if (ms.some(m => !m)) continue                                   // 別支工具切的，不碰
     const [c0, p0, n0] = [ms[0][1], ms[0][2], ms[0][3]]

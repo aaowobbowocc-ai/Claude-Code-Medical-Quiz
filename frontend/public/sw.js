@@ -24,10 +24,26 @@ self.addEventListener('activate', (e) => {
           .filter(k => k !== CACHE_NAME && k !== SHARED_BANKS_CACHE)
           .map(k => caches.delete(k))
       )
-    )
+    ).then(purgeQuestionImages)
   )
   self.clients.claim()
 })
+
+// 題目附圖走 cache-first 且**不會背景重新驗證**，所以同一個網址換了內容
+// （例如重切附圖）對看過那題的使用者永遠不會生效。sw.js 一改就會重新
+// activate，這裡順手把 question-images 整組丟掉，讓它們下次重抓。
+// 只清附圖，不動整個 CACHE_NAME —— 不必讓所有人把 JS/CSS/字型全部重載。
+function purgeQuestionImages() {
+  return caches.open(CACHE_NAME).then(cache =>
+    cache.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(req => new URL(req.url).pathname.startsWith('/question-images/'))
+          .map(req => cache.delete(req))
+      )
+    )
+  ).catch(() => {})
+}
 
 // Message: allow clients to invalidate a specific shared bank when bankVersion changes
 self.addEventListener('message', (e) => {

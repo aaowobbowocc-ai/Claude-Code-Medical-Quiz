@@ -112,7 +112,7 @@ function mergeImageBlocks(bboxes) {
 
 // ─── Extract per-PDF positions via mupdf ───
 // Returns: [{pageNum, anchors: [{num, y, x}], images: [{bbox}]}]
-async function extractPositions(pdfBuffer) {
+async function extractPositions(pdfBuffer, { merge = true } = {}) {
   const mupdf = await import('mupdf')
   const doc = mupdf.Document.openDocument(new Uint8Array(pdfBuffer), 'application/pdf')
   const n = doc.countPages()
@@ -148,9 +148,11 @@ async function extractPositions(pdfBuffer) {
     const uniqAnchors = [...dedup.values()].sort((a, b) => a.y - b.y)
 
     // 先合併條紋、再套尺寸過濾 —— 順序顛倒會把細條圖整張丟掉（見上方註解）
+    // merge:false 只給稽核工具用，用來重現「合併還沒寫出來之前」切出來的圖，
+    // 好拿去跟站上的舊檔逐位元組比對；正常抽圖一律要合併。
     const rawBoxes = parsed.blocks.filter(b => b.type === 'image').map(b => b.bbox)
     const images = []
-    for (const bb of mergeImageBlocks(rawBoxes)) {
+    for (const bb of (merge ? mergeImageBlocks(rawBoxes) : rawBoxes.map(b => ({ ...b, parts: 1 })))) {
       if (bb.w < MIN_IMG_DIM || bb.h < MIN_IMG_DIM) continue
       images.push({ bbox: bb, parts: bb.parts })
     }

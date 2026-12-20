@@ -95527,7 +95527,7 @@
       "subject_name": "中醫臨床醫學(三)",
       "stage_id": 3,
       "number": 37,
-      "question": "有關喙突的重要性，在於它和周邊建立許多韌帶聯繫，以圖為例，下列敘述何者錯誤？213",
+      "question": "有關喙突的重要性，在於它和周邊建立許多韌帶聯繫，以圖為例，下列敘述何者錯誤？",
       "options": {
         "A": "韌帶3 為喙鎖韌帶",
         "B": "韌帶2 的兩端連結同一塊骨頭",
@@ -95536,7 +95536,10 @@
       },
       "answer": "D",
       "explanation": "",
-      "no_image_in_source": true
+      "no_image_in_source": true,
+      "images": [
+        "/question-images/tcm2_108020_p5_q37_fig.webp"
+      ]
     },
     {
       "id": 4664,

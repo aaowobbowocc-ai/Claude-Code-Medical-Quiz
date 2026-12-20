@@ -26047,7 +26047,7 @@
     "subject_name": "血庫學",
     "stage_id": 4,
     "number": 70,
-    "question": "附圖是一般人的骨髓細胞經流式細胞儀（flow cytometer）分析後的示意圖形，Label 3 指的是下列那一種細胞？12",
+    "question": "附圖是一般人的骨髓細胞經流式細胞儀（flow cytometer）分析後的示意圖形，Label 3 指的是下列那一種細胞？",
     "options": {
       "A": "Lymphocytes",
       "B": "Neutrophils",
@@ -26057,7 +26057,10 @@
     "answer": "B",
     "explanation": "",
     "image_url": "/question-images/medlab_101030_9168e3_q70_fig.webp",
-    "no_image_in_source": true
+    "no_image_in_source": true,
+    "images": [
+      "/question-images/medlab_101030_p6_q70_fig.webp"
+    ]
   },
   {
     "id": 9745,

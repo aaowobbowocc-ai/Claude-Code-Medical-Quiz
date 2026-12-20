@@ -1922,7 +1922,7 @@
       "subject_name": "物理治療技術學",
       "stage_id": 3,
       "number": 16,
-      "question": "如下圖所示，為下列何種治療性電刺激之電流特徵？+ polarity",
+      "question": "如下圖所示，為下列何種治療性電刺激之電流特徵？",
       "options": {
         "A": "離子電泳 (iontophoresis)",
         "B": "經皮神經電刺激 (transcutaneous electrical nerve stimulation)",
@@ -1932,7 +1932,10 @@
       "answer": "C",
       "explanation": "",
       "image_url": "/question-images/pt_100030_q16_full.webp",
-      "no_image_in_source": true
+      "no_image_in_source": true,
+      "images": [
+        "/question-images/pt_100030_p2_q16_fig.webp"
+      ]
     },
     {
       "id": 9296,
@@ -323781,7 +323784,7 @@
       "subject_name": "物理治療技術學",
       "stage_id": 3,
       "number": 15,
-      "question": "下列有關右側干擾波圖形中的葉狀圖形的敘述，何者正確？ Channel 1",
+      "question": "下列有關右側干擾波圖形中的葉狀圖形的敘述，何者正確？",
       "options": {
         "A": "代表刺激最強，不代表干擾最強的區域",
         "B": "代表干擾最強，不代表刺激最強的區域",
@@ -323789,7 +323792,10 @@
         "D": "不代表刺激最強，也不代表干擾最強的區域"
       },
       "answer": "B",
-      "explanation": ""
+      "explanation": "",
+      "images": [
+        "/question-images/pt_099130_p3_q15_fig.webp"
+      ]
     },
     {
       "id": 15533,

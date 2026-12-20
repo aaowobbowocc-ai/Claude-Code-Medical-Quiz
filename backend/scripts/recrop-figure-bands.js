@@ -218,6 +218,20 @@ const JOBS = [
     page: 0, y0: 322, y1: 583, x0: 40, x1: 560 },           // 心電圖少了「ECG Speed:25 mm/s」，算心率要用到
   { tag: 'speech-therapist_100090_p3_q24', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '100090', subject: '基礎言語科學', number: 24,
     page: 2, y0: 396, y1: 580, x0: 72, x1: 410 },           // 標籤 A(x385)、B(x388) 被切在右緣外，選項全在問 A/B 是什麼
+  /*
+   * 以下四題題庫裡 images 是空的 —— 不是圖裁太緊，是**從頭到尾沒切過**。
+   * 這四題是 strip-figure-text-from-stem.js --probe 的副產品：尾段看起來
+   * 像圖標（「12」「+ polarity」「Channel 1」「213」），一查才發現根本沒圖，
+   * 題幹的標號也就沒有任何東西可以對照。截掉只會讓題目更不能答，要補圖。
+   */
+  { tag: 'medlab_101030_p6_q70', file: 'questions-medlab.json', exam: 'medlab', code: '101030', subject: '臨床血液學與血庫學', number: 70,
+    page: 5, y0: 106, y1: 280, x0: 150, x1: 430 },          // flow cytometry 散點圖，Label 1~5 在圖上
+  { tag: 'pt_100030_p2_q16', file: 'questions-pt.json', exam: 'pt', code: '100030', subject: '物理治療技術學', number: 16,
+    page: 1, y0: 604, y1: 718, x0: 160, x1: 430 },          // 波形圖，+/- polarity、2500 Hz carrier 是判俄羅斯波的依據
+  { tag: 'pt_099130_p3_q15', file: 'questions-pt.json', exam: 'pt', code: '099130', subject: '物理治療技術學', number: 15,
+    page: 2, y0: 84, y1: 212, x0: 370, x1: 575 },           // 題幹說「右側」—— 圖在選項右邊的欄外，Channel 1/2 交叉的葉狀圖
+  { tag: 'tcm2_108020_p5_q37', file: 'questions-tcm2.json', exam: 'tcm2', code: '108020', subject: '中醫臨床醫學(三)', number: 37,
+    page: 4, y0: 226, y1: 374, x0: 218, x1: 415 },          // 肩關節韌帶圖，標號 1/2/3 全部在圖上，四個選項都在問這三條
 ];
 
 async function renderBand(buf, band) {

@@ -181,6 +181,43 @@ const JOBS = [
    */
   { tag: 'pt_114020_q12', file: 'questions-pt.json', exam: 'pt', code: '114020', subject: '神經疾病物理治療學', number: 12,
     page: 2, y0: 437, y1: 490, x0: 45, x1: 310 },
+
+  /*
+   * 2026-12-20 第二批，同樣來自 strip-figure-text-from-stem.js 的 --probe 清單
+   * （「西文標籤型」）。這一批的共通點是：題幹尾巴那串字母是圖上**唯一還留著**
+   * 的標籤，因為現存的圖把標籤切在框外 —— 所以不能先清題幹，要先重切。
+   *
+   * 語言治療師 101110 嗓音與吞嚥障礙 #47~#49 是同一頁的三張圖，三張都裁太緊：
+   *   #47 少了最上面的標籤 a（選項 (A) a 無從對應）
+   *   #48 右側的 c 被切掉一半、d 整個在框外
+   *   #49 四個標籤分布在圖的上下兩端，下緣的 a、b 被切掉
+   */
+  { tag: 'speech-therapist_101110_p2_q47', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '101110', subject: '嗓音與吞嚥障礙', number: 47,
+    page: 5, y0: 99, y1: 246, x0: 205, x1: 395 },
+  { tag: 'speech-therapist_101110_p2_q48', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '101110', subject: '嗓音與吞嚥障礙', number: 48,
+    page: 5, y0: 268, y1: 455, x0: 335, x1: 492 },
+  { tag: 'speech-therapist_101110_p2_q49', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '101110', subject: '嗓音與吞嚥障礙', number: 49,
+    page: 5, y0: 478, y1: 640, x0: 200, x1: 380 },
+
+  // 同一批其餘七題，每一題的壞法都是「標籤／軸標／圖說被切在框外」。
+  { tag: 'speech-therapist_099010_p3_q7', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '099010', subject: '基礎言語科學', number: 7,
+    page: 0, y0: 657, y1: 765, x0: 55, x1: 340 },           // 肌節圖，最上緣的標籤 A 原本在框外
+  { tag: 'speech-therapist_100090_p3_q55', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '100090', subject: '基礎言語科學', number: 55,
+    page: 7, y0: 478, y1: 653, x0: 75, x1: 480 },           // 語音波形短期分析，A~D 四個標籤全被切掉
+  { tag: 'speech-therapist_101110_p3_q62', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '101110', subject: '基礎言語科學', number: 62,
+    page: 6, y0: 99, y1: 244, x0: 78, x1: 500 },            // 少了 Relaxation volume 與 Total lung volume 兩個軸標
+  { tag: 'rt_099020_p4_q41', file: 'questions-rt.json', exam: 'rt', code: '099020', subject: '呼吸器原理及應用', number: 41,
+    page: 8, y0: 57, y1: 187, x0: 30, x1: 345 },            // 舊圖只剩一條線，整張流量-時間波形都在框外
+  { tag: 'pharma1_099010_p2_q75', file: 'questions-pharma1.json', exam: 'pharma1', code: '099010', subject: '卷二', number: 75,
+    page: 5, y0: 356, y1: 476, x0: 105, x1: 495 },          // 三個結構式被攔腰切斷，藥名那一列也在框外
+  { tag: 'pharma1_103090_p3_q74', file: 'questions-pharma1.json', exam: 'pharma1', code: '103090', subject: '卷三', number: 74,
+    page: 8, y0: 558, y1: 707, x0: 30, x1: 570 },           // 兩張圖的 drug-A／drug-B 標題被切掉，分不出哪張是哪個
+  { tag: 'dental2_100130_p3_q30', file: 'questions-dental2.json', exam: 'dental2', code: '100130', subject: '卷三', number: 30,
+    page: 3, y0: 266, y1: 436, x0: 30, x1: 570 },           // 表格標題（cobalt-chromium alloys）被切掉
+  { tag: 'doctor2_099130_p3_q2', file: 'questions-doctor2.json', exam: 'doctor2', code: '099130', subject: '醫學(三)', number: 2,
+    page: 0, y0: 322, y1: 583, x0: 40, x1: 560 },           // 心電圖少了「ECG Speed:25 mm/s」，算心率要用到
+  { tag: 'speech-therapist_100090_p3_q24', file: 'questions-speech-therapist.json', exam: 'speech-therapist', code: '100090', subject: '基礎言語科學', number: 24,
+    page: 2, y0: 396, y1: 580, x0: 72, x1: 410 },           // 標籤 A(x385)、B(x388) 被切在右緣外，選項全在問 A/B 是什麼
 ];
 
 async function renderBand(buf, band) {

@@ -102,7 +102,13 @@ async function pageLines(buf) {
     for (const q of arr) {
       const segs = String(q.question == null ? '' : q.question).split('\n\n');
       const stem = segs[0].trim();
-      const cut = Math.max(stem.lastIndexOf('？'), stem.lastIndexOf('?'));
+      /*
+       * 「：」也要算收尾。不少圖示題的題幹是「下圖的B 區域為：」而不是問句
+       * （speech-therapist 101110 基礎言語科學 #68），只認問號的話整族進不了場。
+       * ⚠️ 但不要加「。」—— 題幹中間的句號很常見，在那裡截會砍掉後半段題幹
+       * （見 [[procedure_stem_option_leak]]：只在？：截，不在。截）。
+       */
+      const cut = Math.max(stem.lastIndexOf('？'), stem.lastIndexOf('?'), stem.lastIndexOf('：'), stem.lastIndexOf(':'));
       if (cut < 0 || cut === stem.length - 1) continue;             // 問號就在結尾＝乾淨
       const tailSeg = stem.slice(cut + 1).trim();
       /*
@@ -134,7 +140,15 @@ async function pageLines(buf) {
        * OPTS_ALL_MARKS 認不得，整族就永遠進不了場。
        * 一樣要過後面三道閘，所以放寬的只是「要不要看」。
        */
-      const byLatin = !looksLikeFlatTable && !/[\u4e00-\u9fff]/.test(tailSeg) && tailSeg.replace(/\s/g, '').length >= 2;
+      /*
+       * ⚠️ 尾段帶圈號的一律不走這條。組合題的**項目列**長得跟西文標籤一樣沒有中文：
+       *   audiologist 104100 #52「①T-level②C-level③dynamic range④gain adjustment」
+       *   rt 108030 #60「①maximum expiratory pressure ②vital capacity③minute volume…」
+       * 那是題目本身，截掉就沒人答得出來（見 [[project_missing_item_list]]）。
+       * 圖上的標籤若真的是圈號，會走 byMarks 或攤平表格那兩條路，不必靠這裡。
+       */
+      const byLatin = !looksLikeFlatTable && !/[\u4e00-\u9fff]/.test(tailSeg)
+        && !/[\u2460-\u2473]/.test(tailSeg) && tailSeg.replace(/\s/g, '').length >= 2;
       if (!tailSeg || !(byMarks || byLatin || looksLikeFlatTable)) continue;
       const myTag = `${q.exam_code}#${q.number}`;
       /*

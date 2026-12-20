@@ -4219,7 +4219,7 @@
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 24,
-    "question": "請選出下圖中所指之正確答案：AB",
+    "question": "請選出下圖中所指之正確答案：",
     "options": {
       "A": "A 是蝶骨，B 是犁骨",
       "B": "A 是篩骨，B 是犁骨",
@@ -4232,7 +4232,7 @@
     "image_url": "/question-images/speech-therapist_100090_q24_patrol.webp",
     "_legacy_id": 30000022,
     "images": [
-      "/question-images/speech-therapist_speech_100090_p3_24_0.webp"
+      "/question-images/speech-therapist_100090_p3_q24_fig.webp"
     ]
   },
   {
@@ -4958,7 +4958,7 @@
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 55,
-    "question": "如圖是語音波形的短期分析（short-term analysis），請問圖中A 是指什麼？ A B C",
+    "question": "如圖是語音波形的短期分析（short-term analysis），請問圖中A 是指什麼？",
     "options": {
       "A": "聲門週期（glottal period）",
       "B": "訊框時距（frame interval）",
@@ -4971,7 +4971,7 @@
     "image_url": "/question-images/speech-therapist_100090_q55_patrol.webp",
     "_legacy_id": 30000050,
     "images": [
-      "/question-images/speech-therapist_speech_100090_p3_55_0.webp"
+      "/question-images/speech-therapist_100090_p3_q55_fig.webp"
     ]
   },
   {
@@ -26672,7 +26672,7 @@
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 38,
-    "question": "右圖為耳蝸之橫切面，正常狀況下外淋巴液（perilymph）可見於何處？ V M",
+    "question": "右圖為耳蝸之橫切面，正常狀況下外淋巴液（perilymph）可見於何處？",
     "options": {
       "A": "T V+M+T",
       "B": "M+T",
@@ -38304,7 +38304,7 @@
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 62,
-    "question": "下圖A 表示靜態呼吸的量，B 表示最大呼吸量，則X 與Y 各代表何者？ Relaxation volume Total lung volume X Y B",
+    "question": "下圖A 表示靜態呼吸的量，B 表示最大呼吸量，則X 與Y 各代表何者？",
     "options": {
       "A": "吸氣儲備容積（inspiratory reserve volume）與呼氣儲備容積（expiratory reserve volume）",
       "B": "吸氣儲備容積（inspiratory reserve volume）與功能性肺餘容積（functional residual capacity）",
@@ -38316,7 +38316,7 @@
     "exam_type": "high",
     "_legacy_id": 30000963,
     "images": [
-      "/question-images/speech-therapist_speech_101110_p3_62_0.webp"
+      "/question-images/speech-therapist_101110_p3_q62_fig.webp"
     ]
   },
   {
@@ -38445,7 +38445,7 @@
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 68,
-    "question": "下圖的B 區域為： head feet bone bone s t e r n u m v e r t e b r a cartilage cartilage A",
+    "question": "下圖的B 區域為：",
     "options": {
       "A": "外肋間肌（external intercostal muscle）",
       "B": "內肋間肌（internal intercostal muscle）",
@@ -39830,7 +39830,7 @@
     "paper_id": "paper4",
     "stage_id": 0,
     "number": 47,
-    "question": "圖為頸部舌骨之圖解，喉系統會因下列何者的收縮往上，往前移動？ a c b d",
+    "question": "圖為頸部舌骨之圖解，喉系統會因下列何者的收縮往上，往前移動？",
     "options": {
       "A": "a",
       "B": "b",
@@ -39842,7 +39842,7 @@
     "exam_type": "high",
     "_legacy_id": 30001177,
     "images": [
-      "/question-images/speech-therapist_speech_101110_p2_47_0.webp"
+      "/question-images/speech-therapist_101110_p2_q47_fig.webp"
     ]
   },
   {
@@ -39856,7 +39856,7 @@
     "paper_id": "paper4",
     "stage_id": 0,
     "number": 48,
-    "question": "圖中的c 為下列何者？ a b c",
+    "question": "圖中的c 為下列何者？",
     "options": {
       "A": "上收縮肌（superior constrictor muscle）",
       "B": "中收縮肌（middle constrictor muscle）",
@@ -39868,7 +39868,7 @@
     "exam_type": "high",
     "_legacy_id": 30001178,
     "images": [
-      "/question-images/speech-therapist_speech_101110_p2_48_0.webp"
+      "/question-images/speech-therapist_101110_p2_q48_fig.webp"
     ]
   },
   {
@@ -39882,7 +39882,7 @@
     "paper_id": "paper4",
     "stage_id": 0,
     "number": 49,
-    "question": "後面側觀圖中的a 為下列何者？ a b c",
+    "question": "後面側觀圖中的a 為下列何者？",
     "options": {
       "A": "腭舌肌",
       "B": "腭咽肌",
@@ -39894,7 +39894,7 @@
     "exam_type": "high",
     "_legacy_id": 30001179,
     "images": [
-      "/question-images/speech-therapist_speech_101110_p2_49_0.webp"
+      "/question-images/speech-therapist_101110_p2_q49_fig.webp"
     ]
   },
   {
@@ -39908,7 +39908,7 @@
     "paper_id": "paper4",
     "stage_id": 0,
     "number": 50,
-    "question": "【題組情境】後面側觀圖中的a 為下列何者？ a b c\n\n承上題，腭咽閉鎖（VP closure）時，將軟腭向上向後拉的主要肌肉為後面側觀圖中的下列何者？",
+    "question": "【題組情境】後面側觀圖中的a 為下列何者？\n\n承上題，腭咽閉鎖（VP closure）時，將軟腭向上向後拉的主要肌肉為後面側觀圖中的下列何者？",
     "options": {
       "A": "a",
       "B": "b",
@@ -39920,7 +39920,7 @@
     "exam_type": "high",
     "_legacy_id": 30001180,
     "images": [
-      "/question-images/speech-therapist_speech_101110_p2_49_0.webp"
+      "/question-images/speech-therapist_101110_p2_q49_fig.webp"
     ]
   },
   {
@@ -52643,7 +52643,7 @@
     "paper_id": "paper5",
     "stage_id": 0,
     "number": 42,
-    "question": "依據幾何特徵理論（feature geometry）（如下圖），圖中之英文編號何者是有關雙唇的特徵描述？ x Root Supralaryngeal a Voice Spread Glottis Closed Glottis Place b c d Round Anterior Distributed High Back Low",
+    "question": "依據幾何特徵理論（feature geometry）（如下圖），圖中之英文編號何者是有關雙唇的特徵描述？",
     "options": {
       "A": "a",
       "B": "b",
@@ -165073,7 +165073,7 @@
     "subject_name": "基礎言語科學",
     "stage_id": 0,
     "number": 7,
-    "question": "下圖為肌節的內部構造，肌動蛋白絲（actin filament）是： A B CD",
+    "question": "下圖為肌節的內部構造，肌動蛋白絲（actin filament）是：",
     "options": {
       "A": "A",
       "B": "B",
@@ -165083,7 +165083,7 @@
     "answer": "C",
     "explanation": "",
     "images": [
-      "/question-images/speech-therapist_099010_q7_fig.webp"
+      "/question-images/speech-therapist_099010_p3_q7_fig.webp"
     ]
   },
   {
@@ -165219,7 +165219,7 @@
     "subject_name": "基礎言語科學",
     "stage_id": 0,
     "number": 14,
-    "question": "有關肋間肌（intercostal muscles）下圖的A 區域為： HeadVS eCartilage t rtebe Boner A Bn u rm Cartilage aeBoneFeet",
+    "question": "有關肋間肌（intercostal muscles）下圖的A 區域為：",
     "options": {
       "A": "內肋間肌（internal intercostal muscles）",
       "B": "外肋間肌（external intercostal muscles）",
@@ -165511,7 +165511,7 @@
     "subject_name": "基礎言語科學",
     "stage_id": 0,
     "number": 28,
-    "question": "下圖中環甲關節（cricothyroid joint）的位置在： A B CD",
+    "question": "下圖中環甲關節（cricothyroid joint）的位置在：",
     "options": {
       "A": "A",
       "B": "B",
@@ -165534,7 +165534,7 @@
     "subject_name": "基礎言語科學",
     "stage_id": 0,
     "number": 29,
-    "question": "下圖中側環杓肌（lateral cricoarytenoid, LCA）為： AB CD",
+    "question": "下圖中側環杓肌（lateral cricoarytenoid, LCA）為：",
     "options": {
       "A": "A",
       "B": "B",
@@ -179410,7 +179410,7 @@
     "subject_name": "嗓音與吞嚥障礙",
     "stage_id": 0,
     "number": 10,
-    "question": "附圖為喉部剖面圖，則圖中的a 為： Area of inset",
+    "question": "附圖為喉部剖面圖，則圖中的a 為：",
     "options": {
       "A": "會厭谿",
       "B": "梨狀竇",

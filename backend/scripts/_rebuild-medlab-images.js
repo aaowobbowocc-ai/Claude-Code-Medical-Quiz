@@ -86,7 +86,12 @@ function mergeImageBlocks(blocks) {
 }
 
 // 抽一份 PDF：回傳 { [題號]: { raster: [webpBuf...], vector: webpBuf|null } }
-async function extractPdfImages(pdfPath, mupdf) {
+//
+// withLegacyVector：另外用**舊的錯誤寫法**（extract 與 trim 串同一條 pipeline）
+// 再切一次向量圖，放在 vectorLegacy。只給稽核／重切工具拿去跟磁碟上的舊檔
+// 逐位元組比對用——比中就證明那個檔案是這份 PDF、這一題、這個 band 用壞寫法
+// 切出來的。正常抽圖不要開。
+async function extractPdfImages(pdfPath, mupdf, { withLegacyVector = false } = {}) {
   const doc = mupdf.Document.openDocument(new Uint8Array(fs.readFileSync(pdfPath)), 'application/pdf')
   const byQ = {}
   const ensure = n => (byQ[n] = byQ[n] || { raster: [], vector: null })
@@ -208,6 +213,25 @@ async function extractPdfImages(pdfPath, mupdf) {
           ensure(q.n).vector = buf
         }
       } catch { /* 全白 band → trim 失敗，略過 */ }
+      /*
+       * ⚠️ 這個 catch 的原註解寫「全白 band → trim 失敗」，整整誤導了很久。
+       * 真正的原因是上面那段原本寫成 `sharp(png).extract(crop).trim()` 串一條，
+       * 而這裡的 crop 幾乎是整頁寬（left=84、width=(pageW-56)*3≈1618）：
+       * trim 先把整頁的白邊切掉之後，extract 的座標就超出範圍，每一次都丟
+       * `extract_area: bad extract area`，被這個 catch 無聲吞掉。
+       * 也就是說**向量圖那條路徑從頭到尾一張都沒產出過**，而且完全沒有訊息。
+       * 2026-12-20 改成兩段式才活過來（實測也只多 1 題，medlab 的圖幾乎全是點陣）。
+       * 教訓：catch 裡的註解是猜測就不要寫得像結論，至少要把 e.message 印出來。
+       */
+      // 舊寫法要**獨立**算：它的尺寸閘要用自己的輸出過，而且上面那條
+      // 拋例外的 band 不一定會讓它也拋（反之亦然），綁在同一個 try 裡會漏。
+      if (withLegacyVector) {
+        try {
+          const old = await sharp(png).extract(crop).trim({ threshold: 18 }).webp({ quality: 88 }).toBuffer()
+          const om = await sharp(old).metadata()
+          if (om.width >= MIN_OUT_PX && om.height >= MIN_OUT_PX) ensure(q.n).vectorLegacy = old
+        } catch { /* 跟當初一樣，拋了就沒有這張 */ }
+      }
     }
 
     if (qlines.length) lastQ = qlines[qlines.length - 1].n
@@ -333,4 +357,6 @@ async function main() {
   fs.writeFileSync(QJSON, JSON.stringify(questions, null, 1))
   console.log(`✓ 完成：寫出圖檔、回寫 ${rewritten} 題 images 欄位`)
 }
-main().catch(e => { console.error(e); process.exit(1) })
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1) })
+
+module.exports = { extractPdfImages, buildPdfMatcher, subjKey, SUBJ_CODE, PDF_DIR, PDF_INDEX, QJSON, IMG_OUT }

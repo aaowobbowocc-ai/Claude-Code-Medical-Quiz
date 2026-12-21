@@ -114,7 +114,8 @@ function coverage(q, md) {
 // 但它在評論一段**已經被修掉**的爛文字，所以要另外一條規則抓。
 const BROKEN_PAT = /(未完成的選項|選項.{0,6}不完整|題目.{0,6}不完整|題幹.{0,6}不完整|無法判斷其內容|選項內容缺失|題目似乎有誤|題目可能有誤|選項文字不全|顯然是殘缺|出現亂碼|題目敘述不全)/
 
-;(async () => {
+// 被 require 進來時不要自己跑整場稽核
+if (require.main === module) (async () => {
   // ⚠️ 不要用 .range(from, from+N) 翻頁：Supabase 在 offset 十幾萬列時
   // 會丟 "canceling statement due to statement timeout"，而且是**掃到一半**
   // 才丟，前面的統計看起來很正常，很容易誤以為跑完了。改用 keyset 分頁
@@ -175,3 +176,7 @@ const BROKEN_PAT = /(未完成的選項|選項.{0,6}不完整|題目.{0,6}不完
   fs.writeFileSync(OUT, JSON.stringify({ stats, hist, findings }, null, 1))
   console.log(`\n明細寫入 ${OUT}（${findings.length} 筆）`)
 })()
+
+// 給 retract-stale-explanations.js 共用 —— 下架前要用**同一套判準**重驗一次，
+// 不要讓它照著 _tmp 的舊清單盲目改資料（見 feedback_fix_ledger_rerun）。
+module.exports = { coverage, BROKEN_PAT, BAD_COVER, QIDX }

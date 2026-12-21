@@ -4,6 +4,8 @@ const path = require('path');
 const https = require('https');
 const Anthropic = require('@anthropic-ai/sdk');
 const supabase = require('./supabase');
+const sharedBanksLoader = require('./shared-banks-loader');
+const { questionContentSha } = require('./explanation-sha');
 const rag = require('./rag');
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -190,6 +192,30 @@ const dailyMsgCache = new Map();
 // Falls back to no-op if Supabase env not set; treats DB errors as cache miss
 // rather than failing the request (better to spend a Claude call than 500).
 
+/*
+ * 內容指紋：題目被修過之後，舊的快取解說要自動失效。
+ *
+ * ⚠️ sha 一律從**後端自己的題庫**算，不要拿 req.body 的 question/options 去算。
+ *    前端有好幾條路會送經過加工的題幹（搜尋頁、對戰的精簡題目物件），
+ *    算出來跟回填時不一樣 → 每次都判成不符 → 每次都重生，等於在燒錢。
+ *    後端找不到那一題時就**不檢查**（回 null），寧可放過也不要誤殺。
+ */
+function currentQuestionSha(examData, { exam, shared_bank, question_id }) {
+  if (question_id == null) return null;
+  try {
+    let list = null;
+    if (shared_bank) {
+      const bank = sharedBanksLoader.loadBank(shared_bank);
+      list = bank && (Array.isArray(bank) ? bank : bank.questions);
+    } else {
+      list = examData[exam] && examData[exam].questions;
+    }
+    if (!Array.isArray(list)) return null;
+    const q = list.find(x => String(x.id) === String(question_id));
+    return q ? questionContentSha(q) : null;
+  } catch { return null; }
+}
+
 function buildCacheKey({ shared_bank, exam, question_id }) {
   if (!question_id) return null;
   if (shared_bank) return `shared:${shared_bank}:${question_id}`;
@@ -200,16 +226,37 @@ function buildCacheKey({ shared_bank, exam, question_id }) {
 // Returns { md, status, upvotes, downvotes } or null for (miss | retracted).
 // Retracted rows are deliberately treated as miss so the next reader pays full
 // price and triggers a fresh generation.
-async function getCachedExplanation(cacheKey) {
+/*
+ * content_sha 欄位還沒跑 migrations/022 的話，select 會整個報錯 →
+ * getCachedExplanation 回 null → **全站每一篇解說都變成快取沒中**，
+ * 所有人重新付費生成。部署順序只要不小心就會踩到，所以留一條退路：
+ * 第一次遇到「欄位不存在」就記住，之後都走沒有 content_sha 的查法。
+ */
+let shaColumnMissing = false;
+
+async function getCachedExplanation(cacheKey, expectSha) {
   if (!supabase || !cacheKey) return null;
   try {
-    const { data, error } = await supabase
+    const cols = 'explanation_md, hit_count, status, upvotes, downvotes' + (shaColumnMissing ? '' : ', content_sha');
+    let { data, error } = await supabase
       .from('ai_explanations')
-      .select('explanation_md, hit_count, status, upvotes, downvotes')
+      .select(cols)
       .eq('cache_key', cacheKey)
       .maybeSingle();
+    if (error && !shaColumnMissing && /content_sha/.test(error.message || '')) {
+      shaColumnMissing = true;
+      console.warn('[ai] ai_explanations.content_sha 不存在 — 先跑 migrations/022，這段期間不做內容指紋檢查');
+      ({ data, error } = await supabase
+        .from('ai_explanations')
+        .select('explanation_md, hit_count, status, upvotes, downvotes')
+        .eq('cache_key', cacheKey)
+        .maybeSingle());
+    }
     if (error || !data) return null;
     if (data.status === 'retracted' || !data.explanation_md) return null;
+    // 題目改過了 → 這篇解說講的是舊版本，當成沒中。
+    // content_sha 是 NULL 代表還沒回填（或這題後端查不到），一律視為有效。
+    if (expectSha && data.content_sha && data.content_sha !== expectSha) return null;
     // Fire-and-forget hit_count increment — don't block streaming on it
     supabase
       .from('ai_explanations')
@@ -229,7 +276,7 @@ async function getCachedExplanation(cacheKey) {
 
 // Upsert: if the row exists but is retracted, this resets it to pending with
 // fresh tallies so community verification starts over on the new generation.
-async function saveCachedExplanation(cacheKey, explanation_md, model) {
+async function saveCachedExplanation(cacheKey, explanation_md, model, content_sha) {
   if (!supabase || !cacheKey || !explanation_md) return;
   try {
     await supabase
@@ -238,6 +285,7 @@ async function saveCachedExplanation(cacheKey, explanation_md, model) {
         cache_key: cacheKey,
         explanation_md,
         model,
+        ...(shaColumnMissing ? {} : { content_sha: content_sha || null }),
         status: 'pending',
         upvotes: 0,
         downvotes: 0,
@@ -569,7 +617,8 @@ function registerRoutes(app, examData, stats) {
 
     // Tier 2: Supabase cache (shared keys are reused cross-exam)
     const cacheKey = buildCacheKey({ shared_bank, exam, question_id });
-    const cached = await getCachedExplanation(cacheKey);
+    const contentSha = currentQuestionSha(examData, { exam, shared_bank, question_id });
+    const cached = await getCachedExplanation(cacheKey, contentSha);
     if (cached) {
       stats.aiExplains++; // count as a successful explain even though no API call
       bumpAIDaily(stats, new Date().toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei' }));
@@ -716,7 +765,7 @@ ${wrongNote}
       // adding one is a separate schema migration). Cache hits therefore
       // serve text without sources, which is acceptable degradation: the
       // explanation itself is the value, citations are nice-to-have.
-      saveCachedExplanation(cacheKey, fullText, GEMINI_MODEL);
+      saveCachedExplanation(cacheKey, fullText, GEMINI_MODEL, contentSha);
       if (!alreadyUnlocked && user_id && question_id) {
         recordUnlock(user_id, question_id, exam, EXPLAIN_PRICE_FULL).catch(() => {});
       }

@@ -19,6 +19,7 @@
 const fs = require('fs')
 const path = require('path')
 const sharp = require('sharp')
+const { atomicWriteJson } = require('./lib/atomic-write')
 
 const ROOT = path.join(__dirname, '..')
 const PDF_DIR = path.join(ROOT, '_tmp', 'pdf-cache')
@@ -91,6 +92,21 @@ function mergeImageBlocks(blocks) {
 // 再切一次向量圖，放在 vectorLegacy。只給稽核／重切工具拿去跟磁碟上的舊檔
 // 逐位元組比對用——比中就證明那個檔案是這份 PDF、這一題、這個 band 用壞寫法
 // 切出來的。正常抽圖不要開。
+/*
+ * 這塊裁切裡到底有沒有東西。尺寸閘擋不住「整片白」—— 一條 400x300 的空白
+ * band 尺寸完全合格，照樣會被寫成一張圖（102030 #25 就是這樣跑出一張空白）。
+ * 直接在**已經產生好的 buffer** 上算，不要串在 extract 後面：
+ * sharp 的 stats() 不吃前面的 extract()，會拿整頁去算（見 reference_sharp_stats_trap）。
+ */
+async function hasInk(buf) {
+  try {
+    const { data, info } = await sharp(buf).greyscale().raw().toBuffer({ resolveWithObject: true })
+    let dark = 0
+    for (let i = 0; i < data.length; i++) if (data[i] < 220) dark++
+    return dark / (info.width * info.height) >= 0.003
+  } catch { return false }
+}
+
 async function extractPdfImages(pdfPath, mupdf, { withLegacyVector = false } = {}) {
   const doc = mupdf.Document.openDocument(new Uint8Array(fs.readFileSync(pdfPath)), 'application/pdf')
   const byQ = {}
@@ -128,8 +144,9 @@ async function extractPdfImages(pdfPath, mupdf, { withLegacyVector = false } = {
       if (b.type !== 'text') continue
       for (const l of (b.lines || [])) {
         const y0 = l.bbox.y, y1 = l.bbox.y + l.bbox.h
-        textIv.push([y0, y1])
         const t = (l.text || '').trim()
+        // 第 3、4 格是給寬鬆版判「這行是不是圖內標籤」用的，嚴格版只看前兩格
+        textIv.push([y0, y1, t, l.bbox.w])
         // 新格式「12.題幹」；舊格式（100-102 年）題號自成一行純數字、
         // 位於左欄（x<68），題幹在右側另一行。
         let m = t.match(/^(\d{1,3})\s*[.．、]/)
@@ -179,21 +196,54 @@ async function extractPdfImages(pdfPath, mupdf, { withLegacyVector = false } = {
     }
 
     // B. 向量圖 → 每題找題內最大文字空隙
+    //
+    // ⚠️ 用「完全沒有文字」當圖的訊號，碰到**有標註的向量圖就整個失效**：
+    // 流式細胞儀散布圖上印著 CD45／Log SSC／1~5 的指標，counting chamber
+    // 上印著 A B C D，這些都是 text line，會把空隙切成一截一截全部小於
+    // GAP_MIN，於是整張圖消失而且不留任何訊息（101030#70、102030#24 就是
+    // 這樣漏掉的）。
+    // 作法：嚴格版找不到時，再用寬鬆版重找一次 —— 寬鬆版把「又短又窄」的
+    // 行（圖內標籤長這樣）排除在文字之外。只在嚴格版落空時啟用，正常題不受影響。
+    const isLabel = ([, , txt, w]) => txt.length <= 8 && w < pageW * 0.22
     for (let i = 0; i < qlines.length; i++) {
       const q = qlines[i]
       const spanBottom = (i + 1 < qlines.length) ? qlines[i + 1].y : pageBottom
-      let prevBottom = q.y1, bestGap = null
-      for (const [y0, y1] of textIv) {
-        if (y0 < q.y1 - 2 || y0 >= spanBottom) continue
-        if (y0 - prevBottom > GAP_MIN &&
-            (!bestGap || (y0 - prevBottom) > (bestGap.y1 - bestGap.y0))) {
-          bestGap = { y0: prevBottom, y1: y0 }
+      const findGap = (iv) => {
+        let prevBottom = q.y1, best = null
+        for (const row of iv) {
+          const [y0, y1] = row
+          if (y0 < q.y1 - 2 || y0 >= spanBottom) continue
+          if (y0 - prevBottom > GAP_MIN && (!best || (y0 - prevBottom) > (best.y1 - best.y0))) {
+            best = { y0: prevBottom, y1: y0 }
+          }
+          prevBottom = Math.max(prevBottom, y1)
         }
-        prevBottom = Math.max(prevBottom, y1)
+        if (spanBottom - prevBottom > GAP_MIN &&
+            (!best || (spanBottom - prevBottom) > (best.y1 - best.y0))) {
+          best = { y0: prevBottom, y1: spanBottom }
+        }
+        return best
       }
-      if (spanBottom - prevBottom > GAP_MIN &&
-          (!bestGap || (spanBottom - prevBottom) > (bestGap.y1 - bestGap.y0))) {
-        bestGap = { y0: prevBottom, y1: spanBottom }
+      let bestGap = findGap(textIv), relaxed = false
+      if (!bestGap) {
+        bestGap = findGap(textIv.filter(r => !isLabel(r)))
+        relaxed = true
+      }
+      /*
+       * 寬鬆版會把**選項那一塊**當成圖切下來：選項行「A.2.0」「A.HTLV-1」
+       * 又短又窄，正好符合 isLabel，於是被當成圖內標籤濾掉、在選項區開出一個
+       * 假空隙。第一次放寬實測 21 張裡有 16 張是這種純文字截圖，而且因為
+       * 向量圖的優先序高過承上題沿用，它們會**蓋掉本來正確的題組共用圖**。
+       *
+       * 判準：帶內容的選項標記（A.2.0）一律否決；光禿禿的標記（A. 後面接的是
+       * 圖不是字）保留 —— 選項本身就是四張圖的題目靠這個才留得下來。
+       * 圖裡的裸標籤（counting chamber 上的 A B C D、散布圖的 CD45）沒有點號，
+       * 本來就不會中。
+       */
+      if (bestGap && relaxed) {
+        const inBand = textIv.filter(r => r[0] >= bestGap.y0 - 1 && r[0] < bestGap.y1)
+        const optionish = inBand.filter(r => /^[A-Da-d]\s*[.．、)）]\s*\S/.test(r[2])).length
+        if (optionish >= 2) continue
       }
       if (!bestGap || !png) continue
       const crop = clampCrop({
@@ -209,7 +259,7 @@ async function extractPdfImages(pdfPath, mupdf, { withLegacyVector = false } = {
         let img = sharp(cut).trim({ threshold: 18 })   // 去白邊收緊到實際圖形
         const buf = await img.webp({ quality: 88 }).toBuffer()
         const meta = await sharp(buf).metadata()
-        if (meta.width >= MIN_OUT_PX && meta.height >= MIN_OUT_PX) {
+        if (meta.width >= MIN_OUT_PX && meta.height >= MIN_OUT_PX && await hasInk(buf)) {
           ensure(q.n).vector = buf
         }
       } catch { /* 全白 band → trim 失敗，略過 */ }
@@ -311,7 +361,11 @@ async function main() {
       if (hit && hit.raster.length) { bufs = hit.raster; kind = 'raster' }
       else if (hit && hit.vector)   { bufs = [hit.vector]; kind = 'vector' }
       // 承上題：本題無圖、題幹為「承上題/上圖」→ 沿用題組首題（前一個有圖的題）
-      if (!bufs && /承上題|上圖|如上|前(一)?題/.test(q.question || '')) {
+      // 「承上題」有很多種寫法。108100 #39/#40 寫的是「此尿沉渣結果…」
+      // 「此尿液之外觀…」，一個關鍵詞都沒中，於是整組題被報成找不到圖。
+      // 加上「以此/該開頭」與【題組情境】標記 —— 這條只在本題自己沒有圖、
+      // 且同頁前面有圖的時候才會用到，誤判的空間很小。
+      if (!bufs && /承上題|上圖|如上|前(一)?題|【題組情境】|^\s*[此該]/.test(q.question || '')) {
         let lead = null
         for (const k of numsWithImg) { if (k < q.number) lead = k; else break }
         if (lead != null) {
@@ -354,7 +408,14 @@ async function main() {
   for (const q of questions) {
     if (idMap[q.id]) { q.images = idMap[q.id]; rewritten++ }
   }
-  fs.writeFileSync(QJSON, JSON.stringify(questions, null, 1))
+  /*
+   * ⚠️ 原本是 JSON.stringify(questions, null, 1) —— 題庫檔是 indent 2，
+   * 用 1 寫回去會把整個 25,000 行的檔案重排一遍，14 題的改動淹沒在整檔 diff 裡，
+   * 根本沒辦法照 procedure_verify_before_commit 去看新舊並排。
+   * 改走 lib/atomic-write：固定 indent 2、保留結尾換行、先寫 .tmp 再 rename
+   * （中途當掉不會留半個壞掉的題庫）。
+   */
+  atomicWriteJson(QJSON, questions)
   console.log(`✓ 完成：寫出圖檔、回寫 ${rewritten} 題 images 欄位`)
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1) })

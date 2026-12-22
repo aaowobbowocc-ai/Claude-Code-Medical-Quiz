@@ -41259,10 +41259,10 @@
       "number": 75,
       "question": "下列何者數值越大，表示酵素之催化效率越佳？",
       "options": {
-        "A": "1 /kcat",
-        "B": "K M",
-        "C": "at",
-        "D": "K M / kcat"
+        "A": "1 / kcat",
+        "B": "KM",
+        "C": "kcat / KM",
+        "D": "KM / kcat"
       },
       "answer": "C",
       "explanation": ""
@@ -70803,8 +70803,8 @@
       "options": {
         "A": "均不須ATP 之參與",
         "B": "Trypsin 可水解 lysine 後之胜肽鍵",
-        "C": "Trypsin",
-        "D": "可水解lysine 後之胜肽鍵"
+        "C": "泛素化（Ubiquitination）參與蛋白質分解機制",
+        "D": "Lysosome 具 proteases 可以分解胞內蛋白質"
       },
       "answer": "A",
       "explanation": ""
@@ -85836,10 +85836,10 @@
       "number": 51,
       "question": "下列何種反轉錄病毒沒有攜帶致癌基因（oncogene）？",
       "options": {
-        "A": "Avian eryt",
-        "B": "hroblastosis virus",
-        "C": "Rous Sarcoma Virus",
-        "D": "Abelson murine leukemia virus"
+        "A": "Avian erythroblastosis virus",
+        "B": "Abelson murine leukemia virus",
+        "C": "Rous sarcoma virus",
+        "D": "HTLV-1（Human T-cell lymphotropic virus type 1）"
       },
       "answer": "送分",
       "explanation": "考選部本題一律給分（送分題），原答案僅供參考。",
@@ -106391,10 +106391,10 @@
       "number": 18,
       "question": "正常人尿液中的酸，主要以何種形式排泄？",
       "options": {
-        "A": "H+",
-        "B": "NH4",
-        "C": "+",
-        "D": "H3PO4"
+        "A": "H⁺",
+        "B": "NH₄⁺",
+        "C": "H₃PO₄",
+        "D": "HPO₄²⁻"
       },
       "answer": "B",
       "explanation": ""

@@ -22,7 +22,8 @@ const { QIDX } = require('./audit-stale-explanations.js')
 const ROOT = path.join(__dirname, '..')
 const args = process.argv.slice(2)
 const LIMIT = parseInt(args.find(a => a.startsWith('--limit='))?.split('=')[1] || '30')
-const EXAM = args.find(a => a.startsWith('--exam='))?.split('=')[1] || null
+// --exam 可以給逗號分隔的多個考試（例：--exam=doctor1,doctor2）
+const EXAM = args.find(a => a.startsWith('--exam='))?.split('=')[1]?.split(',').filter(Boolean) || null
 const OUT = args.find(a => a.startsWith('--out='))?.split('=')[1] || '_tmp/explain-batch.json'
 const TEXT_ONLY = args.includes('--text-only')
 const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY)
@@ -49,7 +50,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'exam-configs'))) {
     for (const r of data) {
       const parts = r.cache_key.split(':')
       const bankId = parts[1], qid = parts.slice(2).join(':')
-      if (EXAM && bankId !== EXAM) continue
+      if (EXAM && !EXAM.includes(bankId)) continue
       const q = QIDX.get(`${bankId}:${qid}`)
       if (!q) continue                       // 題目已不存在 → 重寫也沒意義
       if (!q.options || !q.answer) continue

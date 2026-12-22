@@ -129566,8 +129566,8 @@
       "options": {
         "A": "Bombay blood group",
         "B": "Anti-Rh E and Rh c",
-        "C": "Anti-Fy  or Fy",
-        "D": "a"
+        "C": "Anti-Fyᵃ or Fyᵇ",
+        "D": "Anti-JKᵃ or JKᵇ"
       },
       "answer": "B",
       "explanation": ""
@@ -135157,8 +135157,8 @@
       "options": {
         "A": "心跳速率（heart rate）不變",
         "B": "每次心搏量（stroke volume）變大",
-        "C": "‧O2）約略不變",
-        "D": "．"
+        "C": "攝氧量（V̇O₂）約略不變",
+        "D": "心輸出量（cardiac output）約略不變或下降"
       },
       "answer": "A",
       "explanation": ""
@@ -149854,10 +149854,10 @@
       "number": 14,
       "question": "兩歲女童有生長遲緩（growth failure），血液檢查顯示血中白血球數為9,600/mm3，中性球45%，淋巴球48%，單核球7%；血色素（hemoglobin）值為11.6 g/dL；血小板數為360,000/mm3；血中鉀離子濃度為2.8 mmol/L，鈉離子濃度為133 mmol/L，血中氯離子濃度為104 mmol/L，血中pH 值為7.2，重碳酸根（HCO3-）離子濃度為18 mmol/L，尿液的pH 值為6.5。請計算女童血中的陰離子間隙（aniongap）？",
       "options": {
-        "A": "1.5 mmol/L",
-        "B": "13.8 mmol/L",
-        "C": "0.8 mmol/L",
-        "D": "8.2 mmol/L"
+        "A": "13.8 mmol/L",
+        "B": "8.2 mmol/L",
+        "C": "11 mmol/L",
+        "D": "18 mmol/L"
       },
       "answer": "C",
       "explanation": ""

@@ -8,7 +8,7 @@ import { formatYearSession } from '../utils/sessionLabel'
 import { usePlayerStore } from '../store/gameStore'
 import QuestionImages from '../components/QuestionImages'
 import HazardVideo from '../components/HazardVideo'
-import CommentSection from '../components/CommentSection'
+import CommentSection, { questionCommentTarget } from '../components/CommentSection'
 import { isOptionCorrect } from '../utils/scoring'
 
 function FavCard({ q, index, onRemove }) {
@@ -104,7 +104,7 @@ function FavCard({ q, index, onRemove }) {
               meta={explainMeta}
               onVote={explainVote}
             />
-            {q.id && <CommentSection targetId={`q_${q.id}`} />}
+            {q.id && <CommentSection targetId={questionCommentTarget(q.examId || usePlayerStore.getState().exam, q.id)} />}
           </div>
         </div>
       )}

@@ -6,7 +6,7 @@ import { ExplainPanel } from '../components/AIPanel'
 import QuestionImages from '../components/QuestionImages'
 import HazardVideo from '../components/HazardVideo'
 import OptionContent from '../components/OptionContent'
-import CommentSection from '../components/CommentSection'
+import CommentSection, { questionCommentTarget } from '../components/CommentSection'
 import { useBookmarks } from '../hooks/useBookmarks'
 import { usePageMeta } from '../hooks/usePageMeta'
 import ReadingModePopover, { useReadingMode } from '../components/ReadingModePopover'
@@ -287,7 +287,7 @@ function QuestionCard({ q, stageMap, readingStyle, readingPrefs, updateReadingPr
               onVote={explainVote}
               examId={examType}
             />
-            {q.id && <CommentSection targetId={`q_${q.id}`} />}
+            {q.id && <CommentSection targetId={questionCommentTarget(examType, q.id)} />}
           </div>
         </div>
       )}

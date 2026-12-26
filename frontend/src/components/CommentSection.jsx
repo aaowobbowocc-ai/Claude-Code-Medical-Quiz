@@ -25,6 +25,16 @@ function timeAgo(dateStr) {
   return new Date(dateStr).toLocaleDateString('zh-TW')
 }
 
+// 題目留言的 target key。
+// 題庫 id 在不同考試之間會重複（光是「302」就同時存在於 21 個考試），
+// 早期只用 `q_${id}` 當 key，結果醫護題的留言會出現在警特行政法同題號底下
+// （回饋 #120）。一律加上 examId 命名空間。
+export function questionCommentTarget(examId, questionId) {
+  const ex = String(examId || 'unknown').replace(/[^A-Za-z0-9_-]/g, '')
+  const qid = String(questionId).replace(/[^A-Za-z0-9_-]/g, '')
+  return `q_${ex}_${qid}`
+}
+
 export default function CommentSection({ targetId }) {
   const [comments, setComments] = useState([])
   const [text, setText] = useState('')

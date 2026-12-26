@@ -8,7 +8,7 @@ import { getSubjectColor } from '../utils/subjectColors'
 import QuestionImages from '../components/QuestionImages'
 import HazardVideo from '../components/HazardVideo'
 import OptionContent from '../components/OptionContent'
-import CommentSection from '../components/CommentSection'
+import CommentSection, { questionCommentTarget } from '../components/CommentSection'
 import { useAccuracyStore } from '../store/accuracyStore'
 import { isOptionCorrect, isMultiSelect, answerLetters } from '../utils/scoring'
 import { usePlayerStore } from '../store/gameStore'
@@ -196,7 +196,7 @@ function ReviewCard({ q, index }) {
               meta={explainMeta}
               onVote={explainVote}
             />
-            {q.id && <CommentSection targetId={`q_${q.id}`} />}
+            {q.id && <CommentSection targetId={questionCommentTarget(q.examId || usePlayerStore.getState().exam, q.id)} />}
           </div>
         </div>
       )}

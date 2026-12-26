@@ -10,7 +10,7 @@ import SmartBanner from '../components/SmartBanner'
 import QuestionImages from '../components/QuestionImages'
 import HazardVideo from '../components/HazardVideo'
 import OptionContent from '../components/OptionContent'
-import CommentSection from '../components/CommentSection'
+import CommentSection, { questionCommentTarget } from '../components/CommentSection'
 import { useBookmarks } from '../hooks/useBookmarks'
 import { useAccuracyStore } from '../store/accuracyStore'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -892,7 +892,7 @@ function PracticeGame({ config, onFinish, onExit }) {
               onVote={explainVote}
               examId={q?.examId || examType}
             />
-            {q?.id && <CommentSection targetId={`q_${q.id}`} />}
+            {q?.id && <CommentSection targetId={questionCommentTarget(q?.examId || examType, q.id)} />}
           </div>
         )}
 

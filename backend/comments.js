@@ -153,6 +153,40 @@ function registerRoutes(app) {
     res.json({ ok: true });
   });
 
+  // POST /comments/admin/dump  body: { secret }
+  // 整包匯出（comments.json 只存在 Oracle VM 上，沒有任何備份也沒有列表 API）。
+  app.post('/comments/admin/dump', (req, res) => {
+    if (req.body?.secret !== process.env.ADMIN_SECRET) return res.status(403).json({ error: 'forbidden' });
+    const targets = Object.keys(comments).sort();
+    res.json({
+      targets: targets.length,
+      total: targets.reduce((n, t) => n + comments[t].length, 0),
+      comments: Object.fromEntries(targets.map(t => [t, comments[t]])),
+    });
+  });
+
+  // POST /comments/admin/rekey  body: { secret, map: { oldTarget: newTarget }, apply }
+  // 搬 target key 用（舊的 `q_<id>` 沒有考試命名空間，跨考試撞題號）。
+  // 不覆寫已有內容的目的地；舊 key 不存在就略過，因此可重複執行。
+  app.post('/comments/admin/rekey', (req, res) => {
+    const { secret, map, apply } = req.body || {};
+    if (secret !== process.env.ADMIN_SECRET) return res.status(403).json({ error: 'forbidden' });
+    if (!map || typeof map !== 'object' || Array.isArray(map)) return res.status(400).json({ error: 'map required' });
+
+    const KEY = /^[A-Za-z0-9_-]{1,80}$/;
+    const moved = [], skipped = [];
+    for (const [from, to] of Object.entries(map)) {
+      if (!KEY.test(from) || typeof to !== 'string' || !KEY.test(to)) { skipped.push([from, to, 'invalid key']); continue; }
+      if (from === to) { skipped.push([from, to, 'same key']); continue; }
+      if (!Object.prototype.hasOwnProperty.call(comments, from)) { skipped.push([from, to, 'source missing']); continue; }
+      if (comments[to]?.length) { skipped.push([from, to, 'destination not empty']); continue; }
+      if (apply) { comments[to] = comments[from]; delete comments[from]; }
+      moved.push([from, to, comments[apply ? to : from].length]);
+    }
+    if (apply && moved.length) saveComments();
+    res.json({ ok: true, applied: !!apply, moved, skipped });
+  });
+
   // DELETE /comments/admin  body: { commentId, secret }
   // For admin to delete reported comments
   app.post('/comments/admin/delete', (req, res) => {

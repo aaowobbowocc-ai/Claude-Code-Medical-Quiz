@@ -2626,14 +2626,19 @@
       "number": 51,
       "question": "下列何者為何首烏所含成分，也是目前坊間最流行之抗氧化劑？",
       "options": {
-        "A": "Resveratrol (白藜蘆醇)",
-        "B": "OH",
-        "C": "...",
-        "D": "OHOHHOOHOH"
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "D",
       "explanation": "",
-      "incomplete": false
+      "option_images": {
+        "A": "/question-images/pharma1_115021283_voptA.webp",
+        "B": "/question-images/pharma1_115021283_voptB.webp",
+        "C": "/question-images/pharma1_115021283_voptC.webp",
+        "D": "/question-images/pharma1_115021283_voptD.webp"
+      }
     },
     {
       "id": 115021284,
@@ -4354,7 +4359,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 57,
-      "question": "在反覆口服投藥控制中，若將每次的投予劑量從原先的500 mg 減為300 mg，給藥間隔不變，則該藥",
+      "question": "在反覆口服投藥控制中，若將每次的投予劑量從原先的500 mg 減為300 mg，給藥間隔不變，則該藥()()物在穩定狀態下的最高血中濃度C∞和最低血中濃度C∞將會作何改變？ maxmin",
       "options": {
         "A": "C∞max 增高、C∞min 增高",
         "B": "C∞max 降低、C∞min 降低",
@@ -6712,12 +6717,12 @@
       "subject_name": "藥物分析",
       "stage_id": 3,
       "number": 10,
-      "question": "有關右圖所示之玻璃儀器各部位的敘述，何者錯誤？A 是發生抽提作用之處B 是放置抽提套管（thimble）之處",
+      "question": "有關右圖所示之玻璃儀器各部位的敘述，何者錯誤？",
       "options": {
-        "A": "D 是溶劑上升的通路",
-        "B": "C",
-        "C": "E 是溶劑回流於A 的通路B",
-        "D": "E是溶劑回流於A的通路"
+        "A": "A 是發生抽提作用之處",
+        "B": "B 是放置抽提套管（thimble）之處",
+        "C": "D 是溶劑上升的通路",
+        "D": "E 是溶劑回流於A 的通路"
       },
       "answer": "A",
       "explanation": "",
@@ -11591,8 +11596,8 @@
       "options": {
         "A": "使滴定終點易於觀察",
         "B": "使氯化碘還原為碘",
-        "C": "使氯化碘形成ICl2",
-        "D": "-錯離子"
+        "C": "使氯化碘形成ICl2⁻錯離子",
+        "D": "促進氯化碘的生成"
       },
       "answer": "A",
       "explanation": ""
@@ -29435,7 +29440,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 79,
-      "question": "有一女性病患，排灣族，身高 160 cm ，體重 100 公斤，年齡 68 歲， S cr : 2.6 mg/dL ， BUN : 25 mg/dL ， ALT : 22 U/L ， AST : 20 U/L 。今欲新添加一藥，文獻數據顯示其在正常人的藥動特性及 一般建議療程如下表： 本病患之 lean body weight 為多少公斤？ 藥 品 口服可用 率（ % ） 尿液原型藥排除 率（ % ） 血漿蛋白結 合率（ % ） 清除率 （ mL/min ） 擬似分布 體積（ L ） 建議給藥間 隔（ hr ） 建議劑量 （ mg ） X 60 65 40 420 130 12 100",
+      "question": "有一女性病患，排灣族，身高 160 cm，體重 100 公斤，年齡 68 歲， S cr : 2.6 mg/dL， BUN : 25 mg/dL， ALT : 22 U/L， AST : 20 U/L。今欲新添加一藥，文獻數據顯示其在正常人的藥動特性及 一般建議療程如下表： 本病患之 lean body weight 為多少公斤？",
       "options": {
         "A": "52",
         "B": "57",
@@ -29443,7 +29448,10 @@
         "D": "75"
       },
       "answer": "A",
-      "explanation": ""
+      "explanation": "",
+      "images": [
+        "/question-images/pharma1_102100_44_79_tbl.webp"
+      ]
     },
     {
       "id": 115022590,
@@ -83793,7 +83801,7 @@
       "subject_name": "藥理學",
       "stage_id": 1,
       "number": 14,
-      "question": "長時間使用glucocorticoids製劑可能導致下列那些副作用？①胃潰瘍②肌肉病變③骨質疏鬆④血鈉過⑤血糖過低低",
+      "question": "長時間使用glucocorticoids製劑可能導致下列那些副作用？①胃潰瘍 ②肌肉病變 ③骨質疏鬆 ④血鈉過低 ⑤血糖過低",
       "options": {
         "A": "①②③",
         "B": "①③⑤",
@@ -94277,12 +94285,12 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 41,
-      "question": "++ 下列何者屬於cyclin-dependent kinase （CDK）抑制劑，可用於治療HR/HER2轉移性乳癌？",
+      "question": "下列何者屬於cyclin-dependent kinase（CDK）抑制劑，可用於治療HR+/HER2+轉移性乳癌？",
       "options": {
-        "A": "A.",
-        "B": "B.",
-        "C": "C.",
-        "D": "D."
+        "A": "(圖)",
+        "B": "(圖)",
+        "C": "(圖)",
+        "D": "(圖)"
       },
       "answer": "C",
       "explanation": "",
@@ -109018,7 +109026,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 52,
-      "question": "下列何者mu 受體致效劑之中樞鎮痛活",
+      "question": "下列何者mu 受體致效劑之中樞鎮痛活性最低？",
       "options": {
         "A": "選項 A（見圖）",
         "B": "選項 B（見圖）",
@@ -109083,7 +109091,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 55,
-      "question": "下列何者不是almotriptan 常見的代謝",
+      "question": "下列何者不是almotriptan 常見的代謝物？",
       "options": {
         "A": "選項 A（見圖）",
         "B": "選項 B（見圖）",
@@ -109153,7 +109161,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 58,
-      "question": "下列藥物,何者具有3,4-dimethoxyphe",
+      "question": "下列藥物，何者具有3,4-dimethoxyphenyl 結構？",
       "options": {
         "A": "valsartan",
         "B": "venetoclax",
@@ -109192,7 +109200,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 60,
-      "question": "下列ACE 抑制劑(結構通式如下圖)",
+      "question": "下列ACE 抑制劑（結構通式如下圖），何者之R1不是甲基？",
       "options": {
         "A": "ramipril",
         "B": "lisinopril",
@@ -109215,7 +109223,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 61,
-      "question": "下列有關PDE5 抑制劑之敘述,何者正",
+      "question": "下列有關PDE5 抑制劑之敘述，何者正確？",
       "options": {
         "A": "sildenafil 與vardenafil 均具pyrazolopyrimidinone 結構",
         "B": "tadalafil 具活性代謝物",
@@ -109256,7 +109264,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 63,
-      "question": "HMG-CoA 還原酶抑制劑,臨床主要治",
+      "question": "HMG-CoA 還原酶抑制劑，臨床主要治療何種疾病？",
       "options": {
         "A": "高膽固醇血症",
         "B": "高血壓症",
@@ -109361,7 +109369,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 68,
-      "question": "腎上腺皮質素類藥物結構,通常具下",
+      "question": "腎上腺皮質素類藥物結構，通常具下列何種骨架？",
       "options": {
         "A": "選項 A（見圖）",
         "B": "選項 B（見圖）",
@@ -109489,7 +109497,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 74,
-      "question": "下列何者具有穩定之分子內氫鍵,可 力?",
+      "question": "下列何者具有穩定之分子內氫鍵，可形成適當的U 型構型，提高對anaplastic lymphoma kinase（ALK）親和力？",
       "options": {
         "A": "選項 A（見圖）",
         "B": "選項 B（見圖）",
@@ -109516,10 +109524,10 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 75,
-      "question": "下列何者為axitinib(結構如下圖)之",
+      "question": "下列何者為axitinib（結構如下圖）之主要代謝反應？",
       "options": {
         "A": "N-demethylation",
-        "B": "N-oxidation 可形成適當的U 型構型,提高對anaplastic lymp 之主要代謝反應? homa kinase(ALK)親和",
+        "B": "N-oxidation",
         "C": "aromatic hydroxylation",
         "D": "sulfoxidation"
       },
@@ -112267,7 +112275,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 56,
-      "question": "有關Glucotrol XL ER 錠片,下列敘述",
+      "question": "有關Glucotrol XL ER 錠片，下列敘述何者最不適當？",
       "options": {
         "A": "屬滲透壓控釋輸藥系統",
         "B": "錠片的生物惰性成分，會在胃腸道中保持完整通過，且從糞便排除",
@@ -112343,7 +112351,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 60,
-      "question": "某藥經口服給藥,可完全吸收且無遲 t 作圖得排除相線性的Y 軸截距,組成",
+      "question": "某藥經口服給藥，可完全吸收且無遲滯時間。今測得血中濃度為Cp，尿液中藥物量為Du，則由與t 作圖得排除相線性的Y 軸截距，組成截距之參數不包括下列何者？",
       "options": {
         "A": "ka",
         "B": "ke",
@@ -112515,7 +112523,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 69,
-      "question": "某藥品以靜脈快速注射單劑量160 mg 下。則此藥品之清除率(L/h)約為若",
+      "question": "某藥品以靜脈快速注射單劑量160 mg 於體重70 kg 的病人後，血中濃度（C：mg/L）與時間（hr）關係圖如下。則此藥品之清除率（L/h）約為若干？",
       "options": {
         "A": "2",
         "B": "4.6",
@@ -112537,7 +112545,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 70,
-      "question": "【題組情境】某藥品以靜脈快速注射單劑量160 mg 下。則此藥品之清除率(L/h)約為若\n\n承上題，若將此藥以靜脈恆速輸注（14 mg/h）給與此病人，則其穩定狀態血中濃度（mg/L）約為多少？",
+      "question": "【題組情境】某藥品以靜脈快速注射單劑量160 mg 於體重70 kg 的病人後，血中濃度（C：mg/L）與時間（hr）關係圖如下。則此藥品之清除率（L/h）約為若干？\n\n承上題，若將此藥以靜脈恆速輸注（14 mg/h）給與此病人，則其穩定狀態血中濃度（mg/L）約為多少？",
       "options": {
         "A": "15",
         "B": "12",
@@ -112560,7 +112568,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 71,
-      "question": "某抗生素以靜脈注射400 mg 後,其血 經時為C=0.5(e -0.1t-e -0.4t)。則此抗生",
+      "question": "某抗生素以靜脈注射400 mg 後，其血中濃度經時變化以C=5e-0.4t描述。若以口服給與相同劑量後，其血中濃度經時為C=0.5（e-0.1t－e-0.4t）。則此抗生素口服之生體可用率約為若干？（C：mg/L；t：hr）",
       "options": {
         "A": "0.1",
         "B": "0.2",
@@ -112579,11 +112587,11 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 72,
-      "question": "【題組情境】某抗生素以靜脈注射400 mg 後,其血 經時為C=0.5(e -0.1t-e -0.4t)。則此抗生\n\n承上題,已知此藥品在胃腸道內相當 未吸收?",
+      "question": "【題組情境】某抗生素以靜脈注射400 mg 後，其血中濃度經時變化以C=5e-0.4t描述。若以口服給與相同劑量後，其血中濃度經時為C=0.5（e-0.1t－e-0.4t）。則此抗生素口服之生體可用率約為若干？（C：mg/L；t：hr）\n\n承上題，已知此藥品在胃腸道內相當安定，當口服400 mg 後約經過若干小時，胃腸道內將殘餘約200 mg 藥物未吸收？",
       "options": {
         "A": "2",
         "B": "3",
-        "C": "5 g 於體重70 kg 的病人後,血中濃度(C:mg/L 若干? (14 mg/h)給與此病人,則其穩定狀態血中濃度 血中濃度經時變化以C=5e -0.4t描述。若以口服給 生素口服之生體可用率約為若干?(C:mg/L; 當安定,當口服400 mg 後約經過若干小時,胃 L)與時間(hr)關係圖如 度(mg/L)約為多少? 給與相同劑量後,其血中濃度 ;t:hr) 腸道內將殘餘約200 mg 藥物",
+        "C": "5",
         "D": "7"
       },
       "answer": "D",
@@ -120832,7 +120840,7 @@
       "subject_name": "藥劑學",
       "stage_id": 5,
       "number": 13,
-      "question": "乳劑經搖動後之流變圖如下,則其具",
+      "question": "乳劑經搖動後之流變圖如下，則其具下列何種特性？",
       "options": {
         "A": "dilatant",
         "B": "elastic",
@@ -121593,7 +121601,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 52,
-      "question": "【題組情境】已知某藥品以600 mg Q12H 多次快速靜脈注射給與病人後，其穩定狀態之平均血中濃度為10 mg/L。則下列用來描述該藥品以靜脈快速注射單劑量400 mg 於病人後之血中濃度經時變化關係式中，何者與上述穩定狀態之藥動學性質最為符合？（C: mg/L；t：hr）\n\n承上題,根據上述最合適之血中濃度",
+      "question": "【題組情境】已知某藥品以600 mg Q12H 多次快速靜脈注射給與病人後，其穩定狀態之平均血中濃度為10 mg/L。則下列用來描述該藥品以靜脈快速注射單劑量400 mg 於病人後之血中濃度經時變化關係式中，何者與上述穩定狀態之藥動學性質最為符合？（C: mg/L；t：hr）\n\n承上題，根據上述最合適之血中濃度經時變化關係，則該藥品血中濃度之末端半衰期約為若干？",
       "options": {
         "A": "28 min",
         "B": "2.8 hr",
@@ -121613,12 +121621,12 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 53,
-      "question": "有關藥物口服吸收之敘述,下列何者 級吸收速率與藥物在吸收部位的濃度 Cmax後才開始排除 4到達最高血中濃",
+      "question": "有關藥物口服吸收之敘述，下列何者正確？①一級吸收速率與藥物在吸收部位的濃度及吸收量成正比 ②零級吸收速率與藥物在吸收部位的濃度及含量成正比 ③到達最高血中濃度（Cmax）前，僅進行藥物吸收，達Cmax後才開始排除 ④到達最高血中濃度的時間（Tmax）與吸收速率常數及排除速率常數有關",
       "options": {
-        "A": "14",
-        "B": "23",
-        "C": "24",
-        "D": "13"
+        "A": "①④",
+        "B": "②③",
+        "C": "②④",
+        "D": "①③"
       },
       "answer": "A"
     },
@@ -121651,7 +121659,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 55,
-      "question": "某藥物注射投與符合二室藥動模式, 藥動參數時,最可能出現下列何種情",
+      "question": "某藥物注射投與符合二室藥動模式，其吸收與排除皆依循一次動力特性。若以一室模式計算該藥口服投與之藥動參數時，最可能出現下列何種情況？",
       "options": {
         "A": "排除速率常數會被高估",
         "B": "分布速率常數會被低估",
@@ -121670,7 +121678,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 56,
-      "question": "某藥品口服給與1 g 後,於尿液中原型 藥以原型由尿液排泄分率為0.8。則此",
+      "question": "某藥品口服給與1 g 後，於尿液中原型藥之總排泄量為320 mg。已知其血漿蛋白未結合分率（fu）為0.5，且此藥以原型由尿液排泄分率為0.8。則此藥口服生體可用率約為若干？",
       "options": {
         "A": "0.32",
         "B": "0.4",
@@ -121689,7 +121697,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 57,
-      "question": "【題組情境】某藥品口服給與1 g 後,於尿液中原型 藥以原型由尿液排泄分率為0.8。則此\n\n承上題,若此藥之經時血中濃度變化",
+      "question": "【題組情境】某藥品口服給與1 g 後，於尿液中原型藥之總排泄量為320 mg。已知其血漿蛋白未結合分率（fu）為0.5，且此藥以原型由尿液排泄分率為0.8。則此藥口服生體可用率約為若干？\n\n承上題，若此藥之經時血中濃度變化為C= 22（e-0.1t-e-1.1t），則其清除率（L/h）約為若干？（C：mg/L，t：hr）",
       "options": {
         "A": "2",
         "B": "4",
@@ -121709,7 +121717,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 58,
-      "question": "某藥以200 mg/h 恆速靜脈輸注4 hr 給 mg/L。已知藥品之體內動態遵循一室 為若干?",
+      "question": "某藥以200 mg/h 恆速靜脈輸注4 hr 給與一病人後，在停止輸注後8 hr 及16 hr 其血中濃度分別為 10 mg/L 及2.5 mg/L。已知藥品之體內動態遵循一室模式，若該藥以200 mg/h 持續輸注至24 hr，則此時血中濃度（mg/L）約為若干？",
       "options": {
         "A": "40",
         "B": "80",
@@ -121753,7 +121761,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 60,
-      "question": "已知某藥品以原型由尿液排泄分率為 一體重70 kg 病人後,血中濃度經時變 (C:mg/L;t:hr)",
+      "question": "已知某藥品以原型由尿液排泄分率為0.4，其血漿蛋白結合分率為0.95。當以靜脈快速注射單劑量6 mg/kg 於一體重70 kg 病人後，血中濃度經時變化關係式為C= 10.5 e-0.3t。則此藥品之腎臟清除率（L/h）約為若干？（C：mg/L；t：hr）",
       "options": {
         "A": "19.2",
         "B": "9.6",
@@ -121772,7 +121780,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 61,
-      "question": "【題組情境】已知某藥品以原型由尿液排泄分率為 一體重70 kg 病人後,血中濃度經時變 (C:mg/L;t:hr)\n\n承上題,據該藥品腎臟排除之主要機",
+      "question": "【題組情境】已知某藥品以原型由尿液排泄分率為0.4，其血漿蛋白結合分率為0.95。當以靜脈快速注射單劑量6 mg/kg 於一體重70 kg 病人後，血中濃度經時變化關係式為C= 10.5 e-0.3t。則此藥品之腎臟清除率（L/h）約為若干？（C：mg/L；t：hr）\n\n承上題，據該藥品腎臟排除之主要機制，下列何者最適當？",
       "options": {
         "A": "過濾",
         "B": "再吸收",
@@ -121792,7 +121800,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 62,
-      "question": "有關藥物經口服吸收之敘述,下列何",
+      "question": "有關藥物經口服吸收之敘述，下列何者最適當？",
       "options": {
         "A": "殘值法(method of residuals)是利用 常數",
         "B": "滯後時間(lag time)一般是指投與藥 為0.4,其血漿蛋白結合分率為0.95。當以靜脈 變化關係式為C= 10.5 e -0.3t。則此藥品之腎臟清 機制,下列何者最適當? 何者最適當? 用口服後血中濃度數據,推估吸收速率常數的方 藥物後,藥物血中濃度到達治療有效濃度的時 快速注射單劑量6 mg/kg 於 清除率(L/h)約為若干? 方法,但無法推估排除速率 時間",
@@ -122043,7 +122051,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 75,
-      "question": "依下圖oxacillin 屬G 群藥物,其排除 mg。現有一位尿毒症病人的肌酸酐清",
+      "question": "依下圖oxacillin 屬G 群藥物，其排除速率常數為1.7 h-1，一般每6 小時注射給藥250 mg。現有一位尿毒症病人的肌酸酐清除率為10 mL/min，則下列劑量調整何者最適當？",
       "options": {
         "A": "每6 小時給藥100 mg",
         "B": "每8 小時給藥250 mg",
@@ -122065,7 +122073,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 76,
-      "question": "張先生體重60 kg,若每隔8 小時口服 狀態沒變,改為每隔12 小時口服投與",
+      "question": "張先生體重60 kg，若每隔8 小時口服投與 20 mg 某藥物（ F = 0.7，Vd = 20 L），其半衰期為48 小時，當生理狀態沒變，改為每隔12 小時口服投與40 mg，則欲達 95%穩定狀態濃度至少約投藥若干次？",
       "options": {
         "A": "5",
         "B": "10",
@@ -122087,7 +122095,7 @@
       "question": "若病人屬於CYP2D6 ultrarapid metabolizer，其對下列何者之療效不佳？",
       "options": {
         "A": "clopidogrel",
-        "B": "omeprazole 除速率常數為1.7 h -1,一般每6 小時注射給藥25 清除率為10 mL/min,則下列劑量調整何者最適 服投與 20 mg 某藥物( F = 0.7,Vd = 20 L),其 與40 mg,則欲達 95%穩定狀態濃度至少約投藥 lizer,其對下列何者之療效不佳? 50 適當? 其半衰期為48 小時,當生理 藥若干次?",
+        "B": "omeprazole",
         "C": "isoniazid",
         "D": "amitriptyline"
       },
@@ -122144,12 +122152,12 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 80,
-      "question": "Phenytoin 之治療血中濃度約為10~20 90%。則下列何者對phenytoin 的血中",
+      "question": "Phenytoin 之治療血中濃度約為10～20 mg/L，已知phenytoin 之口服生體可用率大於70%，血漿蛋白結合率大約90%。則下列何者對phenytoin 的血中濃度影響最大？",
       "options": {
         "A": "肝血流量",
         "B": "CYP2C9 基因多型性",
         "C": "併用omeprazole",
-        "D": "CYP2D6 基因多型性 劑量為1.7 mg/kg Q8H,靜脈注射後95%以原型經 e 為30 mL/min,若給藥間隔調整為Q12H,則 /min) 表所示,依此計算creatinine clearance 為若干mL 0 mg/L,已知phenytoin 之口服生體可用率大於 中濃度影響最大? 經由腎臟排泄,今有一病人 則劑量(mg)應為若干?(假 L/min? 於70%,血漿蛋白結合率大約"
+        "D": "CYP2D6 基因多型性"
       },
       "answer": "B"
     },
@@ -127924,7 +127932,7 @@
       "question": "下列導致phenylephrine 口服可用率低於10%之原因，何者錯誤？",
       "options": {
         "A": "易受COMT 代謝",
-        "B": "分子具親水性 位置不具有β-OH 基? 何者位置,可產生最佳之抗焦慮活性? 其抗精神疾症活性最高? 率低於10%之原因,何者錯誤?",
+        "B": "分子具親水性",
         "C": "於腸道進行glucuronidation",
         "D": "於腸道進行sulfation"
       },
@@ -127959,7 +127967,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 59,
-      "question": "下列何者為digoxin 結構中C-17 位",
+      "question": "下列何者為digoxin 結構中C-17 位的取代基？",
       "options": {
         "A": "選項 A（見圖）",
         "B": "選項 B（見圖）",
@@ -128136,7 +128144,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 67,
-      "question": "在hydrocortisone 結構(如下圖)",
+      "question": "在hydrocortisone 結構（如下圖）中，何者位置導入α-methyl 會增加抗炎活性？",
       "options": {
         "A": "2",
         "B": "4",
@@ -128159,7 +128167,7 @@
       "subject_name": "藥物化學",
       "stage_id": 2,
       "number": 68,
-      "question": "下列何者為hydrocortisone 之結構 nine 之比較,何者錯誤? 高 便排泄 se 的血基質(heme)產生交互作用? 構差異,主要在於前者比後者: 中,何者位置導入α-methyl 會增加抗炎活性 骨架? 性?",
+      "question": "下列何者為hydrocortisone 之結構骨架？",
       "options": {
         "A": "exemestane",
         "B": "cholestane",
@@ -158760,7 +158768,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 56,
-      "question": "來描述，t 之單位為hr。請問該藥物之清除率（L/hr）為多少？",
+      "question": "某藥於快速靜脈注射15 mg 後，血中濃度（Cp）之變化可以公式Cp (ng/mL)＝30e-1.5t＋16e-0.2t＋24e-0.06t來描述，t 之單位為hr。請問該藥物之清除率（L/hr）為多少？",
       "options": {
         "A": "15",
         "B": "30",
@@ -159061,7 +159069,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 72,
-      "question": "至隔天上午7:00 該藥物在體內之殘留量為若干mg？",
+      "question": "某藥品之排除速率常數為0.1155 hr-1，若於病人住院當天晚上7:00 以靜脈注射給予該藥品400 mg 後，至隔天上午7:00 該藥物在體內之殘留量為若干mg？",
       "options": {
         "A": "300",
         "B": "200",
@@ -162056,7 +162064,7 @@
       "subject_name": "生藥學",
       "stage_id": 4,
       "number": 71,
-      "question": "抑制化學療法引起之落髮 ③具止痛作用，但易引起失眠 ④可刺激AIDS病人之食慾",
+      "question": "下列有關∆9-Tetrahydrocannabinol藥理作用的敘述，何者正確？①可用於抑制化學療法引起之嘔吐 ②可抑制化學療法引起之落髮 ③具止痛作用，但易引起失眠 ④可刺激AIDS病人之食慾",
       "options": {
         "A": "僅①②",
         "B": "僅①④",
@@ -163576,7 +163584,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 71,
-      "question": "描述，t之單位為hr。當口服此藥500 mg後尿中原型藥物總排泄量為300 mg。請問此藥口服之絕對生體可用率為何？",
+      "question": "某藥以靜脈快速注射50 mg於人體後尿中原型藥物（U）排泄情形可以公式U（mg）=40（1-e-0.2t）來描述，t之單位為hr。當口服此藥500 mg後尿中原型藥物總排泄量為300 mg。請問此藥口服之絕對生體可用率為何？",
       "options": {
         "A": "90%",
         "B": "75%",
@@ -163639,7 +163647,7 @@
       "subject_name": "生物藥劑學",
       "stage_id": 6,
       "number": 74,
-      "question": "5-10 µg/mL，當超過12 µg/mL時便有不良反應出現。今以重複IV injection方式給予，其最適當之給藥間隔為若干小時？",
+      "question": "已知某藥物之排除速率常數為0.115 hr-1，擬似分布體積為0.8 L/kg，其在體內之有效血中濃度於5-10 µg/mL，當超過12 µg/mL時便有不良反應出現。今以重複IV injection方式給予，其最適當之給藥間隔為若干小時？",
       "options": {
         "A": "4",
         "B": "6",
@@ -164442,6 +164450,6 @@
   ],
   "total": 8147,
   "metadata": {
-    "last_updated": "2026-12-07T13:35:44.849Z"
+    "last_updated": "2026-12-25T18:50:15.921Z"
   }
 }

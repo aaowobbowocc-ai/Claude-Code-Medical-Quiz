@@ -224,10 +224,20 @@ function cutTable(stem, cells, minAnchor = 4) {
          * doctor1 100030 #99 刪成「某種的篩選方法」（表格有一格是「疾病」）。
          * 短格的表就讓它走情況 B：圖照掛，題幹不動。
          */
-        const longHit = tbl.some(r => nz(r.t).length >= 4 && nz(q.question).includes(nz(r.t)));
-        const shortHit = tbl.filter(r => nz(r.t).length >= 2 && nz(q.question).includes(nz(r.t))).length >= 4;
-        const proseHit = span.some(r => r.x >= stemX - 2 && r.x <= stemX + 18
-          && nz(r.t).length >= 8 && nz(q.question).includes(nz(r.t)));
+        /*
+         * 情況 A 的證據要先扣掉「表頭的字剛好也是題幹正文的字」。
+         * nursing 100140 #70 的表頭有一格是「現有護理人數」，而題幹正文就寫
+         * 「…下列那個病房現有護理人數比實際需要之人數還多？」 —— 表格其實
+         * **一格都沒進題幹**（情況 B），卻因為這一格 6 字對得上而被判成情況 A，
+         * 接著 cutTable 去刪題幹正文，最後被第三道閘擋下來，整題補不到圖。
+         * 判準：格子的文字若原封不動出現在**原卷的題幹正文行**裡，就不算攤平的證據。
+         */
+        const proseRows = span.filter(r => r.x >= stemX - 2 && r.x <= stemX + 18);
+        const inProse = c => proseRows.some(r => nz(r.t).includes(c));
+        const evid = tbl.filter(r => !inProse(nz(r.t)));
+        const longHit = evid.some(r => nz(r.t).length >= 4 && nz(q.question).includes(nz(r.t)));
+        const shortHit = evid.filter(r => nz(r.t).length >= 2 && nz(q.question).includes(nz(r.t))).length >= 4;
+        const proseHit = proseRows.some(r => nz(r.t).length >= 8 && nz(q.question).includes(nz(r.t)));
         // 短錨點（2-3 字的格子）只在「題幹正文對得上」時才准用 —— 因為擋過刪的那道閘
         // 正是拿正文來驗的，正文對不上的話那道閘形同虛設。doctor1 100030 #99 就是
         // 正文一行都對不上，短錨點把「某種疾病的篩選方法」刪成「某種的篩選方法」。

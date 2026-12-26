@@ -31,6 +31,14 @@ const MARK = '【題組情境】'
 // 真正的保證是「同一卷 + 題號連續」，共同詞只拿來挑抽查對象。
 const STRICT = process.argv.includes('--strict')
 /*
+ * --refresh：已經併過的，再拿根題**現在的**題幹重新貼一次。
+ * 併進去的情境是根題當時的快照，根題後來被修好（例如 repair-stem-first-run-only
+ * 把被截斷的題幹補回來）時，承上題裡那份舊的半截情境不會跟著變 ——
+ * 藥師一階 112020 卷三 #57 的情境就一直停在「某藥品口服給與1 g 後,於尿液中原型
+ * 藥以原型由尿液排泄分率為0.8。則此」。預設不開，免得平常跑誤改。
+ */
+const REFRESH = process.argv.includes('--refresh')
+/*
  * 考選部的「承上題」寫法不只一種，舊版只認「承上題，」，下面這三種全部漏掉（共 33 題）：
  *   「承上題**的**圖形與數據。請問…」      audiologist 100090 #70
  *   「承上題**所述**,兩輸入音量下…」      audiologist 100090 #30
@@ -127,7 +135,8 @@ function inheritFigure(q, root) {
   return touched
 }
 
-let fixed = 0, noRoot = 0, skipped = 0, unproven = 0, backfilled = 0
+let fixed = 0, noRoot = 0, skipped = 0, unproven = 0, backfilled = 0, refreshed = 0
+const refreshList = []
 const samples = []
 const unprovenList = []
 for (const k in groups) {
@@ -151,6 +160,15 @@ for (const k in groups) {
         if (!isFollow(arr[j].question)) { rootDone = arr[j]; break }
       }
       if (APPLY && rootDone && inheritFigure(q, rootDone)) backfilled++
+      if (REFRESH && rootDone) {
+        const m = String(q.question).match(/^【題組情境】([\s\S]*?)\n\s*\n([\s\S]*)$/)
+        const ctxNow = String(rootDone.question || '').trim()
+        if (m && ctxNow && !ctxNow.includes(MARK) && ctxNow !== m[1].trim()) {
+          if (APPLY) q.question = `${MARK}${ctxNow}\n\n${m[2].trim()}`
+          refreshed++
+          if (refreshList.length < 20) refreshList.push(`#${q.number} (id=${q.id})\n   舊情境: ${m[1].trim().slice(0, 70)}\n   新情境: ${ctxNow.slice(0, 70)}`)
+        }
+      }
       skipped++; continue
     }
     // 往回找最近非承上題根題（number 連續遞減）
@@ -208,6 +226,10 @@ for (const q of questions) {
 }
 if (collapsed) console.log(`\n疊在一起的【題組情境】標記：${collapsed} 題會收成一個`)
 
+if (refreshed) {
+  console.log(`\n--- 情境重新同步 ${refreshed} 題 ---`)
+  refreshList.forEach((r) => console.log(r))
+}
 console.log('\n--- 範例 ---')
 samples.forEach(s => console.log(s))
 if (APPLY) {

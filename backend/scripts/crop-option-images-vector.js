@@ -37,6 +37,14 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? proce
 const EXAM = arg('--exam')
 const APPLY = process.argv.includes('--apply')
 const SHOW = process.argv.includes('--show')
+/*
+ * --only <id,id,...>：只處理這幾題，而且**不管它是否已經有 option_images**。
+ * 用來重切早期切壞的圖：commit 4604a5b2 那批是在空白檢查修好（34e8a571：
+ * sharp 的 stats() 不吃 extract()）之前切的，有 34 張整片空白卻照樣入庫，
+ * 其中 13 題空白的正好是正解格 —— 使用者等於看不到正確答案。
+ * 平常的全卷模式（不帶 --only）維持原本「只補沒有圖的題」，不要動。
+ */
+const ONLY = new Set((arg('--only', '') || '').split(',').map(s => s.trim()).filter(Boolean))
 if (!EXAM) { console.error('需要 --exam'); process.exit(1) }
 const DIR = path.join(__dirname, '..')
 const OUT = path.join(DIR, '..', 'frontend', 'public', 'question-images')
@@ -55,8 +63,16 @@ const TOP_PAD = 14
   const FILE = path.join(DIR, EXAM === 'doctor1' ? 'questions.json' : `questions-${EXAM}.json`)
   const raw = JSON.parse(fs.readFileSync(FILE, 'utf8'))
   const arr = raw.questions || raw
-  const targets = arr.filter(q => q.incomplete === 'image_options' && !q.option_images)
+  const targets = ONLY.size
+    ? arr.filter(q => ONLY.has(String(q.id)))
+    : arr.filter(q => q.incomplete === 'image_options' && !q.option_images)
   if (!targets.length) { console.log('沒有待處理的題'); return }
+  if (ONLY.size && targets.length !== ONLY.size) {
+    // 靜默少切幾題是這支腳本踩過的坑（41 張圖被刪而沒重生）。對不上就停。
+    const got = new Set(targets.map(q => String(q.id)))
+    console.error(`--only 給了 ${ONLY.size} 個 id，${FILE} 裡只找到 ${targets.length} 個：缺 ${[...ONLY].filter(i => !got.has(i)).join(',')}`)
+    process.exit(1)
+  }
 
   const byPaper = new Map()
   for (const q of targets) {

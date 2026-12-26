@@ -1,3 +1,5 @@
+// 附圖重切記錄（改這行就會讓 sw 重新 activate → purgeQuestionImages 生效）：
+//   2026-12-26 重切 31 題的選項圖（34 張原本整片空白，其中 13 題空白的是正解格）
 const CACHE_NAME = 'medical-quiz-v3-2026-05-29'
 const SHARED_BANKS_CACHE = 'shared-banks-v1'
 const PRECACHE = [

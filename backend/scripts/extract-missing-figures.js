@@ -16,6 +16,7 @@ const { resolvePaper, fetchSheet } = require('./lib/moex-paper-resolve');
 // resolvePaper 配不到科目名稱時的退路（見下面 identifyPaper 那段註解）
 const { identifyPaper } = require('./lib/moex-one-question-rebuild');
 const { needsImage, figName } = require('./lib/image-ref');
+const { mergeImageBlocks } = require('./lib/image-blocks');
 
 const BK = path.join(__dirname, '..');
 const IMG = path.join(BK, '..', 'frontend', 'public', 'question-images');
@@ -29,6 +30,17 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
   const files = fs.readdirSync(BK).filter(f => /^questions(-[a-z0-9-]*)?\.json$/.test(f));
   let made = 0, skip = 0, errs = 0;
   const why = {};
+  /*
+   * 只印次數查不出是哪幾題，每次有人回報「說有圖卻沒圖」都得重新插 log。
+   * 除了「題幹沒提到圖」那個上萬筆的大宗之外，其餘原因一律留下 id，
+   * 結尾一起印出來（各最多 40 筆，免得洗版）。
+   */
+  const whyIds = {};
+  const note = (key, q, exam) => {
+    why[key] = (why[key] || 0) + 1;
+    if (key === '題幹沒提到圖、原卷也沒有嵌入圖片') return;
+    (whyIds[key] = whyIds[key] || []).push(`${exam}:${q.id}(${q.exam_code} #${q.number})`);
+  };
   for (const f of files) {
     const exam = f.replace('questions-', '').replace('questions.json', 'doctor1').replace('.json', '');
     if (only && exam !== only) continue;
@@ -77,6 +89,7 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
       // 嵌入圖片區塊。'preserve-images' 才會吐 type!=='text' 的 block。
       // 掃描檔要擋掉：整頁就是一張圖的話，每一題都會「有圖」。
       const figs = [];
+      const si0ImageCount = {};   // 每頁「合併前」的圖塊數，XObject 退路要拿它核對
       const kill = o => { try { o && o.destroy && o.destroy(); } catch { /* 已經釋放過 */ } };
       for (let pg = 0; pg < doc.countPages(); pg++) {
         let pageObj = null, siObj = null;
@@ -92,9 +105,22 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
           const blocks = (si.blocks || []).filter(b => b.type && b.type !== 'text' && b.bbox);
           // 掃描檔要擋掉，但尺寸拿不到時**不要**擋 —— 寧可多裁一張也不要整批靜默消失
           const scanned = pageArea > 0 && blocks.some(b => (b.bbox.w * b.bbox.h) > pageArea * 0.6);
-          if (!scanned) for (const b of blocks) {
-            if (b.bbox.w < 40 || b.bbox.h < 25) continue;        // 小圖示／印章
-            figs.push({ pg, y: b.bbox.y, x: b.bbox.x, w: b.bbox.w, h: b.bbox.h });
+          /*
+           * ⚠️ 合併一定要在**尺寸過濾之前**（project_fragmented_figures 的教訓）。
+           *   考選部常把一張圖存成一疊等寬橫條 —— pt 115020 #76 的義肢圖是
+           *   18 條 h=22 的橫帶，先用「h<25 是小圖示」擋就會整張丟光，figs 變空的，
+           *   於是退回「空白帶」那條路：下界踩在第一個選項那一行上，再加 4px 補白
+           *   就壓進字裡，切出來的圖底部黏著選項 A 的字頂（使用者回報「無圖片」，
+           *   實際上是整題被標成 no_image_in_source 從頭就沒補）。
+           */
+          if (!scanned) {
+            si0ImageCount[pg] = blocks.length;
+            const merged = mergeImageBlocks(blocks.map(b =>
+              ({ x: b.bbox.x, y: b.bbox.y, w: b.bbox.w, h: b.bbox.h })));
+            for (const b of merged) {
+              if (b.w < 40 || b.h < 25) continue;        // 小圖示／印章
+              figs.push({ pg, y: b.y, x: b.x, w: b.w, h: b.h });
+            }
           }
         } catch { /* 這一頁抽不出圖，照舊走空白帶 */ }
         kill(siObj); kill(pageObj);
@@ -125,7 +151,7 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
         // **取第一個「後面真的接得到選項」的**。原本寫 marks.find 會定位到假題號，
         // 於是整題被記成「找不到第一個選項」（dental2 105020 卷四 #20 實測）。
         const heads = marks.filter(m => m.kind === 'num' && m.n === n && m.x < 90);
-        if (!heads.length) { skip++; why['定位不到題號'] = (why['定位不到題號'] || 0) + 1; continue; }
+        if (!heads.length) { skip++; note('定位不到題號', q, exam); continue; }
         let head = null, firstOpt = null, crossPage = false, syntheticOpt = false;
         for (const h of heads) {
           const same = marks.find(m => m.kind === 'opt' && m.pg === h.pg && m.y > h.y);
@@ -160,7 +186,7 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
             if (nx && nx.y - h.y < 300) { head = h; firstOpt = { pg: h.pg, y: nx.y, h: 0, kind: 'opt' }; syntheticOpt = true; break; }
           }
         }
-        if (!firstOpt) { skip++; why['找不到第一個選項'] = (why['找不到第一個選項'] || 0) + 1; continue; }
+        if (!firstOpt) { skip++; note('找不到第一個選項', q, exam); continue; }
         /*
          * 翻頁時這一段的起點是次頁頁首（頁眉會被下面的 between 逐行推掉）。
          * ⚠️ 但圖不一定跟著翻頁：題幹排在頁尾、圖**就接在題幹下面**、只有選項翻過去
@@ -282,11 +308,11 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
         }
         // 沒有嵌入圖片時才退回空白帶，而且只在題幹文字真的提到圖的時候 ——
         // 考選部有很多圖是向量繪製的，不會變成 image block，那些只能靠空白帶。
-        if (!byImage && !needsImage(q)) { skip++; why['題幹沒提到圖、原卷也沒有嵌入圖片'] = (why['題幹沒提到圖、原卷也沒有嵌入圖片'] || 0) + 1; continue; }
+        if (!byImage && !needsImage(q)) { skip++; note('題幹沒提到圖、原卷也沒有嵌入圖片', q, exam); continue; }
         // 下界是「下一個題號」推出來的（整卷讀不到選項標記）時，空白帶那條路不能用 ——
         // 範圍裡整片都是選項文字，裁出來會是一塊字（呼吸 114090 #59 實測裁出別題的選項）。
-        if (!byImage && syntheticOpt) { skip++; why['沒有選項標記、只好靠圖塊，但這題沒有圖塊'] = (why['沒有選項標記、只好靠圖塊，但這題沒有圖塊'] || 0) + 1; continue; }
-        if (!band) { skip++; why['題幹與選項間沒有空白帶(應無圖)'] = (why['題幹與選項間沒有空白帶(應無圖)'] || 0) + 1; continue; }
+        if (!byImage && syntheticOpt) { skip++; note('沒有選項標記、只好靠圖塊，但這題沒有圖塊', q, exam); continue; }
+        if (!band) { skip++; note('題幹與選項間沒有空白帶(應無圖)', q, exam); continue; }
         /*
          * 最後一道防呆：框裡面不能有一整片文字。
          * 掃描卷的「圖片區塊」有時就是一整段**排版過的文字**（呼吸 114090 #59 的
@@ -300,9 +326,67 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
           // （呼吸 114090 #59 框出來的是第 62、63 題的題幹與 A./B./C./D.）
           const numsIn = inBox.filter(m => m.kind === 'num' && m.x < 90 && m.n !== n).length;
           const optsIn = inBox.filter(m => m.kind === 'opt').length;
-          if (numsIn >= 2 || optsIn >= 3) { skip++; why['框裡是別題的文字(不是圖)'] = (why['框裡是別題的文字(不是圖)'] || 0) + 1; continue; }
+          if (numsIn >= 2 || optsIn >= 3) { skip++; note('框裡是別題的文字(不是圖)', q, exam); continue; }
         }
         const name = figName(exam, code, p && p.s, n);
+        /*
+         * 圖比頁面還寬時，**渲染出來的那一份是被頁面邊界裁掉的**。
+         * 放射師 115020 核醫 #63 的甲狀腺掃描圖塊 x=45 w=687，而頁面只有 595pt ——
+         * 第四格「丁」整個在紙外，而正解就是丁，使用者看不到答案。
+         * 放寬 CropBox／平移矩陣都救不回來（mupdf 在解內容時就裁掉了），
+         * 但**原始的 image XObject 本身是完整的**（955px 寬，四格都在）。
+         * 所以這種情況改成直接把 XObject 疊起來，不走頁面渲染。
+         *
+         * 只在三個條件同時成立時才走這條路，免得把別題的圖疊進來：
+         *   1. 這一題的框真的超出頁面右緣
+         *   2. 整頁的 image XObject 數量 == 框裡的圖塊數量（= 這頁只有這張圖）
+         *   3. 所有 XObject 等寬（橫條切片的特徵）
+         */
+        let overflowBuf = null;
+        if (APPLY && byImage) {
+          try {
+            const pageW = doc.loadPage(bandPg).getBounds()[2];
+            const wide = inBand.some(g => g.x + g.w > pageW + 2);
+            if (wide) {
+              const pgo = doc.loadPage(bandPg).getObject();
+              const xo = pgo.get('Resources') && pgo.get('Resources').get('XObject');
+              const names = [];
+              if (xo) xo.forEach((v, kk) => { if (String(v.get('Subtype')) === '/Image') names.push(kk); });
+              names.sort((a, b) => (parseInt(a.replace(/\D/g, ''), 10) || 0) - (parseInt(b.replace(/\D/g, ''), 10) || 0));
+              const strips = (si0ImageCount[bandPg] || 0);
+              if (names.length && names.length === strips) {
+                const parts = [];
+                for (const nm of names) {
+                  const im = doc.loadImage(xo.get(nm));
+                  const b64 = Buffer.from(im.toPixmap().asPNG());
+                  parts.push({ buf: b64, m: await sharp(b64).metadata() });
+                }
+                const widths = new Set(parts.map(x => x.m.width));
+                if (widths.size === 1) {
+                  const W = parts[0].m.width, H = parts.reduce((a, x) => a + x.m.height, 0);
+                  const comp = []; let yAcc = 0;
+                  for (const x of parts) { comp.push({ input: x.buf, left: 0, top: yAcc }); yAcc += x.m.height; }
+                  overflowBuf = await sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } })
+                    .composite(comp).png().toBuffer();
+                  console.log(`  ↳ ${exam} #${n}: 圖超出頁面右緣，改用原始 XObject 疊圖（${names.length} 條，${W}x${H}）`);
+                }
+              }
+            }
+          } catch (e) { overflowBuf = null; }
+        }
+        if (APPLY && overflowBuf) {
+          let out = sharp(overflowBuf);
+          try { out = sharp(await sharp(overflowBuf).trim({ threshold: 12 }).toBuffer()); } catch (_) {}
+          await out.webp({ quality: 88 }).toFile(path.join(IMG, name));
+          q.images = [`/question-images/${name}`];
+          if (q.incomplete === 'missing_image') {
+            const vals = ['A', 'B', 'C', 'D'].map(key =>
+              String((q.options || {})[key] == null ? '' : q.options[key]).replace(/\s+/g, ''));
+            if (vals.every(Boolean) && new Set(vals).size === 4) delete q.incomplete;
+          }
+          touched = true; made++;
+          continue;
+        }
         if (APPLY) {
           try {
             const page = doc.loadPage(bandPg);
@@ -310,7 +394,13 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
             const png = Buffer.from(pm.asPNG());
             const meta = await sharp(png).metadata();
             const top = Math.max(0, Math.round(band.top * 2) - 4);
-            const bot = Math.min(meta.height, Math.round((band.top + band.h) * 2) + 4);
+            /*
+             * 下界的補白要看這個 band 怎麼來的。byImage 的下界是圖塊本身的底，
+             * 多留 4px 是對的；但「空白帶」的下界**就是第一個選項那一行的頂端**，
+             * 再往下加 4px 一定壓進字裡（pt 115020 #76 實測：選項的墨從 px894 開始，
+             * 下界卻算到 896）。那條路改成往回收 2px。
+             */
+            const bot = Math.min(meta.height, Math.round((band.top + band.h) * 2) + (byImage ? 4 : -2));
             if (bot - top < 40) { skip++; continue; }
             // 先平裁不 trim，再看統計。近乎全白的區塊直接 .trim() 會拋
             // 「extract_area: bad extract area」——看起來像座標算錯，其實是
@@ -319,7 +409,7 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
             const buf = await base.png().toBuffer();
             const st2 = await sharp(buf).stats();
             const dark = st2.channels.some(c => c.min < 200);   // 有明顯深色 = 真的有圖
-            if (!dark) { skip++; why['該區塊是空白(原卷本來就沒圖)'] = (why['該區塊是空白(原卷本來就沒圖)'] || 0) + 1; continue; }
+            if (!dark) { skip++; note('該區塊是空白(原卷本來就沒圖)', q, exam); continue; }
             let out = sharp(buf);
             try { out = sharp(await sharp(buf).trim({ threshold: 12 }).toBuffer()); }
             catch (_) { out = sharp(buf); }                      // trim 失敗就用未裁邊的
@@ -337,7 +427,7 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
             touched = true;
           } catch (e) {
             skip++; const key = '裁圖失敗:' + String(e.message).slice(0, 30);
-            why[key] = (why[key] || 0) + 1; continue;
+            note(key, q, exam); continue;
           }
         }
         if (process.env.FIG_DEBUG) console.log(`  + ${exam} ${code} ${subject} #${n} p${bandPg}`
@@ -353,4 +443,7 @@ const MARK = { '': 'A', '': 'B', '': 'C', '': 'D' };
   }
   console.log(`${APPLY ? '已產生' : '可產生'} ${made} 張圖｜跳過 ${skip}${errs ? `｜⚠️ ${errs} 卷失敗` : ''}`);
   if (Object.keys(why).length) console.log('跳過原因:', JSON.stringify(why, null, 1));
+  for (const [k, ids] of Object.entries(whyIds)) {
+    console.log(`  ${k}: ${ids.slice(0, 40).join(' ')}${ids.length > 40 ? ` …共 ${ids.length} 題` : ''}`);
+  }
 })().catch(e => { console.error(e.stack); process.exit(1); });

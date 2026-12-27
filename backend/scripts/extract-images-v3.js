@@ -78,37 +78,8 @@ async function cachedPdf(exam, code, c, s) {
  *   - 水平方向要重疊到較窄那張的 60% 以上（同一疊條紋 x/w 幾乎完全相同）
  *   - 垂直間隙 <= 3pt（同一疊是首尾相接的；真正分開的兩張圖間隙都 >100pt）
  */
-const MERGE_VGAP = 3      // pt，條與條之間允許的垂直間隙
-const MERGE_HOVERLAP = 0.6 // 水平重疊比例下限（相對於較窄的一張）
-
-function hOverlapRatio(a, b) {
-  const lo = Math.max(a.x, b.x)
-  const hi = Math.min(a.x + a.w, b.x + b.w)
-  const ov = hi - lo
-  if (ov <= 0) return 0
-  return ov / Math.min(a.w, b.w)
-}
-
-function mergeImageBlocks(bboxes) {
-  const sorted = [...bboxes].sort((p, q) => p.y - q.y || p.x - q.x)
-  const out = []
-  for (const bb of sorted) {
-    const last = out[out.length - 1]
-    if (last) {
-      const gap = bb.y - (last.y + last.h)
-      if (gap <= MERGE_VGAP && hOverlapRatio(last, bb) >= MERGE_HOVERLAP) {
-        const x0 = Math.min(last.x, bb.x), y0 = Math.min(last.y, bb.y)
-        const x1 = Math.max(last.x + last.w, bb.x + bb.w)
-        const y1 = Math.max(last.y + last.h, bb.y + bb.h)
-        last.x = x0; last.y = y0; last.w = x1 - x0; last.h = y1 - y0
-        last.parts += 1
-        continue
-      }
-    }
-    out.push({ x: bb.x, y: bb.y, w: bb.w, h: bb.h, parts: 1 })
-  }
-  return out
-}
+// 合併搬到 lib/image-blocks.js 共用（別的腳本 require 這支會連帶關掉 TLS 驗證）。
+const { mergeImageBlocks, hOverlapRatio, MERGE_VGAP, MERGE_HOVERLAP } = require('./lib/image-blocks')
 
 // ─── Extract per-PDF positions via mupdf ───
 // Returns: [{pageNum, anchors: [{num, y, x}], images: [{bbox}]}]

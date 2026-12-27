@@ -825,19 +825,32 @@ export default function Home() {
         </button>
       )}
 
-      {/* Bind invitation banner — visible to anonymous (unlinked) users */}
-      {supabase && !linkedIdentity && !bindRewardClaimed && authUser && (
+      {/* Bind invitation banner — visible to anonymous (unlinked) users.
+          ⚠️ 條件**不能**帶 !bindRewardClaimed。綁定的重點是跨裝置同步，不是那 3000 幣；
+          旗標一被設成 true（曾經誤領、或伺服器回軟性失敗被當成領過）橫幅就永遠消失，
+          使用者再也不會被提醒去綁定，錯題夾與收藏就一直鎖在匿名帳號裡
+          —— 回饋 #121 就是這樣：資料全在匿名帳號，在 Chrome 用 Google 登入
+          是另一個 user_id，什麼都同步不到。獎勵領過了就改成只講同步。 */}
+      {supabase && !linkedIdentity && authUser && (
         <button
           onClick={handleLinkGoogle}
           disabled={authBusy}
           className="w-full px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform disabled:opacity-60"
-          style={{ background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)' }}>
-          <span className="text-2xl shrink-0">🎁</span>
+          style={{ background: bindRewardClaimed
+            ? 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)'
+            : 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)' }}>
+          <span className="text-2xl shrink-0">{bindRewardClaimed ? '🔗' : '🎁'}</span>
           <div className="flex-1 text-left min-w-0">
-            <p className="text-white font-bold text-sm leading-tight">綁定帳號立即送 3000 🪙</p>
-            <p className="text-white/85 text-[11px] mt-0.5">同步跨裝置進度，換手機也不怕資料消失</p>
+            <p className="text-white font-bold text-sm leading-tight">
+              {bindRewardClaimed ? '綁定帳號才能跨裝置同步' : '綁定帳號立即送 3000 🪙'}
+            </p>
+            <p className="text-white/85 text-[11px] mt-0.5">
+              {bindRewardClaimed
+                ? '目前進度只存在這台裝置，換手機或用電腦登入會看不到'
+                : '同步跨裝置進度，換手機也不怕資料消失'}
+            </p>
           </div>
-          <span className="shrink-0 bg-white text-amber-700 text-xs font-bold px-3 py-1.5 rounded-lg">
+          <span className={`shrink-0 bg-white text-xs font-bold px-3 py-1.5 rounded-lg ${bindRewardClaimed ? 'text-sky-700' : 'text-amber-700'}`}>
             {authBusy ? '連線中…' : '立即綁定'}
           </span>
         </button>

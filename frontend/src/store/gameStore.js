@@ -274,9 +274,21 @@ export const usePlayerStore = create(
             method: 'POST', headers: { Authorization: `Bearer ${token}` },
           })
           const json = await res.json()
-          // Sync server state regardless of claimed/already-claimed
-          if (typeof json.coins === 'number') set({ coins: json.coins, bindRewardClaimed: true })
-          else set({ bindRewardClaimed: true })
+          /*
+           * ⚠️ 不能「不管伺服器回什麼都把旗標設成 true」。
+           * 伺服器會回軟性失敗：no_profile（profile 列還沒建好，之後會成功）、
+           * not_linked（這個帳號根本還沒綁 Google／Apple）。這兩種情況設成 true
+           * 等於永久關掉首頁那張綁定橫幅，使用者從此不會被提醒綁定，
+           * 資料就一直留在匿名帳號裡換不過去（回饋 #121）。
+           * 只有真的領到、或伺服器說早就領過，才算數。
+           */
+          const settled = json.claimed === true || json.reason === 'already_claimed'
+          if (settled) {
+            if (typeof json.coins === 'number') set({ coins: json.coins, bindRewardClaimed: true })
+            else set({ bindRewardClaimed: true })
+          } else if (typeof json.coins === 'number') {
+            set({ coins: json.coins })
+          }
           return json.claimed ? (json.reward || 3000) : false
         } catch { return false }
       },

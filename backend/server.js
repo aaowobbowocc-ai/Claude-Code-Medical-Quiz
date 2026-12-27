@@ -1009,6 +1009,19 @@ app.post('/api/rewards/bind', async (req, res) => {
   try {
     const { data: { user }, error: authErr } = await supabase.auth.getUser(token)
     if (authErr || !user) return res.status(401).json({ error: 'Invalid token' })
+    /*
+     * ⚠️ 要先確認這個帳號**真的綁了** Google／Apple。
+     * 原本只看 bind_reward_claimed，於是匿名帳號也領得到 3000 幣，而且會把
+     * bind_reward_claimed 設成 true —— 前端首頁那張「綁定帳號立即送 3000 🪙／
+     * 同步跨裝置進度」的橫幅條件是 `!linkedIdentity && !bindRewardClaimed`，
+     * 旗標一被設成 true 就再也不會出現，使用者從此不會被提醒去綁定。
+     * 回饋 #121：資料全躺在匿名帳號底下（500 題錯題夾、16 題收藏），
+     * 在 Chrome 用 Google 登入是另一個 user_id，當然什麼都同步不到。
+     */
+    const linked = (user.identities || []).some(i => i.provider === 'google' || i.provider === 'apple')
+    if (user.is_anonymous || !linked) {
+      return res.json({ claimed: false, reason: 'not_linked' })
+    }
     const { data: profile, error: fErr } = await supabase
       .from('profiles').select('coins, bind_reward_claimed').eq('user_id', user.id).maybeSingle()
     if (fErr) return res.status(500).json({ error: fErr.message })

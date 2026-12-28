@@ -38,7 +38,7 @@ export const isAuthEnabled = !!supabase
 // ─────────────────────────────────────────────────────────────────────────
 export const NATIVE_OAUTH_REDIRECT = 'tw.examking.app://auth-callback'
 
-async function completeNativeOAuth(rawUrl) {
+async function completeNativeOAuth(rawUrl, { reload = true } = {}) {
   let ok = false
   try {
     const u = new URL(rawUrl)
@@ -61,20 +61,42 @@ async function completeNativeOAuth(rawUrl) {
   } finally {
     try { await Browser.close() } catch {}
   }
+  if (ok) clearOAuthFailure()
+  else markOAuthFailed()
   // 登入成功後強制重整：native deep-link 回來時 onAuthStateChange 不一定能即時讓
   // 名字/頭像/金幣更新（要手動重整才會）。重整後 App 用新 session 重新 hydrate →
   // 立即顯示綁定帳號的資料。session 已 persist 到 localStorage，重整不會掉。
-  if (ok) {
+  if (ok && reload) {
     setTimeout(() => { try { window.location.reload() } catch {} }, 200)
   }
+  return ok
 }
 
+// 冷啟動的 deep link 要自己撈：Activity 是 launchMode="singleTask"，App 還活著時
+// deep link 走 onNewIntent → Capacitor 發 appUrlOpen；但使用者在系統瀏覽器登 Google
+// 的那段時間裡 App 常被系統回收（Android 的 Custom Tab 是獨立 task，特別容易），
+// 這時 deep link 變成「啟動 Intent」，appUrlOpen 永遠不會觸發（listener 註冊得太晚），
+// ?code= 就沒人拿去換 session。使用者回到 App 看到的是一個全新的匿名帳號，而 Supabase
+// 那邊帳號其實已經建好了 → 全站 211 個「有 auth 帳號卻沒有 profiles row」的孤兒帳號，
+// 2026-12 已佔 Google 登入的 35.6%。iOS 的 SFSafariViewController 在 App 內，不會被
+// 回收，所以 Apple 登入 439 個一個都沒中（Apple 只有 iOS 有）。
+let nativeOAuthBoot = null
 if (NATIVE && supabase) {
   CapApp.addListener('appUrlOpen', ({ url: openedUrl }) => {
     if (openedUrl && openedUrl.startsWith(NATIVE_OAUTH_REDIRECT)) {
       completeNativeOAuth(openedUrl)
     }
   })
+  // 開機就換好 session，所以不要 reload（hydrate 還沒跑過，重整只是白跑一次）。
+  nativeOAuthBoot = CapApp.getLaunchUrl()
+    .then(r => {
+      if (r?.url && r.url.startsWith(NATIVE_OAUTH_REDIRECT)) {
+        console.log('[supabase] 冷啟動 deep link：補換 OAuth session')
+        return completeNativeOAuth(r.url, { reload: false })
+      }
+      return false
+    })
+    .catch(() => false)
 }
 
 /**
@@ -92,6 +114,31 @@ if (NATIVE && supabase) {
 const OAUTH_PENDING_KEY = 'medking-oauth-pending'
 const OAUTH_RETURN_PATH_KEY = 'medking-oauth-return-path'
 
+// 「登入沒走完」旗標。OAuth 轉了一圈回來卻換不到 session 時，App 會靜默退回
+// signInAnonymously，使用者看到的是一個全新的空白帳號，然後得出「同步壞了」的結論
+// （回饋 #121 就是這個觀感）。改成留下記號讓首頁可以提示重試。用 localStorage 不用
+// sessionStorage：原生冷啟動時 process 已經換過一輪，sessionStorage 早就沒了。
+const OAUTH_FAILED_KEY = 'medking-oauth-failed'
+const OAUTH_FAILED_TTL = 24 * 60 * 60 * 1000
+
+function markOAuthFailed() {
+  try { localStorage.setItem(OAUTH_FAILED_KEY, String(Date.now())) } catch {}
+}
+
+export function clearOAuthFailure() {
+  try { localStorage.removeItem(OAUTH_FAILED_KEY) } catch {}
+}
+
+/** 上一次 OAuth 是否沒走完（逾期的不再煩使用者）。只讀，不清除。 */
+export function hadOAuthFailure() {
+  try {
+    const t = Number(localStorage.getItem(OAUTH_FAILED_KEY) || 0)
+    if (!t) return false
+    if (Date.now() - t > OAUTH_FAILED_TTL) { clearOAuthFailure(); return false }
+    return true
+  } catch { return false }
+}
+
 export function consumeOAuthReturnPath() {
   try {
     const p = sessionStorage.getItem(OAUTH_RETURN_PATH_KEY)
@@ -102,6 +149,14 @@ export function consumeOAuthReturnPath() {
 
 export async function ensureSession() {
   if (!supabase) return null
+
+  // 冷啟動 deep link 的換 session 作業要先等完，否則 sessionStorage 的 pending 旗標
+  // 已隨著 process 一起消失，這裡會直接衝去 signInAnonymously，把剛登好的 Google
+  // 帳號丟在一邊（孤兒帳號的成因）。
+  if (nativeOAuthBoot) {
+    try { await nativeOAuthBoot } catch {}
+    nativeOAuthBoot = null
+  }
 
   const url = typeof window !== 'undefined' ? window.location : null
   const urlHasCallback = url && (
@@ -146,11 +201,21 @@ export async function ensureSession() {
         if (s?.user && !s.user.is_anonymous) finish(s)
       }).catch(() => {})
     })
-    if (session?.user) return session.user
+    if (session?.user) {
+      if (!session.user.is_anonymous) clearOAuthFailure()
+      return session.user
+    }
+    // 轉了一圈回來卻沒有 session：下面會退回匿名帳號讓 App 還能用，但要留下記號，
+    // 不然使用者只會看到一個空白帳號，不知道是登入沒成功。
+    console.warn('[supabase] OAuth 回來了卻換不到 session，退回匿名帳號')
+    markOAuthFailed()
   }
 
   const { data: { session } } = await supabase.auth.getSession()
-  if (session?.user) return session.user
+  if (session?.user) {
+    if (!session.user.is_anonymous) clearOAuthFailure()
+    return session.user
+  }
   const { data, error } = await supabase.auth.signInAnonymously()
   if (error) {
     console.error('[supabase] anonymous sign-in failed:', error.message)

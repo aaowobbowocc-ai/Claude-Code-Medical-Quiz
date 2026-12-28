@@ -22,7 +22,7 @@ import WelcomeTour, { shouldShowWelcomeTour } from '../components/WelcomeTour'
 import CoinShopSheet from '../components/CoinShopSheet'
 import AvatarText from '../components/AvatarText'
 import SponsorBanner from '../components/SponsorBanner'
-import { supabase, linkOrSignInGoogle, switchGoogleAccount, signInWithApple, getLinkedIdentity } from '../lib/supabase'
+import { supabase, linkOrSignInGoogle, switchGoogleAccount, signInWithApple, getLinkedIdentity, hadOAuthFailure, clearOAuthFailure } from '../lib/supabase'
 import { isNativeApp } from '../lib/admob'
 import { Capacitor } from '@capacitor/core'
 
@@ -447,6 +447,15 @@ export default function Home() {
   const linkedIdentity = getLinkedIdentity(authUser)
   const isAnon = authUser?.is_anonymous === true
 
+  // 上一次 Google/Apple 登入轉了一圈回來卻沒換到 session（原生冷啟動漏接 deep link、
+  // 或 code 交換失敗）→ 使用者其實是坐在一個全新的空白匿名帳號上。提示他重試，
+  // 不然他只會以為「同步壞了」。
+  const [oauthFailed, setOauthFailed] = useState(() => hadOAuthFailure())
+  useEffect(() => {
+    if (linkedIdentity && oauthFailed) { clearOAuthFailure(); setOauthFailed(false) }
+  }, [linkedIdentity, oauthFailed])
+  const dismissOAuthFailed = () => { clearOAuthFailure(); setOauthFailed(false) }
+
   const handleLinkGoogle = async () => {
     setAuthBusy(true); setAuthMsg('')
     const r = await linkOrSignInGoogle()
@@ -828,9 +837,27 @@ export default function Home() {
       {/* Bind invitation banner — visible to anonymous (unlinked) users.
           ⚠️ 條件**不能**帶 !bindRewardClaimed。綁定的重點是跨裝置同步，不是那 3000 幣；
           旗標一被設成 true（曾經誤領、或伺服器回軟性失敗被當成領過）橫幅就永遠消失，
-          使用者再也不會被提醒去綁定，錯題夾與收藏就一直鎖在匿名帳號裡
-          —— 回饋 #121 就是這樣：資料全在匿名帳號，在 Chrome 用 Google 登入
-          是另一個 user_id，什麼都同步不到。獎勵領過了就改成只講同步。 */}
+          使用者再也不會被提醒去綁定，錯題夾與收藏就一直鎖在匿名帳號裡。
+          獎勵領過了就改成只講同步。 */}
+      {/* 登入沒走完的提示 — 比綁定邀請更優先，因為使用者以為自己已經登入了 */}
+      {supabase && oauthFailed && !linkedIdentity && (
+        <div className="w-full px-4 py-3 flex items-center gap-3 bg-rose-50 dark:bg-rose-950/40 border-y border-rose-200 dark:border-rose-900">
+          <span className="text-2xl shrink-0">⚠️</span>
+          <div className="flex-1 text-left min-w-0">
+            <p className="text-rose-800 dark:text-rose-200 font-bold text-sm leading-tight">上次登入沒有完成</p>
+            <p className="text-rose-700/80 dark:text-rose-300/80 text-[11px] mt-0.5">
+              目前是訪客狀態，看不到已綁定帳號的進度。再登入一次就會接回原本的資料。
+            </p>
+          </div>
+          <button onClick={handleLinkGoogle} disabled={authBusy}
+            className="shrink-0 bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg active:scale-95 disabled:opacity-60">
+            {authBusy ? '連線中…' : '再試一次'}
+          </button>
+          <button onClick={dismissOAuthFailed} aria-label="關閉"
+            className="shrink-0 text-rose-400 text-lg leading-none px-1">×</button>
+        </div>
+      )}
+
       {supabase && !linkedIdentity && authUser && (
         <button
           onClick={handleLinkGoogle}

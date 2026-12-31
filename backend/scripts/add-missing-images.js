@@ -35,6 +35,7 @@ const { warnZero, checkRegistryCoverage, summary } = require('./lib/coverage-gua
 const { resolvePaper } = require('./lib/moex-paper-resolve')
 const { pdfStems, pdfQuestions } = require('./lib/moex-pdf-parse')
 const { skeleton } = require('./lib/moex-normalize')
+const { mergeImageBlocks } = require('./lib/image-blocks')
 const https = require('https')
 const sharp = require('sharp')
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'
@@ -233,9 +234,28 @@ function findMatch(jsonQ, pdfIndex) {
   const candidate = stripped || qn
   const prefix = candidate.slice(0, Math.min(15, candidate.length))
   if (!prefix) return null
+  // 同一卷可能有好幾題題幹一字不差（醫檢 106100 臨床血液學 #35 與 #36 都是
+  // 「箭頭所指的細胞最有可能是下列何者？」，各自配一張不同的血液抹片）。
+  // 原本回傳第一個命中的，於是 #36 拿到 #35 的圖——比沒有圖更糟，因為使用者
+  // 看著錯的抹片作答還以為自己判讀錯。撞號時先用題號、再用選項文字消歧；
+  // 都分不出來就不要猜，寧可讓它落回 no_image_in_source。
+  const stemHits = []
   for (const [num, pdfQ] of Object.entries(pdfIndex)) {
     const pn = normText(pdfQ.question)
-    if (pn.startsWith(prefix) || pn.includes(prefix)) return { num: +num, pdfQ }
+    if (pn.startsWith(prefix) || pn.includes(prefix)) stemHits.push({ num: +num, pdfQ })
+  }
+  if (stemHits.length === 1) return stemHits[0]
+  if (stemHits.length > 1) {
+    const sameNum = stemHits.find(h => h.num === jsonQ.number)
+    if (sameNum) return sameNum
+    const ours = ['A', 'B', 'C', 'D'].map(k => normText(jsonQ.options?.[k] || '')).filter(Boolean)
+    if (ours.length) {
+      const scored = stemHits.map(h => ({ h, n: ['A', 'B', 'C', 'D']
+        .filter(k => { const v = normText(h.pdfQ.options?.[k] || ''); return v && ours.includes(v) }).length }))
+        .sort((a, b) => b.n - a.n)
+      if (scored[0].n > 0 && scored[0].n > (scored[1]?.n ?? -1)) return scored[0].h
+    }
+    return null
   }
   const optA = normText(jsonQ.options?.A || '').slice(0, 10)
   if (optA.length >= 6) {
@@ -280,19 +300,21 @@ async function parsePdfFull(buf) {
       if (!dedup.has(a.num)) dedup.set(a.num, a)
     }
     const uniqAnchors = [...dedup.values()].sort((a, b) => a.y - b.y)
-    const images = []
-    for (const b of parsed.blocks) {
-      if (b.type !== 'image') continue
-      const bb = b.bbox
-      if (bb.w < MIN_IMG_DIM || bb.h < MIN_IMG_DIM) continue
-      images.push({ bbox: bb })
-    }
+    // ⚠️ 合併一定要在尺寸過濾**之前**。考選部 PDF 常把一張插圖存成一疊等寬橫條
+    // （pt 115020 #76 的義肢圖是 18 條、每條只有 22pt 高），先濾掉「太小的是
+    // 小圖示」就會讓整張圖憑空消失。這支又正是寫 no_image_in_source 的地方，
+    // 於是濾掉的結果被記成「原卷沒有圖」——一個永遠不會重驗的否定判決
+    // （回報 #978）。修法本來只移植進 extract-missing-figures.js，漏了這支。
+    const images = mergeImageBlocks(
+      parsed.blocks.filter(b => b.type === 'image').map(b => b.bbox))
+      .filter(bb => bb.w >= MIN_IMG_DIM && bb.h >= MIN_IMG_DIM)
+      .map(bb => ({ bbox: bb }))
     const textLines = []
     for (const b of parsed.blocks) {
       if (b.type !== 'text') continue
       for (const ln of (b.lines || [])) {
         if (!(ln.text || '').trim()) continue
-        textLines.push({ y: ln.bbox.y, h: ln.bbox.h, x: ln.bbox.x, w: ln.bbox.w })
+        textLines.push({ y: ln.bbox.y, h: ln.bbox.h, x: ln.bbox.x, w: ln.bbox.w, text: (ln.text || '').trim() })
       }
     }
     const bounds = pg.getBounds()
@@ -330,10 +352,57 @@ function vectorRegions(page) {
   return out
 }
 
+/**
+ * 把圖塊左右撐開，收進「垂直落在圖裡面」的文字標籤。
+ *
+ * 考選部有些圖的判讀依據根本不在點陣圖裡：聽力師 101110 電生理聽力學 #33 的
+ * 聽反射圖，兩個圓圈是圖、但決定答案的 RIGHT IPSI Normal／LEFT IPSI Abnormal
+ * 是**文字**。只照圖塊裁會切出兩個光禿禿的圓圈，比沒有圖更糟——使用者看得到
+ * 一張圖，卻永遠答不出來。
+ *
+ * 只收垂直中心落在圖的上下緣之間的行。單靠這個不夠：原卷常把選項排在圖的
+ * 左邊（雙欄），選項行照樣垂直落在圖裡，用行寬擋也擋不住——「(A)耳膜穿孔」
+ * 比圖還窄。所以再加內容判準：帶選項標記、帶題號、或含有句尾標點的行一律不收，
+ * 那些是題目本文不是圖說。
+ */
+// 考選部醫事類卷的選項標記印成私用區造字 U+E18C~U+E18F（＝ⒶⒷⒸⒹ，見
+// reference_option_markers），後面不接任何標點，所以不能沿用「字母＋括號」的寫法。
+// 漏掉它就會讓整組選項被當成圖說收進裁切框（聽力師 107110 #16 的鼓室圖被
+// 多印了一次四個選項）。
+const OPTION_LINE = /^(?:[\uE18C-\uE18F]|[（(]?[A-DＡ-Ｄ①-⑩⒜-⒟][）)．.、])/
+const NUMBER_LINE = /^\d{1,3}[.．、\s]/
+function isBodyText(t) {
+  if (!t) return true
+  if (OPTION_LINE.test(t) || NUMBER_LINE.test(t)) return true
+  if (/[？?。：:；;]/.test(t)) return true
+  return t.length > 20
+}
+function expandBboxToSideLabels(bbox, page) {
+  const top = bbox.y, bot = bbox.y + bbox.h
+  let x0 = bbox.x, x1 = bbox.x + bbox.w
+  for (const ln of (page.textLines || [])) {
+    const cy = ln.y + ln.h / 2
+    if (cy <= top || cy >= bot) continue
+    if (isBodyText(ln.text)) continue
+    x0 = Math.min(x0, ln.x); x1 = Math.max(x1, ln.x + ln.w)
+  }
+  if (x1 - x0 > (page.pageW || Infinity)) return bbox
+  return { x: x0, y: bbox.y, w: x1 - x0, h: bbox.h }
+}
+
 function matchImageToPdfNum(img, page, prevPages) {
   const imgTop = img.bbox.y
   const above = page.anchors.filter(a => a.y <= imgTop + 5).sort((a, b) => b.y - a.y)
   if (above.length) return above[0].num
+  // 這頁沒有任何題號在圖上面 → 多半是「圖從上一頁延續下來」（醫檢 106100
+  // 臨床血液學 #35 的抹片就印在次頁最上緣），歸給上一頁最後一題。
+  //
+  // 但只有圖真的在頁面最上緣時才成立。語言治療師 102110 基礎言語科學 #8 的
+  // 骷髏圖排在 #8 的選項右邊，而 #8 的題號在圖的下面、它上面又是 #7 的選項，
+  // 於是整張圖被歸給上一頁最後一題（#7），#7 就拿到了別題的圖——題目問喉部
+  // 肌肉，圖卻是顳肌。圖上面還有正文時這條退路就不可信，寧可不配。
+  const hasTextAbove = (page.textLines || []).some(l => l.y + l.h <= imgTop && l.y > 60)
+  if (hasTextAbove) return null
   for (let i = prevPages.length - 1; i >= 0; i--) {
     const p = prevPages[i]
     if (p.anchors.length) return Math.max(...p.anchors.map(a => a.num))
@@ -592,7 +661,12 @@ async function processExamCode(examTag, code, opts) {
   //                    because pdfImgs.length must be ≥ 1)
   const isBlank = q => ['A','B','C','D'].some(k => !q.options?.[k] || !q.options[k].trim())
   let filter
-  if (opts.mode === 'blank-options') {
+  if (opts.mode === 'flagged') {
+    // 只重驗帶著 no_image_in_source 的題。那個旗標是「原卷沒有圖」的快取否定
+    // 判決，一旦寫下去其他五支補圖工具就永遠跳過它，所以判錯等於永久失明。
+    // 而這些旗標全是這支在「合併晚於尺寸過濾」的年代寫下的（回報 #978）。
+    filter = q => q.exam_code === code && (!q.images || !q.images.length) && q.no_image_in_source
+  } else if (opts.mode === 'blank-options') {
     filter = q => q.exam_code === code && (!q.images || !q.images.length) && isBlank(q)
   } else if (opts.mode === 'auto') {
     filter = q => q.exam_code === code && (!q.images || !q.images.length)
@@ -695,7 +769,7 @@ async function processExamCode(examTag, code, opts) {
         const num = matchImageToPdfNum(img, page, prev)
         if (num == null) continue
         if (!pdf.imagesPerNum[num]) pdf.imagesPerNum[num] = []
-        pdf.imagesPerNum[num].push({ page: page.mupdfPage, bbox: img.bbox })
+        pdf.imagesPerNum[num].push({ page: page.mupdfPage, bbox: expandBboxToSideLabels(img.bbox, page) })
       }
       // 向量圖另存一份：點陣圖優先，抓不到才退而用空白區塊
       for (const reg of vectorRegions(page)) {
@@ -787,6 +861,9 @@ async function processExamCode(examTag, code, opts) {
       if (newPaths.length) {
         if (!opts.dryRun) {
           q.images = newPaths
+          // 之前判「原卷沒有圖」是錯的，否定判決要跟著撤銷，否則其他補圖／
+          // 稽核工具仍會跳過這題。
+          if (q.no_image_in_source) delete q.no_image_in_source
           if (q.gap_reason === 'missing_image_dep' || q.incomplete === 'missing_image') {
             delete q.incomplete
             delete q.gap_reason
@@ -840,7 +917,9 @@ async function main() {
       if (filterCode && filterCode !== q.exam_code) continue
       if (!q.exam_code) continue
       if (q.images && q.images.length) continue
-      if (mode === 'blank-options') {
+      if (mode === 'flagged') {
+        if (q.no_image_in_source) codes.add(q.exam_code)
+      } else if (mode === 'blank-options') {
         if (isBlank(q)) codes.add(q.exam_code)
       } else if (mode === 'auto') {
         codes.add(q.exam_code)

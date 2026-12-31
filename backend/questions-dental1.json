@@ -43758,7 +43758,9 @@
       "answer": "B",
       "explanation": "",
       "image_url": "/question-images/dental1_107100_p0_4_0.webp",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/dental1_115020819_0.webp"
+      ]
     },
     {
       "id": 115020820,
@@ -91585,7 +91587,9 @@
       "answer": "C",
       "explanation": "",
       "image_url": "/question-images/dental1_105100_p1_28_0.webp",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/dental1_115023170_0.webp"
+      ]
     },
     {
       "id": 115023171,
@@ -99488,7 +99492,9 @@
         "D": "標示④處"
       },
       "answer": "D",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/dental1_115090_0_3_0.webp"
+      ]
     },
     {
       "id": "115090_0_4",
@@ -108997,6 +109003,6 @@
   ],
   "total": 5439,
   "metadata": {
-    "last_updated": "2026-09-17T17:06:07.122Z"
+    "last_updated": "2026-12-31T13:17:20.998Z"
   }
 }

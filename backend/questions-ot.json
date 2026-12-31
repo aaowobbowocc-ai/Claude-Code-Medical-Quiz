@@ -4,7 +4,7 @@
     "label": "職能治療師",
     "scraped_at": "2026-04-10T01:53:48.896Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-12-07T13:32:04.158Z"
+    "last_updated": "2026-12-31T13:18:41.196Z"
   },
   "total": 13440,
   "questions": [
@@ -249543,7 +249543,9 @@
         "D": "擊球後期"
       },
       "answer": "B",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/ot_115090_5_16_0.webp"
+      ]
     },
     {
       "id": "115090_5_17",

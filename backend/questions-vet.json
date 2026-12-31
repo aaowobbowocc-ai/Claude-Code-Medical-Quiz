@@ -4,7 +4,7 @@
     "label": "獸醫師",
     "scraped_at": "2026-04-16T07:06:47.940Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-12-03T03:54:57.617Z"
+    "last_updated": "2026-12-31T13:18:47.482Z"
   },
   "total": 13439,
   "questions": [
@@ -110295,7 +110295,10 @@
       "answer": "D",
       "explanation": "",
       "image_url": "/question-images/vet_105100_p0_68_0.webp",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/vet_105100_11_68_0.webp",
+        "/question-images/vet_105100_11_68_1.webp"
+      ]
     },
     {
       "id": "105100_11_69",

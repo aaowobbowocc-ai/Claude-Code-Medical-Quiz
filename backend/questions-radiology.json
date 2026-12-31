@@ -4,7 +4,7 @@
     "label": "醫事放射師",
     "scraped_at": "2026-04-15T14:34:05.454Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-12-07T13:35:44.899Z"
+    "last_updated": "2026-12-31T13:19:12.294Z"
   },
   "total": 16295,
   "questions": [
@@ -110975,7 +110975,9 @@
       "answer": "A",
       "explanation": "",
       "image_url": "/question-images/radiology_105100_p3_48_0.webp",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/radiology_118851_0.webp"
+      ]
     },
     {
       "id": 118852,
@@ -137095,7 +137097,9 @@
       },
       "answer": "C",
       "explanation": "",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/radiology_5788_0.webp"
+      ]
     },
     {
       "id": 5789,
@@ -140445,7 +140449,9 @@
       "answer": "B",
       "explanation": "",
       "image_url": "/question-images/radiology_107020_p3_47_0.webp",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/radiology_6430_0.webp"
+      ]
     },
     {
       "id": 6431,
@@ -149967,7 +149973,9 @@
       "answer": "B",
       "explanation": "",
       "image_url": "/question-images/radiology_107100_p3_37_0.webp",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/radiology_6896_0.webp"
+      ]
     },
     {
       "id": 6897,

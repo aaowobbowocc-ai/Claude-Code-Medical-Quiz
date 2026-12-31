@@ -4,7 +4,7 @@
     "label": "中醫師(二)",
     "scraped_at": "2026-04-14T11:34:53.579Z",
     "source": "wwwq.moex.gov.tw",
-    "last_updated": "2026-12-07T03:27:40.236Z"
+    "last_updated": "2026-12-31T13:19:01.666Z"
   },
   "total": 10880,
   "questions": [
@@ -29958,7 +29958,9 @@
       "answer": "C",
       "explanation": "",
       "image_url": "/question-images/tcm2_102110_q19_full.webp",
-      "no_image_in_source": true
+      "images": [
+        "/question-images/tcm2_102110_0205_19_0.webp"
+      ]
     },
     {
       "id": "102110_0205_20",

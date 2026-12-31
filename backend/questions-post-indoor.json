@@ -8443,15 +8443,14 @@
       "number": 2,
       "question": "某公司因業務擴充準備設置新門市，新門市預計的銷售量為每年8,000 單位，目前有四個可行的備選方案，相關成本資料如【表2】所示，請問最適的方案為何？",
       "options": {
-        "A": " A",
-        "B": "備選方案 每年固定成本 每單位變動成本",
-        "C": " B",
-        "D": "A"
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
       },
       "answer": "C",
       "explanation": "",
       "source": "svc.tabf.org.tw",
-      "incomplete": "broken_options",
       "incomplete_note": "選項在原卷只是 A/B/C/D，四個備選方案的成本資料在【表2】裡，缺表無法作答",
       "images": [
         "/question-images/post-indoor_111_mgmt_q2_fig.webp"

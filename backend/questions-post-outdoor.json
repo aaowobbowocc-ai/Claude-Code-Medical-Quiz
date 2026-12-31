@@ -8994,15 +8994,14 @@
       "number": 37,
       "question": "根據農業部的統計資料，民國112 年1 月至8 月臺灣三種農產品之前三大進口國家或地區如【表37】所示，請判斷甲、乙、丙分別為哪三種農產品？",
       "options": {
-        "A": "進口比率占",
-        "B": "進口比率占",
-        "C": "進口比率占",
-        "D": "農產品名稱"
+        "A": "水果、酒類及其製品、木材及其製品",
+        "B": "水果、甲殼類及其製品、油料籽實及粉",
+        "C": "乳品、蔬菜及其製品、油料籽實及粉",
+        "D": "乳品、魚類及其製品、木材及其製品"
       },
       "answer": "D",
       "explanation": "",
       "source": "svc.tabf.org.tw",
-      "incomplete": "broken_options",
       "images": [
         "/question-images/post-outdoor_112_geo_q37_fig.webp"
       ]
@@ -9063,17 +9062,19 @@
       "subject_name": "臺灣自然及人文地理",
       "stage_id": 0,
       "number": 40,
-      "question": "臺灣本島的經緯度約介於22˚N~25˚N，",
+      "question": "臺灣本島的經緯度約介於22˚N~25˚N，120˚E~122˚E 之間，降水的空間分布受到地形及季風的影響而有顯著差異。【表40】為本島四個氣象測站的資料，根據各測站的地理位置及地形判斷，何者的年降水量可能最多？",
       "options": {
-        "A": "120˚E~122˚E 之間，降水的空間分布受到",
-        "B": "測站",
-        "C": "緯度",
-        "D": "經度"
+        "A": "甲",
+        "B": "乙",
+        "C": "丙",
+        "D": "丁"
       },
       "answer": "D",
       "explanation": "",
       "source": "svc.tabf.org.tw",
-      "incomplete": "broken_options"
+      "images": [
+        "/question-images/post-outdoor_112_geo_q40_fig.webp"
+      ]
     },
     {
       "id": "post-outdoor-112-geo-41",

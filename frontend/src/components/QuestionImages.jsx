@@ -46,6 +46,19 @@ export default function QuestionImages({ images, imageUrl, incomplete }) {
       </>
     )
   }
+  // 兜底：incomplete 同時是題庫的內部修復標記（quote_spill、header_swallowed、
+  // broken_options、wrong_question_number…）。這些值前端本來一個都不認得，
+  // 結果是題目壞掉卻完全沒有警告（2027-01-01 清點時有 23 題是這樣）。
+  // 認不得的值一律給泛用警告，寧可多提醒也不要讓使用者對著壞題乾瞪眼。
+  // missing_image 已在上面處理過（圖補上了就不該再警告），排除掉。
+  if (incomplete && incomplete !== 'missing_image') {
+    return (
+      <>
+        <div className={WARN}>本題內容可能有缺漏，請參考原始考卷</div>
+        {imgList.length > 0 && thumbs(140)}
+      </>
+    )
+  }
 
   if (imgList.length === 0) return null
 

@@ -190904,8 +190904,9 @@
         "D": "①②③"
       },
       "answer": "D",
-      "incomplete": true,
-      "incomplete_reason": "考選部電子版試題在頁尾裁掉了本題(B)選項，原卷無從取得，暫時隱藏"
+      "incomplete": "truncated_options",
+      "incomplete_reason": "考選部電子版試題在頁尾裁掉了本題(B)選項，原卷無從取得，暫時隱藏",
+      "incomplete_note": "原卷第12頁底只印了選項A、第13頁頂接C與D，考選部漏印選項B；依原卷保留"
     },
     {
       "id": "114090_2_57",

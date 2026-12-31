@@ -370,12 +370,21 @@ function vectorRegions(page) {
 // 漏掉它就會讓整組選項被當成圖說收進裁切框（聽力師 107110 #16 的鼓室圖被
 // 多印了一次四個選項）。
 const OPTION_LINE = /^(?:[\uE18C-\uE18F]|[（(]?[A-DＡ-Ｄ①-⑩⒜-⒟][）)．.、])/
-const NUMBER_LINE = /^\d{1,3}[.．、\s]/
+const NUMBER_LINE = /^\d{1,3}(?:[.．、\s]|$)/
 function isBodyText(t) {
   if (!t) return true
   if (OPTION_LINE.test(t) || NUMBER_LINE.test(t)) return true
   if (/[？?。：:；;]/.test(t)) return true
   return t.length > 20
+}
+// 圖說一定緊貼著圖。放寬到整列去找，就會把另一欄的題幹收進來——而且因為裁出來
+// 的是一個矩形，只要誤收一行，x0 到 x1 之間的東西會**全部**被掃進圖裡（語言治療師
+// 102110 #6：裸題號「6」在 x52、圖在 x400，一次就把整題題幹與四個選項框了進去）。
+const LABEL_GAP = 25
+function gapTo(bbox, ln) {
+  if (ln.x + ln.w < bbox.x) return bbox.x - (ln.x + ln.w)
+  if (ln.x > bbox.x + bbox.w) return ln.x - (bbox.x + bbox.w)
+  return 0
 }
 function expandBboxToSideLabels(bbox, page) {
   const top = bbox.y, bot = bbox.y + bbox.h
@@ -384,6 +393,7 @@ function expandBboxToSideLabels(bbox, page) {
     const cy = ln.y + ln.h / 2
     if (cy <= top || cy >= bot) continue
     if (isBodyText(ln.text)) continue
+    if (gapTo(bbox, ln) > LABEL_GAP) continue
     x0 = Math.min(x0, ln.x); x1 = Math.max(x1, ln.x + ln.w)
   }
   if (x1 - x0 > (page.pageW || Infinity)) return bbox
@@ -392,7 +402,14 @@ function expandBboxToSideLabels(bbox, page) {
 
 function matchImageToPdfNum(img, page, prevPages) {
   const imgTop = img.bbox.y
-  const above = page.anchors.filter(a => a.y <= imgTop + 5).sort((a, b) => b.y - a.y)
+  // 容差要容得下「圖的上緣比自己的題號還高一點點」。原本只有 5pt：語言治療師
+  // 102110 基礎言語科學 #6 的喉部肌肉圖從 y648 開始、題號 6 在 y655，差 7pt，
+  // 於是整張圖被歸給上一題 #5——使用者在 #5 看到兩張圖，第二張不相干；#6 自己
+  // 反而被記成「原卷沒有圖」。同一卷 #8 的骷髏圖（y162 vs 題號 y172）也一樣。
+  // 放寬到 20pt（約 1.5 個行高）：圖屬於上一題時，上一題的題號本來就遠在上方，
+  // 不會被這個容差搶走。
+  const ANCHOR_LEAD = 20
+  const above = page.anchors.filter(a => a.y <= imgTop + ANCHOR_LEAD).sort((a, b) => b.y - a.y)
   if (above.length) return above[0].num
   // 這頁沒有任何題號在圖上面 → 多半是「圖從上一頁延續下來」（醫檢 106100
   // 臨床血液學 #35 的抹片就印在次頁最上緣），歸給上一頁最後一題。

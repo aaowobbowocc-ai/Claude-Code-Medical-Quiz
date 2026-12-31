@@ -26567,7 +26567,9 @@
     "exam_type": "special_high",
     "image_url": "/question-images/speech-therapist_101070_855c7b_q33_fig.webp",
     "_legacy_id": 30000938,
-    "no_image_in_source": true
+    "images": [
+      "/question-images/speech-therapist_speech_101070_p3_33_0.webp"
+    ]
   },
   {
     "id": "speech_101070_p3_34",
@@ -59167,8 +59169,7 @@
     "image_url": "/question-images/speech-therapist_102110_q5_patrol.webp",
     "_legacy_id": 30001814,
     "images": [
-      "/question-images/speech-therapist_speech_102110_p3_5_0.webp",
-      "/question-images/speech-therapist_speech_102110_p3_5_1.webp"
+      "/question-images/speech-therapist_speech_102110_p3_5_0.webp"
     ]
   },
   {
@@ -59194,7 +59195,9 @@
     "exam_type": "high",
     "image_url": "/question-images/speech-therapist_102110_855c7b_q6_fig.webp",
     "_legacy_id": 30001815,
-    "no_image_in_source": true
+    "images": [
+      "/question-images/speech-therapist_speech_102110_p3_6_0.webp"
+    ]
   },
   {
     "id": "speech_102110_p3_7",
@@ -59207,7 +59210,7 @@
     "paper_id": "paper1",
     "stage_id": 0,
     "number": 7,
-    "question": "【題組情境】右圖中,標的A 是那條肌肉?\n\n承上題，支配此肌肉的運動神經為何？ 氣管 聲帶 A",
+    "question": "【題組情境】右圖中,標的A 是那條肌肉?\n\n承上題，支配此肌肉的運動神經為何？",
     "options": {
       "A": "喉返神經（recurrent laryngeal nerve）",
       "B": "喉上神經外支（superior laryngeal nerve ext. branch）",
@@ -59218,8 +59221,9 @@
     "explanation": "",
     "exam_type": "high",
     "_legacy_id": 30001816,
-    "image_url": "/question-images/speech-therapist_102110_855c7b_q7_fig.webp",
-    "no_image_in_source": true
+    "images": [
+      "/question-images/speech-therapist_speech_102110_p3_6_0.webp"
+    ]
   },
   {
     "id": "speech_102110_p3_8",
@@ -59244,7 +59248,9 @@
     "exam_type": "high",
     "image_url": "/question-images/speech-therapist_102110_855c7b_q8_fig.webp",
     "_legacy_id": 30001817,
-    "no_image_in_source": true
+    "images": [
+      "/question-images/speech-therapist_speech_102110_p3_8_0.webp"
+    ]
   },
   {
     "id": "speech_102110_p3_9",
